@@ -1601,9 +1601,9 @@ html body .hero .content>.jh-home-cta-stack>.links>a.btn.song-request-banner .so
 
 
 <div class="jh-home-cta-stack">
-<a class="jh-home-upcoming-tab" href="/eventi.html" aria-label="Prossimi eventi"><span class="jh-btn-white">PROSSIMI</span> <span class="jh-btn-pink">EVENTI</span></a>
+<a class="jh-home-upcoming-tab" href="/eventi.html" aria-label="Prossimi eventi"><span class="jh-btn-white">PROSSIMI</span><br><span class="jh-btn-white">EVENTI</span></a>
 <div class="links">
-<a class="btn song-request-banner" href="/karaoke.html" aria-label="Richiedi un brano da cantare o ascoltare oppure invia foto o video"><span class="song-request-copy"><strong><span class="jh-btn-white">RICHIEDI UN BRANO DA CANTARE O ASCOLTARE</span><br><span class="jh-btn-white">INVIA FOTO O VIDEO</span></strong></span></a>
+<a class="btn song-request-banner" href="/karaoke.html" aria-label="Richiedi un brano da cantare o da ascoltare; invia foto e video"><span class="song-request-copy"><strong><span class="jh-btn-white">RICHIEDI UN </span><span class="jh-btn-pink">BRANO</span><br><span class="jh-btn-white">DA CANTARE O DA ASCOLTARE</span><br><span class="jh-btn-white">INVIA </span><span class="jh-btn-pink">FOTO</span><span class="jh-btn-white"> E </span><span class="jh-btn-pink">VIDEO</span></strong></span></a>
 </div>
 </div>
 
@@ -4214,5 +4214,38 @@ html body .hero .content>.jh-home-cta-stack>.links>a.btn.song-request-banner .so
     font-size:clamp(10px,2.9vw,13px)!important;
     line-height:1.18!important;
   }
+}
+</style>
+
+
+<style id="jh-home-cta-copy-lines-final-20261129">
+/* Testi CTA HOME: righe esplicite e parole chiave fucsia, mantenendo i banner affiancati. */
+html body .hero .content>.jh-home-cta-stack>.jh-home-upcoming-tab{
+  flex-direction:column!important;
+  gap:2px!important;
+  white-space:normal!important;
+}
+html body .hero .content>.jh-home-cta-stack>.jh-home-upcoming-tab span{
+  display:block!important;
+  color:#fff!important;
+  line-height:1.12!important;
+}
+html body .hero .content>.jh-home-cta-stack>.links>a.btn.song-request-banner .song-request-copy strong{
+  font-size:clamp(10px,1.35vw,14px)!important;
+  line-height:1.28!important;
+}
+html body .hero .content>.jh-home-cta-stack>.links>a.btn.song-request-banner .song-request-copy strong .jh-btn-pink{
+  color:#F02D98!important;
+}
+@media(max-width:600px){
+ html body .hero .content>.jh-home-cta-stack>.jh-home-upcoming-tab,
+ html body .hero .content>.jh-home-cta-stack>.links>a.btn.song-request-banner{
+   min-height:88px!important;
+ }
+ html body .hero .content>.jh-home-cta-stack>.links>a.btn.song-request-banner .song-request-copy strong{
+   font-size:clamp(9px,2.55vw,12px)!important;
+   line-height:1.3!important;
+   letter-spacing:-.035em!important;
+ }
 }
 </style>
