@@ -2519,14 +2519,18 @@ html body .jh-rsf-square-bottom .jh-rsf-bottom-info {
    const query=new URLSearchParams({venue:x.venue,date:localDate});
    const href='/evento.html?'+query.toString();
    const rawTime=clean(x.time).replace(/^DALLE\s*/i,'').replace(/\s*(?:-|–|—|ALLE|A)\s*/i,'|').split('|').map(v=>v.trim()).filter(Boolean);
-   const timeLabel=rawTime.length>1?rawTime[0]+' – '+rawTime[1]:(rawTime[0]||clean(x.time));
+   const timeLabel=rawTime.length>1?rawTime[0]+' - '+rawTime[1]:(rawTime[0]||clean(x.time));
    const cityLabel=clean(x.city||x.address);
    const subline=cityLabel||clean(x.address)||'';
-   const category=clean(x.subtitle);const specialMatch=category.match(/^(.*?)(?:\s*[·•]\s*AUGURI\s+JONNYHYPE)\s*$/i);const categoryCopy=specialMatch?specialMatch[1].trim()+' · AUGURI':category;const categoryBrand=specialMatch;
+   const category=clean(x.subtitle);
+   let categoryMarkup=esc(category);
+   if(/THE BIRTHDAY PARTY\s+AUGURI\s+JONNYHYPE/i.test(category)) categoryMarkup='THE BIRTHDAY PARTY<br>AUGURI <span class="jh-birthday-brand"><span class="jh-birthday-jonny">JONNY</span><span class="jh-birthday-hype">HYPE</span></span>';
+   else if(/TOMBOLA\s+LA SMORFIA DELLO SPETTACOLO/i.test(category)) categoryMarkup='TOMBOLA<br>LA SMORFIA DELLO SPETTACOLO';
+   else if(/THE CHRISTMAS SHOW\s+INSIEME A GIULIA ROSSI/i.test(category)) categoryMarkup='THE CHRISTMAS SHOW<br>INSIEME A GIULIA ROSSI';
    const colors=['pink','cyan','yellow'];
    const timeParts=timeLabel.split(/\s*[–-]\s*/).map(v=>v.trim()).filter(Boolean);
-   const timeInDate=timeParts.length>1?'<span class="jh-home-date-time"><span>'+esc(timeParts[0])+'</span><span>'+esc(timeParts[1])+'</span></span>':'<span class="jh-home-date-time"><span>'+esc(timeParts[0]||timeLabel)+'</span></span>';
-   return '<a class="jh-home-upcoming-card'+(category?' is-special':'')+'" href="'+href+'" aria-label="INFO evento: '+esc(x.venue)+' '+esc(dateLabel)+'"><span class="jh-home-upcoming-date '+colors[index%colors.length]+'">'+esc(x.dayName)+'<strong>'+String(x.day).padStart(2,'0')+'.'+String(x.date.getMonth()+1).padStart(2,'0')+'</strong>'+timeInDate+'</span><span class="jh-home-upcoming-info"><strong class="jh-home-upcoming-venue">'+esc(x.venue)+'</strong><span class="jh-home-upcoming-place">'+esc(subline)+'</span></span>'+(category?'<span class="jh-home-upcoming-category jh-home-special-banner"><span class="jh-home-special-copy">'+esc(categoryCopy)+'</span></span>':'')+'<span class="jh-home-upcoming-info-badge">INFO</span></a>';
+   const timeInDate=timeParts.length>1?'<span class="jh-home-date-time"><span>'+esc(timeParts[0])+'</span><span class="jh-home-time-separator">-</span><span>'+esc(timeParts[1])+'</span></span>':'<span class="jh-home-date-time"><span>'+esc(timeParts[0]||timeLabel)+'</span></span>';
+   return '<a class="jh-home-upcoming-card'+(category?' is-special':'')+'" href="'+href+'" aria-label="INFO evento: '+esc(x.venue)+' '+esc(dateLabel)+'"><span class="jh-home-upcoming-date '+colors[index%colors.length]+'">'+esc(x.dayName)+'<strong>'+String(x.day).padStart(2,'0')+'.'+String(x.date.getMonth()+1).padStart(2,'0')+'</strong>'+timeInDate+'</span><span class="jh-home-upcoming-info"><strong class="jh-home-upcoming-venue">'+esc(x.venue)+'</strong><span class="jh-home-upcoming-place">'+esc(subline)+'</span></span>'+(category?'<span class="jh-home-upcoming-category jh-home-special-banner"><span class="jh-home-special-copy">'+categoryMarkup+'</span></span>':'')+'<span class="jh-home-upcoming-info-badge">INFO</span></a>';
   }).join('');
  }).catch(()=>{section.querySelector('.jh-home-upcoming-list').innerHTML='<div class="jh-home-upcoming-empty">Non è stato possibile caricare gli eventi. Consulta la sezione Prossimi Eventi.</div>';});
 })();
@@ -3859,6 +3863,26 @@ html body #jh-home-upcoming-list .jh-home-upcoming-card .jh-home-date-time span{
   bottom:0!important;
  }
 }
+</style>
+
+
+<style id="jh-home-event-title-and-time-format-20261202">
+@media(max-width:600px){
+ html body #jh-home-upcoming-list .jh-home-upcoming-card .jh-home-date-time{
+  display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+  align-items:center!important;justify-content:center!important;gap:3px!important;
+  white-space:nowrap!important;font-size:10px!important;letter-spacing:-.035em!important;
+ }
+ html body #jh-home-upcoming-list .jh-home-upcoming-card .jh-home-date-time span{
+  display:inline!important;white-space:nowrap!important;flex:0 0 auto!important;
+ }
+ html body #jh-home-upcoming-list .jh-home-upcoming-card .jh-home-special-copy{
+  text-align:left!important;white-space:normal!important;
+ }
+}
+.jh-home-special-copy .jh-birthday-brand{white-space:nowrap!important}
+.jh-home-special-copy .jh-birthday-jonny{color:#050507!important}
+.jh-home-special-copy .jh-birthday-hype{color:#F02D98!important}
 </style>
 
 </body>
