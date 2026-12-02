@@ -2494,7 +2494,8 @@ html body .jh-rsf-square-bottom .jh-rsf-bottom-info {
    const brand=detail.querySelector('.venue-brand');
    const kind=brand?clean(brand.querySelector('span')?.textContent):'';
    const venue=brand?clean(brand.querySelector('strong')?.textContent):clean(detail.querySelector(':scope > strong:not(.event-subtitle)')?.textContent);
-   const subtitle=clean(detail.querySelector('.event-info-subtitle')?.textContent);
+   const subtitleNode=detail.querySelector('.event-info-subtitle');
+   const subtitle=clean(subtitleNode?.innerHTML.replace(/<br\\s*\\/?\\s*>/gi,' ').replace(/<[^>]*>/g,' '));
    const time=clean(detail.querySelector('.time')?.textContent);
    const placeNode=detail.querySelector('.venue-link');
    const placeClone=placeNode?.cloneNode(true);placeClone?.querySelector('.map-label')?.remove();
