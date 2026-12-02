@@ -2382,7 +2382,7 @@ html body .jh-rsf-square-bottom .jh-rsf-bottom-info {
    const localDate=x.date.getFullYear()+'-'+String(x.date.getMonth()+1).padStart(2,'0')+'-'+String(x.date.getDate()).padStart(2,'0');
    const query=new URLSearchParams({venue:x.venue,date:localDate});
    const href='/evento.html?'+query.toString();
-   const rawTime=clean(x.time).replace(/^DALLE\s*/i,'').replace(/\s*(?:-|–|—|A)\s*/i,'|').split('|').map(v=>v.trim()).filter(Boolean);
+   const rawTime=clean(x.time).replace(/^DALLE\s*/i,'').replace(/\s*(?:-|–|—|ALLE|A)\s*/i,'|').split('|').map(v=>v.trim()).filter(Boolean);
    const timeLabel=rawTime.length>1?rawTime[0]+' – '+rawTime[1]:(rawTime[0]||clean(x.time));
    const detailLine=[x.city||x.address,x.subtitle||x.kind].filter(Boolean).join(' • ');
    const kindLine=x.kind&&x.subtitle&&x.kind!==x.subtitle?x.kind+' • '+x.subtitle:'';
