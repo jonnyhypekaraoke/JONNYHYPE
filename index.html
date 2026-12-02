@@ -3217,6 +3217,215 @@ html body #jh-home-upcoming-list .jh-home-upcoming-card .jh-home-upcoming-time{
  html body #jh-home-upcoming-list .jh-home-upcoming-card .jh-home-upcoming-time{font-size:15px!important}
 }
 </style>
+
+<style id="jh-home-upcoming-clean-compact-layout-20261202">
+/* HOME PROSSIMI EVENTI — composizione compatta, leggibile e ordinata */
+html body .jh-home-upcoming-list{
+ display:flex!important;
+ flex-direction:column!important;
+ gap:0!important;
+ overflow:hidden!important;
+ border:1px solid #252525!important;
+ border-radius:20px!important;
+ background:#101010!important;
+}
+html body .jh-home-upcoming-list .jh-home-upcoming-card{
+ display:grid!important;
+ grid-template-columns:74px minmax(0,1fr) 64px!important;
+ grid-template-areas:"date info badge"!important;
+ align-items:center!important;
+ column-gap:11px!important;
+ row-gap:0!important;
+ width:100%!important;
+ min-width:0!important;
+ min-height:88px!important;
+ box-sizing:border-box!important;
+ margin:0!important;
+ padding:13px 11px!important;
+ border:0!important;
+ border-bottom:1px solid #292929!important;
+ border-radius:0!important;
+ background:#101010!important;
+ color:#fff!important;
+ text-decoration:none!important;
+ box-shadow:none!important;
+ overflow:hidden!important;
+}
+html body .jh-home-upcoming-list .jh-home-upcoming-card:last-child{border-bottom:0!important}
+html body .jh-home-upcoming-list .jh-home-upcoming-card>.jh-home-upcoming-date{
+ grid-area:date!important;
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:center!important;
+ justify-content:center!important;
+ width:74px!important;
+ min-width:74px!important;
+ max-width:74px!important;
+ min-height:68px!important;
+ margin:0!important;
+ padding:6px 3px!important;
+ box-sizing:border-box!important;
+ border:0!important;
+ border-radius:14px!important;
+ color:#050507!important;
+ font-family:Montserrat,Arial,sans-serif!important;
+ font-size:11px!important;
+ font-weight:900!important;
+ line-height:1!important;
+ text-align:center!important;
+ white-space:normal!important;
+}
+html body .jh-home-upcoming-list .jh-home-upcoming-card>.jh-home-upcoming-date strong{
+ display:block!important;
+ margin-top:2px!important;
+ color:#050507!important;
+ font-size:20px!important;
+ font-weight:900!important;
+ line-height:1!important;
+ white-space:nowrap!important;
+}
+html body .jh-home-upcoming-list .jh-home-upcoming-card>.jh-home-upcoming-date.pink{background:#F02D98!important}
+html body .jh-home-upcoming-list .jh-home-upcoming-card>.jh-home-upcoming-date.cyan{background:#65D9EC!important}
+html body .jh-home-upcoming-list .jh-home-upcoming-card>.jh-home-upcoming-date.yellow{background:#F8D943!important}
+html body .jh-home-upcoming-list .jh-home-upcoming-card>.jh-home-upcoming-info{
+ grid-area:info!important;
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:flex-start!important;
+ justify-content:center!important;
+ gap:5px!important;
+ width:100%!important;
+ min-width:0!important;
+ max-width:100%!important;
+ margin:0!important;
+ padding:0!important;
+ overflow:hidden!important;
+}
+html body .jh-home-upcoming-list .jh-home-upcoming-card>.jh-home-upcoming-info>.jh-home-upcoming-mainline{
+ display:flex!important;
+ flex-direction:row!important;
+ flex-wrap:wrap!important;
+ align-items:center!important;
+ justify-content:flex-start!important;
+ gap:5px 9px!important;
+ width:100%!important;
+ min-width:0!important;
+ margin:0!important;
+ padding:0!important;
+}
+html body .jh-home-upcoming-list .jh-home-upcoming-card .jh-home-upcoming-venue{
+ display:block!important;
+ flex:0 1 auto!important;
+ min-width:0!important;
+ max-width:100%!important;
+ margin:0!important;
+ padding:0!important;
+ color:#fff!important;
+ font-family:Montserrat,Arial,sans-serif!important;
+ font-size:17px!important;
+ font-weight:900!important;
+ line-height:1.05!important;
+ letter-spacing:-.025em!important;
+ overflow-wrap:normal!important;
+ word-break:normal!important;
+}
+html body .jh-home-upcoming-list .jh-home-upcoming-card .jh-home-upcoming-time{
+ display:inline-flex!important;
+ flex:0 0 auto!important;
+ align-items:center!important;
+ width:max-content!important;
+ max-width:100%!important;
+ min-height:29px!important;
+ margin:0!important;
+ padding:5px 9px!important;
+ box-sizing:border-box!important;
+ border:1px solid #343434!important;
+ border-radius:9px!important;
+ border-left:3px solid #F02D98!important;
+ background:#202024!important;
+ color:#F8D943!important;
+ font-family:Montserrat,Arial,sans-serif!important;
+ font-size:14px!important;
+ font-weight:900!important;
+ line-height:1!important;
+ white-space:nowrap!important;
+}
+html body .jh-home-upcoming-list .jh-home-upcoming-card>.jh-home-upcoming-info>.jh-home-upcoming-place{
+ display:block!important;
+ width:100%!important;
+ min-width:0!important;
+ max-width:100%!important;
+ margin:0!important;
+ padding:0!important;
+ color:#aaa9b1!important;
+ font-family:Montserrat,Arial,sans-serif!important;
+ font-size:12px!important;
+ font-weight:750!important;
+ line-height:1.18!important;
+ overflow-wrap:normal!important;
+ word-break:normal!important;
+ hyphens:none!important;
+}
+html body .jh-home-upcoming-list .jh-home-upcoming-card .jh-home-upcoming-category{
+ display:inline-flex!important;
+ align-items:center!important;
+ align-self:flex-start!important;
+ width:max-content!important;
+ max-width:100%!important;
+ margin:1px 0 0!important;
+ padding:4px 8px!important;
+ border-radius:6px!important;
+ background:#8B5CF6!important;
+ color:#fff!important;
+ font-family:Montserrat,Arial,sans-serif!important;
+ font-size:9px!important;
+ font-weight:900!important;
+ line-height:1.15!important;
+ letter-spacing:.06em!important;
+ text-transform:uppercase!important;
+}
+html body .jh-home-upcoming-list .jh-home-upcoming-card>.jh-home-upcoming-info-badge{
+ grid-area:badge!important;
+ position:static!important;
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ width:64px!important;
+ min-width:64px!important;
+ max-width:64px!important;
+ min-height:34px!important;
+ margin:0!important;
+ padding:5px 3px!important;
+ box-sizing:border-box!important;
+ border:0!important;
+ border-radius:99px!important;
+ background:#F02D98!important;
+ color:#050507!important;
+ font-family:Montserrat,Arial,sans-serif!important;
+ font-size:12px!important;
+ font-weight:900!important;
+ line-height:1!important;
+ justify-self:center!important;
+ align-self:center!important;
+}
+html body .jh-home-upcoming-list .jh-home-upcoming-card:nth-child(3n+2)>.jh-home-upcoming-info-badge{background:#65D9EC!important}
+html body .jh-home-upcoming-list .jh-home-upcoming-card:nth-child(3n)>.jh-home-upcoming-info-badge{background:#F8D943!important}
+@media(max-width:390px){
+ html body .jh-home-upcoming-list .jh-home-upcoming-card{
+  grid-template-columns:68px minmax(0,1fr) 58px!important;
+  column-gap:8px!important;
+  padding:12px 8px!important;
+ }
+ html body .jh-home-upcoming-list .jh-home-upcoming-card>.jh-home-upcoming-date{
+  width:68px!important;min-width:68px!important;max-width:68px!important;min-height:64px!important;
+ }
+ html body .jh-home-upcoming-list .jh-home-upcoming-card>.jh-home-upcoming-date strong{font-size:19px!important}
+ html body .jh-home-upcoming-list .jh-home-upcoming-card .jh-home-upcoming-venue{font-size:15px!important}
+ html body .jh-home-upcoming-list .jh-home-upcoming-card .jh-home-upcoming-time{font-size:13px!important;min-height:27px!important;padding:5px 7px!important}
+ html body .jh-home-upcoming-list .jh-home-upcoming-card>.jh-home-upcoming-info-badge{width:58px!important;min-width:58px!important;max-width:58px!important;font-size:11px!important}
+ html body .jh-home-upcoming-list .jh-home-upcoming-card>.jh-home-upcoming-info>.jh-home-upcoming-place{font-size:11px!important}
+}
+</style>
 </body>
 
 <style id="jh-home-upcoming-heading-center-size-20261103">
