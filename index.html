@@ -2385,11 +2385,10 @@ html body .jh-rsf-square-bottom .jh-rsf-bottom-info {
    const rawTime=clean(x.time).replace(/^DALLE\s*/i,'').replace(/\s*(?:-|–|—|ALLE|A)\s*/i,'|').split('|').map(v=>v.trim()).filter(Boolean);
    const timeLabel=rawTime.length>1?rawTime[0]+' – '+rawTime[1]:(rawTime[0]||clean(x.time));
    const cityLabel=clean(x.city||x.address).replace(/\s+/g,' ');
-   const detailLine=[cityLabel,x.subtitle||x.kind].filter(Boolean).join(' • ');
-   const kindLine=x.kind&&x.subtitle&&x.kind!==x.subtitle?x.kind+' • '+x.subtitle:'';
-   const subline=detailLine||kindLine||x.desc||'';
+   const subline=cityLabel||clean(x.address)||'';
+   const category=clean(x.subtitle);
    const colors=['pink','cyan','yellow'];
-   return '<a class="jh-home-upcoming-card" href="'+href+'" aria-label="INFO evento: '+esc(x.venue)+' '+esc(dateLabel)+'"><span class="jh-home-upcoming-date '+colors[index%colors.length]+'">'+esc(x.dayName)+'<strong>'+String(x.day).padStart(2,'0')+'.'+String(x.date.getMonth()+1).padStart(2,'0')+'</strong></span><span class="jh-home-upcoming-info"><span class="jh-home-upcoming-mainline"><strong class="jh-home-upcoming-venue">'+esc(x.venue)+'</strong><time class="jh-home-upcoming-time">'+esc(timeLabel)+'</time></span><span class="jh-home-upcoming-place">'+esc(subline)+'</span></span><span class="jh-home-upcoming-info-badge">INFO</span></a>';
+   return '<a class="jh-home-upcoming-card" href="'+href+'" aria-label="INFO evento: '+esc(x.venue)+' '+esc(dateLabel)+'"><span class="jh-home-upcoming-date '+colors[index%colors.length]+'">'+esc(x.dayName)+'<strong>'+String(x.day).padStart(2,'0')+'.'+String(x.date.getMonth()+1).padStart(2,'0')+'</strong></span><span class="jh-home-upcoming-info"><span class="jh-home-upcoming-mainline"><strong class="jh-home-upcoming-venue">'+esc(x.venue)+'</strong><time class="jh-home-upcoming-time">'+esc(timeLabel)+'</time></span><span class="jh-home-upcoming-place">'+esc(subline)+'</span>'+(category?'<span class="jh-home-upcoming-category">'+esc(category)+'</span>':'')+'</span><span class="jh-home-upcoming-info-badge">INFO</span></a>';
   }).join('');
  }).catch(()=>{section.querySelector('.jh-home-upcoming-list').innerHTML='<div class="jh-home-upcoming-empty">Non è stato possibile caricare gli eventi. Consulta la sezione Prossimi Eventi.</div>';});
 })();
@@ -3127,6 +3126,31 @@ html body .jh-home-upcoming-list .jh-home-upcoming-date strong{font-size:16px!im
 html body .jh-home-upcoming-list .jh-home-upcoming-venue{font-size:13px!important}
 html body .jh-home-upcoming-list .jh-home-upcoming-time{font-size:11px!important;padding:5px 6px!important}
 html body .jh-home-upcoming-list .jh-home-upcoming-info-badge{min-width:47px!important;font-size:11px!important}
+}
+</style>
+
+<style id="jh-home-upcoming-event-category-badge-20261202">
+/* Etichetta evento distinta dalla località */
+html body #jh-home-upcoming-list .jh-home-upcoming-card .jh-home-upcoming-category{
+ display:inline-flex!important;
+ align-items:center!important;
+ align-self:flex-start!important;
+ width:max-content!important;
+ max-width:100%!important;
+ box-sizing:border-box!important;
+ margin:1px 0 0!important;
+ padding:5px 9px!important;
+ border-radius:6px!important;
+ background:#8B5CF6!important;
+ color:#fff!important;
+ font-family:Montserrat,Arial,sans-serif!important;
+ font-size:10px!important;
+ font-weight:900!important;
+ line-height:1.15!important;
+ letter-spacing:.075em!important;
+ text-transform:uppercase!important;
+ white-space:normal!important;
+ overflow-wrap:anywhere!important;
 }
 </style>
 </body>
