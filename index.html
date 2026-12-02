@@ -1621,7 +1621,7 @@ html body .hero .content>.jh-home-cta-stack>.links>a.btn.song-request-banner .so
   <div class="jh-home-intro-copy">
     <span class="jh-home-live-pill">LIVE • DJ &amp; ENTERTAINMENT</span>
     <a href="/" aria-label="JONNYHYPE Home" class="jh-home-intro-wordmark"><span class="jh-wordmark-white">JONNY</span><span class="jh-wordmark-pink">HYPE</span></a>
-    <p class="jh-home-tagline">DJ SET KARAOKE MUSIC &amp; EVENTS PRODUCTION</p>
+    <p class="jh-home-tagline">DJ SET<br>KARAOKE<br>MUSIC &amp; EVENTS PRODUCTION</p>
     <p class="jh-home-intro-location">Musica, intrattenimento e produzioni per eventi</p>
   </div>
   <div class="jh-home-intro-portrait"><img src="https://raw.githubusercontent.com/jonnyhypekaraoke/JONNYHYPE/main/HeroJonnyhype.JPEG" alt="Jonathan, JONNYHYPE" fetchpriority="high"></div>
@@ -3039,6 +3039,26 @@ html body .hero>.content{display:flex!important;flex-direction:column!important;
  .jh-home-upcoming-place{font-size:12px}
  .jh-home-upcoming-info-badge{min-width:47px;min-height:32px;padding:6px 9px;font-size:12px}
  .jh-home-all-events{min-height:50px;margin-top:14px!important;font-size:13px!important}
+}
+</style>
+
+<style id="jh-home-wordmark-tagline-fit-20261202">
+/* HOME: wordmark e descrittore leggibili, senza tagli su smartphone */
+.jh-home-intro-wordmark{min-width:0!important;max-width:100%!important;white-space:normal!important;overflow-wrap:normal!important}
+.jh-home-intro-wordmark .jh-wordmark-white,.jh-home-intro-wordmark .jh-wordmark-pink{display:inline}
+.jh-home-tagline{max-width:100%!important;text-align:left!important;text-transform:uppercase!important;white-space:normal!important;overflow-wrap:normal!important;word-break:normal!important;font-weight:900!important;letter-spacing:.045em!important;line-height:1.28!important}
+@media(max-width:600px){
+ .jh-home-intro-card{grid-template-columns:minmax(0,1.08fr) minmax(112px,.82fr)!important;gap:9px!important}
+ .jh-home-intro-copy{min-width:0!important;width:100%!important}
+ .jh-home-intro-wordmark{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:0!important;margin:0 0 11px!important;font-size:clamp(39px,10.5vw,52px)!important;line-height:.88!important;letter-spacing:-.075em!important}
+ .jh-home-intro-wordmark .jh-wordmark-white,.jh-home-intro-wordmark .jh-wordmark-pink{display:block!important;white-space:nowrap!important}
+ .jh-home-tagline{font-size:clamp(9px,2.55vw,11px)!important;line-height:1.38!important;letter-spacing:.025em!important;margin:0 0 8px!important}
+ .jh-home-intro-location{font-size:9px!important;line-height:1.35!important}
+ .jh-home-intro-portrait{width:100%!important;max-width:190px!important;max-height:245px!important;min-width:0!important}
+}
+@media(max-width:360px){
+ .jh-home-intro-wordmark{font-size:clamp(35px,10vw,43px)!important}
+ .jh-home-tagline{font-size:8.5px!important;letter-spacing:.01em!important}
 }
 </style>
 </body>
