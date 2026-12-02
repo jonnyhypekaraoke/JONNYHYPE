@@ -2525,8 +2525,8 @@ html body .jh-rsf-square-bottom .jh-rsf-bottom-info {
    const subline=cityLabel||clean(x.address)||'';
    const category=clean(x.subtitle);
    let categoryMarkup=esc(category);
-   if(/THE BIRTHDAY PARTY\s+AUGURI\s+JONNYHYPE/i.test(category)) categoryMarkup='THE BIRTHDAY PARTY<br>AUGURI <span class="jh-birthday-brand"><span class="jh-birthday-jonny">JONNY</span><span class="jh-birthday-hype">HYPE</span></span>';
-   else if(/TOMBOLA\s+LA SMORFIA DELLO SPETTACOLO/i.test(category)) categoryMarkup='TOMBOLA<br>LA SMORFIA DELLO SPETTACOLO';
+   if(/THE BIRTHDAY PARTY\s+AUGURI\s+JONNY\s*HYPE/i.test(category)) categoryMarkup='THE BIRTHDAY PARTY<br>AUGURI <span class="jh-birthday-brand"><span class="jh-birthday-jonny">JONNY</span><span class="jh-birthday-hype">HYPE</span></span>';
+   else if(/TOMBOLA\s+LA SMORFIA DELLO SPETTACOLO/i.test(category)) categoryMarkup='<span class="jh-tombola-one-line">TOMBOLA LA SMORFIA DELLO SPETTACOLO</span>';
    else if(/THE CHRISTMAS SHOW\s+INSIEME A GIULIA ROSSI/i.test(category)) categoryMarkup='THE CHRISTMAS SHOW<br>INSIEME A GIULIA ROSSI';
    const colors=['pink','cyan','yellow'];
    const timeParts=timeLabel.split(/\s*[–-]\s*/).map(v=>v.trim()).filter(Boolean);
@@ -3884,6 +3884,19 @@ html body #jh-home-upcoming-list .jh-home-upcoming-card .jh-home-date-time span{
 .jh-home-special-copy .jh-birthday-brand{white-space:nowrap!important}
 .jh-home-special-copy .jh-birthday-jonny{color:#050507!important}
 .jh-home-special-copy .jh-birthday-hype{color:#F02D98!important}
+</style>
+
+
+<style id="jh-home-brand-and-tombola-fix-20261202">
+.jh-home-special-copy .jh-birthday-brand{display:inline-flex!important;gap:0!important;white-space:nowrap!important}
+.jh-home-special-copy .jh-birthday-jonny{color:#050507!important}
+.jh-home-special-copy .jh-birthday-hype{color:#F02D98!important}
+@media(max-width:600px){
+ html body #jh-home-upcoming-list .jh-home-upcoming-card .jh-tombola-one-line{
+  display:inline-block!important;white-space:nowrap!important;
+  font-size:clamp(10px,2.65vw,17px)!important;letter-spacing:-.045em!important;
+ }
+}
 </style>
 
 </body>
