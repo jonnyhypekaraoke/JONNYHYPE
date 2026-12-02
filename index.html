@@ -1690,6 +1690,45 @@ html body .hero .content>.jh-home-cta-stack>.links>a.btn.song-request-banner .so
  #jh-home-upcoming-list .jh-home-upcoming-card .jh-home-special-copy{font-size:11px!important}
 }
 </style>
+
+<style id="jh-home-date-tile-stacked-times-20261202">
+/* Orari dentro il riquadro data: due righe compatte, senza allargare la scheda. */
+html body #jh-home-upcoming-list .jh-home-upcoming-card{
+ grid-template-columns:88px minmax(0,1fr) 58px!important;
+ column-gap:9px!important;
+}
+html body #jh-home-upcoming-list .jh-home-upcoming-card>.jh-home-upcoming-date{
+ grid-column:1!important;grid-row:1!important;
+ display:flex!important;flex-direction:column!important;
+ align-items:center!important;justify-content:center!important;
+ gap:3px!important;width:88px!important;min-width:88px!important;max-width:88px!important;
+ min-height:94px!important;height:auto!important;padding:7px 4px!important;
+ box-sizing:border-box!important;overflow:hidden!important;
+}
+html body #jh-home-upcoming-list .jh-home-upcoming-card>.jh-home-upcoming-date>strong{
+ display:block!important;white-space:nowrap!important;line-height:1!important;
+}
+html body #jh-home-upcoming-list .jh-home-upcoming-card .jh-home-date-time{
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ justify-content:center!important;gap:1px!important;width:100%!important;
+ margin:0!important;padding:0!important;color:#050507!important;
+ font-size:clamp(10px,2.7vw,12px)!important;font-weight:900!important;
+ line-height:1.05!important;letter-spacing:-.02em!important;white-space:nowrap!important;
+}
+html body #jh-home-upcoming-list .jh-home-upcoming-card .jh-home-date-time span{display:block!important;white-space:nowrap!important}
+html body #jh-home-upcoming-list .jh-home-upcoming-card>.jh-home-upcoming-info{
+ grid-column:2!important;grid-row:1!important;gap:3px!important;min-width:0!important;
+}
+html body #jh-home-upcoming-list .jh-home-upcoming-card .jh-home-upcoming-venue{line-height:1.05!important}
+html body #jh-home-upcoming-list .jh-home-upcoming-card .jh-home-upcoming-place{margin:0!important;padding:0!important;line-height:1.12!important}
+html body #jh-home-upcoming-list .jh-home-upcoming-card>.jh-home-upcoming-info-badge{grid-column:3!important;grid-row:1!important}
+@media(max-width:390px){
+ html body #jh-home-upcoming-list .jh-home-upcoming-card{grid-template-columns:78px minmax(0,1fr) 54px!important;column-gap:7px!important}
+ html body #jh-home-upcoming-list .jh-home-upcoming-card>.jh-home-upcoming-date{width:78px!important;min-width:78px!important;max-width:78px!important;min-height:92px!important}
+ html body #jh-home-upcoming-list .jh-home-upcoming-card .jh-home-date-time{font-size:10px!important}
+ html body #jh-home-upcoming-list .jh-home-upcoming-card>.jh-home-upcoming-info-badge{width:54px!important;min-width:54px!important;max-width:54px!important}
+}
+</style>
 </head>
 <body>
 <div id="jh-site-topbar" class="jh-topbar"><a class="jh-logo-link" href="/" aria-label="JONNYHYPE Home"><span class="jh-wordmark" aria-label="JONNYHYPE"><span class="jh-wordmark-white">JONNY</span><span class="jh-wordmark-pink">HYPE</span></span></a><details id="jh-menu-master" class="jh-menu"><summary aria-label="Apri il menu del sito"><span class="jh-burger"></span></summary><nav class="jh-menu-panel jh-menu-numbered" aria-label="Menu principale"><a href="/"><span class="jh-menu-number">01</span><span class="jh-menu-label">HOME</span></a><a href="/eventi.html"><span class="jh-menu-number">02</span><span class="jh-menu-label">PROSSIMI EVENTI</span></a><a href="/karaoke.html"><span class="jh-menu-number">03</span><span class="jh-menu-label">RICHIEDI UNA CANZONE LIVE</span></a><a href="/show-battle.html"><span class="jh-menu-number">04</span><span class="jh-menu-label">SHOW BATTLE</span></a><a href="/ravenna-song-festival.html"><span class="jh-menu-number">05</span><span class="jh-menu-label">RAVENNA SONG FESTIVAL</span></a><a href="/team-rsf.html"><span class="jh-menu-number">06</span><span class="jh-menu-label">TEAM RSF</span></a><a href="/musica.html"><span class="jh-menu-number">07</span><span class="jh-menu-label">PRODUZIONI</span></a><a href="/galleria.html"><span class="jh-menu-number">08</span><span class="jh-menu-label">GALLERY</span></a><a href="/jonnyhype.html"><span class="jh-menu-number">09</span><span class="jh-menu-label">CHI È JONNYHYPE</span></a><a href="/community.html"><span class="jh-menu-number">10</span><span class="jh-menu-label">CHAT / COMMUNITY</span></a><a href="/contatti.html"><span class="jh-menu-number">11</span><span class="jh-menu-label">CONTATTI</span></a></nav></details></div>
@@ -2485,7 +2524,9 @@ html body .jh-rsf-square-bottom .jh-rsf-bottom-info {
    const subline=cityLabel||clean(x.address)||'';
    const category=clean(x.subtitle);const specialMatch=category.match(/^(.*?)(?:\s*[·•]\s*AUGURI\s+JONNYHYPE)\s*$/i);const categoryCopy=specialMatch?specialMatch[1].trim()+' · AUGURI':category;const categoryBrand=specialMatch;
    const colors=['pink','cyan','yellow'];
-   return '<a class="jh-home-upcoming-card'+(category?' is-special':'')+'" href="'+href+'" aria-label="INFO evento: '+esc(x.venue)+' '+esc(dateLabel)+'"><span class="jh-home-upcoming-date '+colors[index%colors.length]+'">'+esc(x.dayName)+'<strong>'+String(x.day).padStart(2,'0')+'.'+String(x.date.getMonth()+1).padStart(2,'0')+'</strong></span><span class="jh-home-upcoming-info"><strong class="jh-home-upcoming-venue">'+esc(x.venue)+'</strong><time class="jh-home-upcoming-time">'+esc(timeLabel)+'</time><span class="jh-home-upcoming-place">'+esc(subline)+'</span></span>'+(category?'<span class="jh-home-upcoming-category jh-home-special-banner"><span class="jh-home-special-copy">'+esc(categoryCopy)+'</span></span>':'')+'<span class="jh-home-upcoming-info-badge">INFO</span></a>';
+   const timeParts=timeLabel.split(/\s*[–-]\s*/).map(v=>v.trim()).filter(Boolean);
+   const timeInDate=timeParts.length>1?'<span class="jh-home-date-time"><span>'+esc(timeParts[0])+'</span><span>'+esc(timeParts[1])+'</span></span>':'<span class="jh-home-date-time"><span>'+esc(timeParts[0]||timeLabel)+'</span></span>';
+   return '<a class="jh-home-upcoming-card'+(category?' is-special':'')+'" href="'+href+'" aria-label="INFO evento: '+esc(x.venue)+' '+esc(dateLabel)+'"><span class="jh-home-upcoming-date '+colors[index%colors.length]+'">'+esc(x.dayName)+'<strong>'+String(x.day).padStart(2,'0')+'.'+String(x.date.getMonth()+1).padStart(2,'0')+'</strong>'+timeInDate+'</span><span class="jh-home-upcoming-info"><strong class="jh-home-upcoming-venue">'+esc(x.venue)+'</strong><span class="jh-home-upcoming-place">'+esc(subline)+'</span></span>'+(category?'<span class="jh-home-upcoming-category jh-home-special-banner"><span class="jh-home-special-copy">'+esc(categoryCopy)+'</span></span>':'')+'<span class="jh-home-upcoming-info-badge">INFO</span></a>';
   }).join('');
  }).catch(()=>{section.querySelector('.jh-home-upcoming-list').innerHTML='<div class="jh-home-upcoming-empty">Non è stato possibile caricare gli eventi. Consulta la sezione Prossimi Eventi.</div>';});
 })();
