@@ -5534,16 +5534,23 @@ html body #jh-home-upcoming-list .jh-home-upcoming-card>.jh-home-upcoming-info-b
 
 
 <style id="jh-december-special-events-home-20261202">
-/* Evidenza coerente per gli appuntamenti speciali: titolo separato da locale, orario e città. */
-.jh-home-upcoming-card.is-special .jh-home-special-banner{
- display:inline-flex!important;align-self:flex-start!important;align-items:center!important;
- max-width:100%!important;box-sizing:border-box!important;margin-top:5px!important;
- padding:8px 12px!important;border-radius:9px!important;
- background:#8954E9!important;color:#fff!important;
+/* Banner speciali: cartiglio bianco, pulito e leggibile, con firma fucsia JONNYHYPE. */
+html body #jh-home-upcoming-list .jh-home-upcoming-card.is-special .jh-home-special-banner{
+ display:flex!important;align-items:center!important;justify-content:flex-start!important;
+ align-self:stretch!important;width:100%!important;max-width:100%!important;
+ box-sizing:border-box!important;margin:7px 0 0!important;padding:10px 12px 10px 16px!important;
+ position:relative!important;overflow:hidden!important;
+ border:1px solid rgba(240,45,152,.38)!important;border-radius:11px!important;
+ background:#fff!important;color:#08080a!important;
+ box-shadow:0 3px 12px rgba(0,0,0,.18),inset 4px 0 0 #F02D98!important;
  font-family:Montserrat,Arial,sans-serif!important;font-size:clamp(11px,3vw,14px)!important;
- font-weight:900!important;letter-spacing:.025em!important;line-height:1.2!important;
- text-transform:uppercase!important;white-space:normal!important;
+ font-weight:900!important;letter-spacing:.015em!important;line-height:1.18!important;
+ text-transform:uppercase!important;white-space:normal!important;text-align:left!important;
 }
-.jh-home-upcoming-card.is-special{border-color:#8954E9!important}
-.jh-home-upcoming-card.is-special .jh-home-upcoming-venue{overflow-wrap:normal!important;word-break:normal!important}
+html body #jh-home-upcoming-list .jh-home-upcoming-card.is-special .jh-home-special-copy{
+ display:block!important;width:100%!important;color:#08080a!important;
+ font-weight:900!important;line-height:1.18!important;overflow-wrap:normal!important;
+ word-break:normal!important;text-align:left!important;
+}
+html body #jh-home-upcoming-list .jh-home-upcoming-card.is-special{border-color:rgba(240,45,152,.65)!important}
 </style>
