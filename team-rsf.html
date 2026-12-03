@@ -288,24 +288,32 @@ html body .jh-topbar details.jh-menu[open]>summary .jh-burger:after{top:0!import
 })();
 </script>
 
-<style id="jh-team-page-spacing-fix-20261203">
-/* Schede ospiti: elimina spazi vuoti e mantiene le locandine aderenti tra loro */
-.artists{margin:4px 0 32px!important;padding:0!important}
-.artist-list{gap:14px!important}
-.artist.has-poster{
-  display:block!important;width:100%!important;height:auto!important;
-  min-height:0!important;margin:0!important;padding:0!important;
-  line-height:0!important;overflow:hidden!important;
+
+<style id="jh-team-page-real-spacing-fix-20261203">
+/* Ogni locandina occupa solo la propria altezza naturale; nessuna riga elastica */
+.artist-list{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ gap:12px!important;width:100%!important;height:auto!important;
+ grid-template-rows:none!important;max-width:760px!important;margin:0 auto!important;
 }
-.artist.has-poster .poster{
-  display:block!important;width:100%!important;height:auto!important;
-  max-height:none!important;margin:0!important;padding:0!important;
-  border-radius:14px!important;vertical-align:top!important;
+.artist-list>.artist.has-poster{
+ display:block!important;position:relative!important;flex:0 0 auto!important;
+ width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+ aspect-ratio:auto!important;align-self:flex-start!important;justify-self:stretch!important;
+ margin:0!important;padding:0!important;overflow:hidden!important;
+ border:0!important;border-radius:14px!important;background:transparent!important;
+ line-height:0!important;
+}
+.artist-list>.artist.has-poster>.poster{
+ display:block!important;position:static!important;float:none!important;
+ width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+ aspect-ratio:auto!important;object-fit:contain!important;
+ margin:0!important;padding:0!important;border-radius:14px!important;
+ vertical-align:top!important;
 }
 @media(max-width:430px){
-  .artist-list{gap:12px!important}
-  .artist.has-poster{margin:0!important;padding:0!important}
-  .artist.has-poster .poster{border-radius:14px!important}
+ .artist-list{gap:10px!important}
+ .artist-list>.artist.has-poster,.artist-list>.artist.has-poster>.poster{border-radius:12px!important}
 }
 </style>
 </body>
