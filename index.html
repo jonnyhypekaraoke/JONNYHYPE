@@ -2509,7 +2509,7 @@ html body .jh-rsf-square-bottom .jh-rsf-bottom-info {
    const map=detail.querySelector('.venue-link')?.getAttribute('href')||'';
    const calendar=card.querySelector('.event-actions .event-cta:not(.whatsapp-cta)')?.getAttribute('href')||'';
    return {date,dayName,day,monthName,kind,venue,subtitle,time,address,city,desc,booking,map,calendar};
-  }).filter(x=>x&&x.venue&&x.time);
+  }).filter(x=>x&&x.venue&&(x.time||x.venue.toUpperCase()==='FESTA PRIVATA'));
   const unique=new Map();rows.forEach(x=>unique.set([x.date.toISOString().slice(0,10),x.venue,x.time].join('|'),x));
   const sorted=[...unique.values()].sort((a,b)=>a.date-b.date);
   const list=section.querySelector('.jh-home-upcoming-list');
@@ -2520,7 +2520,7 @@ html body .jh-rsf-square-bottom .jh-rsf-bottom-info {
    const query=new URLSearchParams({venue:x.venue,date:localDate});
    const href='/evento.html?'+query.toString();
    const rawTime=clean(x.time).replace(/^DALLE\s*/i,'').replace(/\s*(?:-|–|—|ALLE|A)\s*/i,'|').split('|').map(v=>v.trim()).filter(Boolean);
-   const timeLabel=rawTime.length>1?rawTime[0]+' - '+rawTime[1]:(rawTime[0]||clean(x.time));
+   const timeLabel=x.time?(rawTime.length>1?rawTime[0]+' - '+rawTime[1]:(rawTime[0]||clean(x.time))):'';
    const cityLabel=clean(x.city||x.address);
    const subline=cityLabel||clean(x.address)||'';
    const category=clean(x.subtitle);
@@ -2529,8 +2529,8 @@ html body .jh-rsf-square-bottom .jh-rsf-bottom-info {
    else if(/TOMBOLA\s+LA SMORFIA DELLO SPETTACOLO/i.test(category)) categoryMarkup='<span class="jh-tombola-one-line">TOMBOLA LA SMORFIA DELLO SPETTACOLO</span>';
    else if(/THE CHRISTMAS SHOW\s+INSIEME A GIULIA ROSSI/i.test(category)) categoryMarkup='THE CHRISTMAS SHOW<br>INSIEME A GIULIA ROSSI';
    const colors=['pink','cyan','yellow'];
-   const timeParts=timeLabel.split(/\s*[–-]\s*/).map(v=>v.trim()).filter(Boolean);
-   const timeInDate=timeParts.length>1?'<span class="jh-home-date-time"><span>'+esc(timeParts[0])+'</span><span class="jh-home-time-separator">-</span><span>'+esc(timeParts[1])+'</span></span>':'<span class="jh-home-date-time"><span>'+esc(timeParts[0]||timeLabel)+'</span></span>';
+   const timeParts=timeLabel?timeLabel.split(/\s*[–-]\s*/).map(v=>v.trim()).filter(Boolean):[];
+   const timeInDate=timeParts.length>1?'<span class="jh-home-date-time"><span>'+esc(timeParts[0])+'</span><span class="jh-home-time-separator">-</span><span>'+esc(timeParts[1])+'</span></span>':(timeLabel?'<span class="jh-home-date-time"><span>'+esc(timeParts[0]||timeLabel)+'</span></span>':'');
    return '<a class="jh-home-upcoming-card'+(category?' is-special':'')+'" href="'+href+'" aria-label="INFO evento: '+esc(x.venue)+' '+esc(dateLabel)+'"><span class="jh-home-upcoming-date '+colors[index%colors.length]+'">'+esc(x.dayName)+'<strong>'+String(x.day).padStart(2,'0')+'.'+String(x.date.getMonth()+1).padStart(2,'0')+'</strong>'+timeInDate+'</span><span class="jh-home-upcoming-info"><strong class="jh-home-upcoming-venue">'+esc(x.venue)+'</strong><span class="jh-home-upcoming-place">'+esc(subline)+'</span></span>'+(category?'<span class="jh-home-upcoming-category jh-home-special-banner"><span class="jh-home-special-copy">'+categoryMarkup+'</span></span>':'')+'<span class="jh-home-upcoming-info-badge">INFO</span></a>';
   }).join('');
  }).catch(()=>{section.querySelector('.jh-home-upcoming-list').innerHTML='<div class="jh-home-upcoming-empty">Non è stato possibile caricare gli eventi. Consulta la sezione Prossimi Eventi.</div>';});
