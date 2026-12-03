@@ -5791,3 +5791,18 @@ html body .jh-home-upcoming-top .jh-home-upcoming-subtitle{
   opacity:1!important;
 }
 </style>
+
+<style id="jh-home-team-carousel-autoscroll-restore-20261203">
+/* Ripristina lo scorrimento automatico continuo del carosello ospiti nella HOME. */
+html body .jh-rsf-disclosure .jh-team-track{
+  animation:jhTeamScroll 70s linear infinite!important;
+  animation-play-state:running!important;
+  transform:translateX(0);
+}
+@media(prefers-reduced-motion:reduce){
+  html body .jh-rsf-disclosure .jh-team-track{
+    animation:none!important;
+    transform:none!important;
+  }
+}
+</style>
