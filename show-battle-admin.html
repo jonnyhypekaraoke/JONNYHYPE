@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="it">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#050507">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#050507"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SHOW BATTLE"><link rel="manifest" href="/show-battle-app.webmanifest"><link rel="apple-touch-icon" href="/icon-512.png.png">
 <title>GESTIONE VOTAZIONI | SHOW BATTLE</title>
 <style>
 :root{--pink:#F02D98;--bg:#070709;--panel:#131318;--line:#36363f;--muted:#aaaab3}
@@ -48,7 +48,7 @@ button{border:0;border-radius:9px;padding:14px 17px;font-size:12px;font-weight:9
 const URL="https://ssmjpiinbmavzibdfuia.supabase.co", KEY="sb_publishable_p-Zxjghf8l2CTqQvmmpY-w_5JagRJ5w", API="https://ssmjpiinbmavzibdfuia.supabase.co/functions/v1/show-battle-api";
 const login=document.getElementById('login'),dash=document.getElementById('dashboard');
 let session=null,state=null;
-try{window.localStorage.removeItem('show_battle_admin_token');session=null}catch(e){session=null}
+try{session=window.localStorage.getItem('show_battle_admin_token')||null}catch(e){session=null}
 const headers=()=>({'apikey':KEY,'Content-Type':'application/json'});
 async function api(action,extra={}){const r=await fetch(API,{method:'POST',headers:headers(),body:JSON.stringify({action,token:session,...extra})});const j=await r.json();if(r.status===401)showSession(null);return j}
 function showSession(s){session=s;try{if(s)window.localStorage.setItem('show_battle_admin_token',s);else window.localStorage.removeItem('show_battle_admin_token')}catch(e){}login.classList.toggle('hidden',!!s);dash.classList.toggle('hidden',!s);if(s)refresh()}
@@ -62,6 +62,7 @@ async function photoData(file){if(!file||!/^image\/(jpeg|png|webp)$/.test(file.t
 document.getElementById('singer-editor').addEventListener('change',e=>{const input=e.target.closest('[data-file]');if(!input||!input.files?.[0])return;const id=input.dataset.file,preview=document.getElementById('preview-'+id);const url=URL.createObjectURL(input.files[0]);preview.innerHTML='<img src="'+url+'" alt="Anteprima foto selezionata">';document.getElementById('edit-msg').textContent='Foto selezionata. Premi CARICA FOTO per inviarla.'});
 document.getElementById('singer-editor').addEventListener('click',async e=>{const up=e.target.closest('[data-upload]');if(up){const id=up.dataset.upload,file=document.querySelector('[data-file="'+id+'"]').files?.[0],msg=document.getElementById('edit-msg');if(!file){msg.textContent='Prima premi SCEGLI FOTO e seleziona un’immagine.';return}up.disabled=true;msg.textContent='Caricamento foto in corso…';try{const image_data=await photoData(file);const result=await api('admin_upload_photo',{singer_id:id,image_data});if(!result.ok)throw new Error(result.message||'Caricamento non riuscito.');document.querySelector('[data-photo="'+id+'"]').value=result.photo_url;msg.textContent='Foto caricata. Ora premi SALVA SCHEDA.';document.getElementById('preview-'+id).innerHTML='<img src="'+result.photo_url+'" alt="Foto caricata">'}catch(err){msg.textContent=err.message||'Errore durante il caricamento.'}finally{up.disabled=false}return}const b=e.target.closest('[data-save]');if(!b)return;const id=b.dataset.save,name=document.querySelector('[data-name="'+id+'"]').value.trim(),photo=document.querySelector('[data-photo="'+id+'"]').value.trim();const j=await api('admin_pin_update_singer',{singer_id:id,name,photo_url:photo||null});document.getElementById('edit-msg').textContent=j.message||'Operazione non riuscita.';await refresh()});
 document.getElementById('logout').addEventListener('click',()=>showSession(null));
-if(session)showSession(session);else loginWithPrivateLink();
+if(session){const saved=session;session=null;fetch(API,{method:'POST',headers:headers(),body:JSON.stringify({action:'admin_session_check',token:saved})}).then(r=>r.json()).then(j=>{if(j.ok)showSession(saved);else{showSession(null);loginWithPrivateLink()}}).catch(()=>{showSession(null);document.getElementById('login-msg').textContent='Connessione non disponibile. Riprova.'})}else loginWithPrivateLink();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/service-worker.js?v=68',{updateViaCache:'none'}).catch(()=>{});
 </script>
 </body></html>
