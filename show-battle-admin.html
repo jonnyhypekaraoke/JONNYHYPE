@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#050507">
+<title>GESTIONE VOTAZIONI | SHOW BATTLE</title>
+<style>
+:root{--pink:#F02D98;--bg:#070709;--panel:#131318;--line:#36363f;--muted:#aaaab3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:Manrope,Arial,sans-serif}
+header{padding:18px 5vw;border-bottom:1px solid #292930;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-size:30px;font-weight:900;letter-spacing:-.08em;color:#fff;text-decoration:none}.brand span{color:var(--pink)}
+header a:last-child{font-size:12px;color:#fff;text-decoration:none;border:1px solid #45454d;padding:11px 13px;border-radius:9px}
+main{width:min(760px,92vw);margin:28px auto 60px}h1{font-size:clamp(28px,6vw,42px);margin:0 0 6px;letter-spacing:-.04em}p{color:#c6c6cc;line-height:1.6}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:20px;margin:16px 0}
+label{display:block;font-size:12px;font-weight:800;color:#ddd;margin:12px 0 7px}
+input{display:block;width:100%;padding:13px;border-radius:9px;border:1px solid #484850;background:#09090d;color:#fff;font-size:16px}
+button{border:0;border-radius:9px;padding:14px 17px;font-size:12px;font-weight:900;letter-spacing:.06em;cursor:pointer}
+.primary{background:var(--pink);color:#fff;width:100%;margin-top:12px}.green{background:#176044;color:#fff}.red{background:#a92d3d;color:#fff}.secondary{background:#27272e;color:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row button{flex:1;min-width:145px}
+.status{padding:13px;border-radius:10px;font-weight:900;font-size:13px;margin:12px 0}
+.open{background:#123a2b;border:1px solid #247a57;color:#83dfac}.closed{background:#35151b;border:1px solid #a93c4c;color:#ff9eaa}
+.note{font-size:12px;color:#999;line-height:1.6}.hidden{display:none!important}
+.singer{padding:14px 0;border-top:1px solid #333;display:grid;grid-template-columns:1fr 1fr;gap:9px}.singer:first-of-type{border-top:0}
+.singer small{grid-column:1/-1;color:var(--pink);font-weight:900}.singer input{font-size:14px}
+.msg{min-height:22px;color:#fff;font-size:13px}
+@media(max-width:560px){.singer{grid-template-columns:1fr}.row button{width:100%}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="/">JONNY<span>HYPE</span></a><a href="/show-battle.html">PAGINA SHOW BATTLE</a></header>
+<main>
+<h1>GESTIONE <span style="color:var(--pink)">SHOW BATTLE</span></h1>
+<p>Pannello riservato all'organizzazione. Da qui puoi aprire e chiudere le votazioni e aggiornare i nomi dei cantanti.</p>
+<section class="card" id="login">
+<h2>ACCESSO RISERVATO</h2>
+<p>Inserisci l'indirizzo email autorizzato. Riceverai un link di accesso temporaneo.</p>
+<label for="email">EMAIL AMMINISTRATORE</label><input id="email" type="email" autocomplete="email" placeholder="La tua email" required>
+<button class="primary" id="send-link">INVIA LINK DI ACCESSO</button>
+<div class="msg" id="login-msg" aria-live="polite"></div>
+<p class="note">Solo l'indirizzo email autorizzato dall'organizzazione potrà gestire la votazione.</p>
+</section>
+<section id="dashboard" class="hidden">
+<div class="card"><div id="vote-status" class="status closed">VOTAZIONI CHIUSE</div><div class="row"><button id="open-votes" class="green">APRI VOTAZIONE</button><button id="close-votes" class="red">CHIUDI VOTAZIONE</button></div><div class="msg" id="action-msg" aria-live="polite"></div><p class="note">Quando chiudi, il sistema rifiuta immediatamente nuovi voti. I voti già registrati restano salvati e visibili nella classifica pubblica.</p></div>
+<div class="card"><h2>CLASSIFICHE LIVE</h2><div id="results"></div><p class="note">I conteggi vengono aggiornati ogni 5 secondi.</p></div>
+<div class="card"><h2>GESTIONE CANTANTI</h2><p class="note">Puoi sostituire i segnaposto con i nomi reali e inserire il link HTTPS alla foto. Le modifiche diventano visibili nella pagina pubblica.</p><div id="singer-editor"></div><div class="msg" id="edit-msg" aria-live="polite"></div></div>
+<div class="card"><button class="secondary" id="logout">ESCI DAL PANNELLO</button></div>
+</section>
+</main>
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+const URL="https://ssmjpiinbmavzibdfuia.supabase.co", KEY="sb_publishable_p-Zxjghf8l2CTqQvmmpY-w_5JagRJ5w", API="https://ssmjpiinbmavzibdfuia.supabase.co/functions/v1/show-battle-api";
+const sb=createClient(URL,KEY);
+const login=document.getElementById('login'),dash=document.getElementById('dashboard');
+let session=null,state=null;
+const headers=()=>({'apikey':KEY,'Authorization':'Bearer '+session.access_token,'Content-Type':'application/json'});
+async function api(action,extra={}){const r=await fetch(API,{method:'POST',headers:headers(),body:JSON.stringify({action,...extra})});return await r.json()}
+function showSession(s){session=s;login.classList.toggle('hidden',!!s);dash.classList.toggle('hidden',!s);if(s)refresh()}
+async function refresh(){try{const r=await fetch(API,{headers:{'apikey':KEY},cache:'no-store'});const j=await r.json();if(j.ok){state=j.state;render()}}catch(e){document.getElementById('action-msg').textContent='Errore nel caricamento dei dati.'}}
+function render(){if(!state)return;const st=document.getElementById('vote-status');st.className='status '+(state.is_open?'open':'closed');st.textContent=state.is_open?'VOTAZIONI APERTE':'VOTAZIONI CHIUSE';document.getElementById('results').innerHTML='<h3>VOTI SQUADRE</h3>'+state.teams.map(t=>'<p><b>'+t.name+'</b>: '+t.votes+' voti</p>').join('')+'<h3>VOTI CANTANTI</h3>'+state.singers.map(s=>'<p>'+s.name+': <b>'+s.votes+'</b> voti</p>').join('');document.getElementById('singer-editor').innerHTML=state.singers.map(s=>'<div class="singer"><small>'+(s.team_id==='bianchi'?'TEAM RSF – BIANCHI':'TEAM KARAOKISTI – BLU')+'</small><label>NOME<input data-name="'+s.id+'" value="'+esc(s.name)+'" maxlength="80"></label><label>URL FOTO HTTPS<input data-photo="'+s.id+'" value="'+esc(s.photo_url||'')+'" placeholder="https://..."></label><button class="secondary" data-save="'+s.id+'">SALVA SCHEDA</button></div>').join('')}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.getElementById('send-link').addEventListener('click',async()=>{const email=document.getElementById('email').value.trim();if(!email){document.getElementById('login-msg').textContent='Inserisci la tua email.';return}const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+'/show-battle-admin.html'}});document.getElementById('login-msg').textContent=error?error.message:'Se l’indirizzo è autorizzato, riceverai un link per accedere. Controlla anche la posta indesiderata.'});
+document.getElementById('open-votes').addEventListener('click',async()=>{const j=await api('admin_set_open',{open:true});document.getElementById('action-msg').textContent=j.message||'Operazione non riuscita.';await refresh()});
+document.getElementById('close-votes').addEventListener('click',async()=>{const j=await api('admin_set_open',{open:false});document.getElementById('action-msg').textContent=j.message||'Operazione non riuscita.';await refresh()});
+document.getElementById('singer-editor').addEventListener('click',async e=>{const b=e.target.closest('[data-save]');if(!b)return;const id=b.dataset.save,name=document.querySelector('[data-name="'+id+'"]').value.trim(),photo=document.querySelector('[data-photo="'+id+'"]').value.trim();const j=await api('admin_update_singer',{singer_id:id,name,photo_url:photo||null});document.getElementById('edit-msg').textContent=j.message||'Operazione non riuscita.';await refresh()});
+document.getElementById('logout').addEventListener('click',async()=>{await sb.auth.signOut();showSession(null)});
+sb.auth.onAuthStateChange((_event,s)=>showSession(s));
+const {data:{session:current}}=await sb.auth.getSession();showSession(current);
+setInterval(()=>{if(session)refresh()},5000);
+</script>
+</body></html>
