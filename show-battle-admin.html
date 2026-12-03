@@ -32,11 +32,11 @@ button{border:0;border-radius:9px;padding:14px 17px;font-size:12px;font-weight:9
 <p>Pannello riservato all'organizzazione. Da qui puoi aprire e chiudere le votazioni e aggiornare i nomi dei cantanti.</p>
 <section class="card" id="login">
 <h2>ACCESSO RISERVATO</h2>
-<p>Inserisci l'indirizzo email autorizzato. Riceverai un link di accesso temporaneo.</p>
-<label for="email">EMAIL AMMINISTRATORE</label><input id="email" type="email" autocomplete="email" placeholder="La tua email" required>
-<button class="primary" id="send-link">INVIA LINK DI ACCESSO</button>
+<p>Inserisci il PIN amministratore a 6 cifre.</p>
+<label for="pin">PIN AMMINISTRATORE</label><input id="pin" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" placeholder="••••••" required>
+<button class="primary" id="pin-login">ACCEDI AL PANNELLO</button>
 <div class="msg" id="login-msg" aria-live="polite"></div>
-<p class="note">Solo l'indirizzo email autorizzato dall'organizzazione potrà gestire la votazione.</p>
+<p class="note">Sessione amministrativa protetta e temporanea. Dopo 12 ore sarà necessario inserire nuovamente il PIN.</p>
 </section>
 <section id="dashboard" class="hidden">
 <div class="card"><div id="vote-status" class="status closed">VOTAZIONI CHIUSE</div><div class="row"><button id="open-votes" class="green">APRI VOTAZIONE</button><button id="close-votes" class="red">CHIUDI VOTAZIONE</button></div><div class="msg" id="action-msg" aria-live="polite"></div><p class="note">Quando chiudi, il sistema rifiuta immediatamente nuovi voti. I voti già registrati restano salvati e visibili nella classifica pubblica.</p></div>
@@ -46,29 +46,20 @@ button{border:0;border-radius:9px;padding:14px 17px;font-size:12px;font-weight:9
 </section>
 </main>
 <script type="module">
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 const URL="https://ssmjpiinbmavzibdfuia.supabase.co", KEY="sb_publishable_p-Zxjghf8l2CTqQvmmpY-w_5JagRJ5w", API="https://ssmjpiinbmavzibdfuia.supabase.co/functions/v1/show-battle-api";
-const sb=createClient(URL,KEY);
 const login=document.getElementById('login'),dash=document.getElementById('dashboard');
-let session=null,state=null;
-const headers=()=>({'apikey':KEY,'Authorization':'Bearer '+session.access_token,'Content-Type':'application/json'});
-async function api(action,extra={}){const r=await fetch(API,{method:'POST',headers:headers(),body:JSON.stringify({action,...extra})});return await r.json()}
-function showSession(s){session=s;login.classList.toggle('hidden',!!s);dash.classList.toggle('hidden',!s);if(s)refresh()}
-async function refresh(){try{const r=await fetch(API,{headers:{'apikey':KEY},cache:'no-store'});const j=await r.json();if(j.ok){state=j.state;render()}}catch(e){document.getElementById('action-msg').textContent='Errore nel caricamento dei dati.'}}
+let session=localStorage.getItem('show_battle_admin_token')||null,state=null;
+const headers=()=>({'apikey':KEY,'Content-Type':'application/json'});
+async function api(action,extra={}){const r=await fetch(API,{method:'POST',headers:headers(),body:JSON.stringify({action,token:session,...extra})});const j=await r.json();if(r.status===401&&action!=='admin_pin_login')showSession(null);return j}
+function showSession(s){session=s;if(s)localStorage.setItem('show_battle_admin_token',s);else localStorage.removeItem('show_battle_admin_token');login.classList.toggle('hidden',!!s);dash.classList.toggle('hidden',!s);if(s)refresh()}
+function refresh(){try{const r=await fetch(API,{headers:{'apikey':KEY},cache:'no-store'});const j=await r.json();if(j.ok){state=j.state;render()}}catch(e){document.getElementById('action-msg').textContent='Errore nel caricamento dei dati.'}}
 function render(){if(!state)return;const st=document.getElementById('vote-status');st.className='status '+(state.is_open?'open':'closed');st.textContent=state.is_open?'VOTAZIONI APERTE':'VOTAZIONI CHIUSE';document.getElementById('results').innerHTML='<h3>VOTI SQUADRE</h3>'+state.teams.map(t=>'<p><b>'+t.name+'</b>: '+t.votes+' voti</p>').join('')+'<h3>VOTI CANTANTI</h3>'+state.singers.map(s=>'<p>'+s.name+': <b>'+s.votes+'</b> voti</p>').join('');document.getElementById('singer-editor').innerHTML=state.singers.map(s=>'<div class="singer"><small>'+(s.team_id==='bianchi'?'TEAM RSF – BIANCHI':'TEAM KARAOKISTI – BLU')+'</small><label>NOME<input data-name="'+s.id+'" value="'+esc(s.name)+'" maxlength="80"></label><label>URL FOTO HTTPS<input data-photo="'+s.id+'" value="'+esc(s.photo_url||'')+'" placeholder="https://..."></label><button class="secondary" data-save="'+s.id+'">SALVA SCHEDA</button></div>').join('')}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-document.getElementById('send-link').addEventListener('click',async()=>{const email=document.getElementById('email').value.trim();if(!email){document.getElementById('login-msg').textContent='Inserisci la tua email.';return}const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:'https://jonnyhype.it/show-battle-admin.html',shouldCreateUser:false}});document.getElementById('login-msg').textContent=error?('Errore accesso: '+error.message):'Richiesta inviata. Apri il link dalla stessa email e attendi il ritorno automatico a questa pagina. Non richiedere un altro link se ne hai già ricevuto uno.'});
+document.getElementById('pin-login').addEventListener('click',async()=>{const pin=document.getElementById('pin').value.trim(),msg=document.getElementById('login-msg');if(!/^\d{6}$/.test(pin)){msg.textContent='Inserisci il PIN di 6 cifre.';return}msg.textContent='Verifica in corso…';try{const r=await fetch(API,{method:'POST',headers:headers(),body:JSON.stringify({action:'admin_pin_login',pin})});const j=await r.json();if(!r.ok||!j.ok){msg.textContent=j.message||'Accesso non riuscito.';return}document.getElementById('pin').value='';showSession(j.token);msg.textContent=''}catch(e){msg.textContent='Connessione non disponibile. Riprova.'}});
 document.getElementById('open-votes').addEventListener('click',async()=>{const j=await api('admin_set_open',{open:true});document.getElementById('action-msg').textContent=j.message||'Operazione non riuscita.';await refresh()});
 document.getElementById('close-votes').addEventListener('click',async()=>{const j=await api('admin_set_open',{open:false});document.getElementById('action-msg').textContent=j.message||'Operazione non riuscita.';await refresh()});
 document.getElementById('singer-editor').addEventListener('click',async e=>{const b=e.target.closest('[data-save]');if(!b)return;const id=b.dataset.save,name=document.querySelector('[data-name="'+id+'"]').value.trim(),photo=document.querySelector('[data-photo="'+id+'"]').value.trim();const j=await api('admin_update_singer',{singer_id:id,name,photo_url:photo||null});document.getElementById('edit-msg').textContent=j.message||'Operazione non riuscita.';await refresh()});
-document.getElementById('logout').addEventListener('click',async()=>{await sb.auth.signOut();showSession(null)});
-sb.auth.onAuthStateChange((_event,s)=>showSession(s));
-// Mostra in pagina eventuali errori restituiti da Supabase dopo il clic sul link.
-const hashParams=new URLSearchParams(location.hash.slice(1));
-const authError=hashParams.get('error_description')||hashParams.get('error');
-if(authError){document.getElementById('login-msg').textContent='Accesso non completato: '+decodeURIComponent(authError.replace(/\\+/g,' '));}
-const {data:{session:current}}=await sb.auth.getSession();showSession(current);
-if(current && location.hash){history.replaceState(null,'',location.pathname+location.search);}
-setInterval(()=>{if(session)refresh()},5000);
+document.getElementById('logout').addEventListener('click',()=>showSession(null));
+if(session)showSession(session);
 </script>
 </body></html>
