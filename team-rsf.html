@@ -287,6 +287,27 @@ html body .jh-topbar details.jh-menu[open]>summary .jh-burger:after{top:0!import
   new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(scan))).observe(document.documentElement,{childList:true,subtree:true});
 })();
 </script>
+
+<style id="jh-team-page-spacing-fix-20261203">
+/* Schede ospiti: elimina spazi vuoti e mantiene le locandine aderenti tra loro */
+.artists{margin:4px 0 32px!important;padding:0!important}
+.artist-list{gap:14px!important}
+.artist.has-poster{
+  display:block!important;width:100%!important;height:auto!important;
+  min-height:0!important;margin:0!important;padding:0!important;
+  line-height:0!important;overflow:hidden!important;
+}
+.artist.has-poster .poster{
+  display:block!important;width:100%!important;height:auto!important;
+  max-height:none!important;margin:0!important;padding:0!important;
+  border-radius:14px!important;vertical-align:top!important;
+}
+@media(max-width:430px){
+  .artist-list{gap:12px!important}
+  .artist.has-poster{margin:0!important;padding:0!important}
+  .artist.has-poster .poster{border-radius:14px!important}
+}
+</style>
 </body>
 </html>
 
