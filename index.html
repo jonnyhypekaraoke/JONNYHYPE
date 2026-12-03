@@ -4013,8 +4013,12 @@ html body #jh-home-upcoming-list .jh-home-upcoming-card .jh-home-date-time span{
 }
 .jh-rsf-disclosure .jh-team-person img{
  display:block!important;width:100%!important;height:auto!important;aspect-ratio:1/1!important;
- max-width:none!important;object-fit:cover!important;object-position:50% 0%!important;
+ max-width:none!important;object-fit:cover!important;object-position:50% 12%!important;
  margin:0 auto 7px!important;
+}
+/* Solo Giulia: esclude la fascia nera superiore dal ritratto circolare. */
+.jh-rsf-disclosure .jh-team-person img[alt="GIULIA ROSSI"]{
+ object-position:50% 28%!important;
 }
 .jh-rsf-disclosure .jh-team-person span{
  display:block!important;width:100%!important;white-space:normal!important;
