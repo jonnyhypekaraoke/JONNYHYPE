@@ -318,19 +318,26 @@ html body .jh-topbar details.jh-menu[open]>summary .jh-burger:after{top:0!import
 </style>
 
 <style id="jh-giulia-rossi-poster-crop-20261203">
-/* Giulia Rossi: elimina solo il margine nero vuoto superiore della locandina. */
-.artist-list>.artist.has-poster:nth-child(4){
- aspect-ratio:851 / 1559!important;
+/* Ritaglio isolato: solo la locandina identificata dall'alt Giulia Rossi. */
+.artist-list>.artist.has-poster:has(> img.poster[alt="GIULIA ROSSI"]){
+ display:block!important;
+ position:relative!important;
+ width:100%!important;
  height:auto!important;
+ aspect-ratio:851 / 1559!important;
  overflow:hidden!important;
 }
-.artist-list>.artist.has-poster:nth-child(4)>.poster{
+.artist-list>.artist.has-poster:has(> img.poster[alt="GIULIA ROSSI"])>.poster{
  display:block!important;
+ position:absolute!important;
+ inset:0!important;
  width:100%!important;
  height:100%!important;
- aspect-ratio:851 / 1559!important;
+ max-height:none!important;
+ aspect-ratio:auto!important;
  object-fit:cover!important;
  object-position:center bottom!important;
+ margin:0!important;
 }
 </style>
 
