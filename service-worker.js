@@ -1,4 +1,4 @@
-const CACHE_NAME = "jonnyhype-site-v68";
+const CACHE_NAME = "jonnyhype-site-v69";
 const CORE_ASSETS = [
   "/",
   "/index.html",
