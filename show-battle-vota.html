@@ -34,6 +34,103 @@ h1{font-size:clamp(34px,7vw,60px);line-height:1.02;letter-spacing:-.05em;margin:
 .msg{min-height:22px;text-align:center;color:#fff;font-size:13px;padding:10px 0}.small{font-size:11px;color:#777;text-align:center;padding:18px 0 30px;line-height:1.6}
 @media(max-width:680px){.singers{grid-template-columns:repeat(2,minmax(0,1fr))}.photo{height:165px}.teams{gap:10px}.team{padding:15px 11px}.team h3{font-size:16px;min-height:60px}.count{font-size:32px}}
 @media(max-width:360px){.singers{gap:9px}.photo{height:140px}.singer-info{padding:10px}}
+
+/* SHOW-BATTLE TV STAGE REFRESH */
+body{
+ background:
+  radial-gradient(ellipse at 50% 5%,rgba(240,45,152,.17),transparent 38rem),
+  radial-gradient(ellipse at 4% 32%,rgba(47,126,255,.09),transparent 25rem),
+  #050507;
+}
+.sb-top{position:relative;border-bottom:1px solid rgba(240,45,152,.28);background:rgba(5,5,7,.82);backdrop-filter:blur(14px)}
+.sb-brand{filter:drop-shadow(0 0 16px rgba(240,45,152,.18))}
+.sb-back{border-color:rgba(255,255,255,.2);background:linear-gradient(180deg,#202027,#101014);box-shadow:0 5px 18px #0008}
+.hero{
+ position:relative;isolation:isolate;overflow:hidden;
+ padding:clamp(38px,8vw,76px) 18px 34px;
+ margin:18px 0 26px;border:1px solid rgba(255,255,255,.1);border-radius:24px;
+ background:
+  radial-gradient(ellipse at 50% 0%,rgba(240,45,152,.25),transparent 55%),
+  linear-gradient(180deg,rgba(26,19,30,.97),rgba(9,9,13,.98));
+ box-shadow:0 18px 60px #0009,inset 0 1px 0 #ffffff17;
+}
+.hero:before,.hero:after{content:"";position:absolute;z-index:-1;pointer-events:none}
+.hero:before{
+ width:75%;height:130%;left:12%;top:-54%;
+ background:linear-gradient(105deg,transparent 15%,rgba(255,255,255,.055) 48%,transparent 78%);
+ transform:rotate(-12deg);filter:blur(8px)
+}
+.hero:after{
+ inset:auto 8% 0;height:2px;
+ background:linear-gradient(90deg,transparent,var(--pink),#fff,var(--pink),transparent);
+ box-shadow:0 0 18px rgba(240,45,152,.8)
+}
+.eyebrow{display:inline-block;padding:8px 14px;border:1px solid rgba(240,45,152,.45);border-radius:99px;background:#f02d9815;text-shadow:0 0 16px #f02d9866}
+h1{font-size:clamp(38px,8vw,72px);text-shadow:0 5px 25px #000,0 0 34px #f02d982b}
+.hero p{font-size:clamp(14px,2.4vw,18px);max-width:620px}
+.status{
+ max-width:430px;margin-top:24px;border-radius:999px;
+ box-shadow:0 8px 26px #0007,inset 0 1px 0 #ffffff18
+}
+.status.open{background:linear-gradient(110deg,#123b2c,#174c38);border-color:#39b87d;color:#a6f2c8}
+.status.closed{background:linear-gradient(110deg,#35151d,#4b1928);border-color:#b84b67;color:#ffb1c1}
+.section{padding:30px 0 40px;border-top:1px solid rgba(255,255,255,.13)}
+.section h2{font-size:clamp(25px,4.5vw,36px);text-shadow:0 3px 15px #000}
+.hint{font-size:14px;max-width:680px}
+.teams{gap:16px}
+.team{
+ position:relative;overflow:hidden;min-height:290px;padding:22px 18px 18px;
+ border:1px solid rgba(255,255,255,.14);border-radius:20px;
+ background:linear-gradient(145deg,rgba(30,29,38,.98),rgba(12,12,17,.99));
+ box-shadow:0 15px 32px #0008,inset 0 1px 0 #ffffff12;
+ transition:transform .2s ease,border-color .2s ease
+}
+.team:before{content:"";position:absolute;inset:0 0 auto;height:110px;pointer-events:none;opacity:.8}
+.team.white:before{background:radial-gradient(ellipse at 50% 0%,#ffffff22,transparent 75%)}
+.team.blue:before{background:radial-gradient(ellipse at 50% 0%,#378bff38,transparent 75%)}
+.team.white{border-top:4px solid #f6f6f8}
+.team.blue{border-top:4px solid #378bff}
+.team-tag,.team h3,.team .count,.team .bar,.team .vote{position:relative}
+.team-tag{letter-spacing:.24em}
+.team h3{min-height:58px;margin:17px 0 18px;font-size:clamp(17px,3vw,23px)}
+.team .count{font-size:clamp(42px,6vw,54px);text-shadow:0 0 22px #ffffff18}
+.team .count small{font-size:12px}
+.bar{height:9px;background:#303039;box-shadow:inset 0 2px 4px #0008}
+.team.white .bar i{background:linear-gradient(90deg,#aaa,#fff)}
+.team.blue .bar i{background:linear-gradient(90deg,#145bc5,#56a5ff)}
+.vote{min-height:50px;border-radius:11px;letter-spacing:.1em;box-shadow:0 7px 18px #0005;transition:filter .2s,transform .2s}
+.vote:not(:disabled):active{transform:scale(.98)}
+.vote:disabled{opacity:.52;filter:saturate(.65)}
+.singers{gap:15px}
+.singer{
+ border-radius:17px;border-color:rgba(255,255,255,.14);
+ background:linear-gradient(155deg,#1b1a22,#0d0d12);
+ box-shadow:0 12px 28px #0008;transition:transform .2s,border-color .2s
+}
+.photo{height:205px;background:radial-gradient(circle at 50% 35%,#3b293a,#15151c 70%);position:relative}
+.photo:after{content:"";position:absolute;inset:auto 0 0;height:40%;background:linear-gradient(transparent,#09090dcc);pointer-events:none}
+.photo img{transition:transform .35s}
+.singer-info{padding:15px}
+.singer-team{font-size:9px;letter-spacing:.13em}
+.singer h3{font-size:16px}
+.singer .count{font-size:29px}
+.singer .vote{background:linear-gradient(100deg,#c91d79,#f02d98)}
+.small{max-width:720px;margin:auto;color:#85858f}
+@media(max-width:680px){
+ .sb-top{padding:14px 4vw}
+ .hero{margin:12px 0 22px;padding:39px 15px 29px;border-radius:19px}
+ .teams{gap:10px}
+ .team{min-height:275px;padding:18px 11px 14px;border-radius:17px}
+ .team h3{font-size:clamp(15px,4.2vw,18px);min-height:62px}
+ .team .count{font-size:38px}
+ .team .vote{font-size:10px;letter-spacing:.06em;padding:0 5px}
+ .singers{gap:11px}
+ .photo{height:175px}
+ .singer-info{padding:12px}
+}
+@media(max-width:380px){.photo{height:150px}.team{min-height:265px}}
+@media(prefers-reduced-motion:reduce){.vote,.singer,.team,.photo img{transition:none}}
+
 </style>
 </head>
 <body>
