@@ -33,8 +33,8 @@ body{margin:0;background:#08080a;color:#fff;font-family:Manrope,Arial,sans-serif
 .hero h1 span{color:#f02d98}
 .hero p{max-width:650px;color:#c7c3ca;line-height:1.65;font-size:15px;margin:18px 0 0}
 .artists{margin:10px 0 55px}
-.artist-list{display:grid;grid-template-columns:1fr;gap:28px;max-width:760px;margin:0 auto}
-.artist{min-width:0;overflow:hidden;border:1px solid #39313c;border-radius:24px;background:#050506}.artist.has-poster{border:0;border-radius:0;background:transparent;overflow:visible}.poster{display:block;width:100%;height:auto;border-radius:18px}
+.artist-list{display:flex;flex-direction:column;align-items:stretch;gap:12px;width:100%;max-width:760px;margin:0 auto}
+.artist{min-width:0;overflow:hidden;border:1px solid #39313c;border-radius:24px;background:#050506}.artist.has-poster{display:block;position:relative;flex:0 0 auto;width:100%;height:auto;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:transparent;overflow:hidden;line-height:0}.poster{display:block;width:100%;height:auto;max-height:none;margin:0;padding:0;border-radius:14px;vertical-align:top}
 .artist-photo{position:relative;width:100%;aspect-ratio:.88;overflow:hidden;background:radial-gradient(ellipse at 70% 20%,rgba(240,45,152,.38),transparent 43%),radial-gradient(ellipse at 15% 80%,rgba(34,106,255,.32),transparent 50%),linear-gradient(145deg,#21152b,#09090b 72%);display:flex;align-items:stretch;justify-content:stretch}
 .artist-photo:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,transparent 25%,rgba(255,255,255,.035) 25.2%,transparent 25.8%,transparent 49%,rgba(240,45,152,.09) 49.3%,transparent 50%);pointer-events:none}
 .artist-photo>img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center}
@@ -52,7 +52,7 @@ body{margin:0;background:#08080a;color:#fff;font-family:Manrope,Arial,sans-serif
 .artist:nth-child(9) .artist-photo{background:radial-gradient(ellipse at 70% 20%,rgba(240,45,152,.38),transparent 43%),radial-gradient(ellipse at 15% 82%,rgba(255,116,37,.25),transparent 48%),linear-gradient(145deg,#25151e,#09090b 72%)}
 .artist:nth-child(10) .artist-photo{background:radial-gradient(ellipse at 70% 20%,rgba(137,58,255,.4),transparent 43%),radial-gradient(ellipse at 15% 82%,rgba(240,45,152,.3),transparent 48%),linear-gradient(145deg,#21152b,#09090b 72%)}
 .artist:not(.has-poster) .artist-photo{aspect-ratio:auto;min-height:0;padding:26px 24px;background:linear-gradient(135deg,#21152b,#09090b 72%);}.artist:not(.has-poster) .artist-info{position:static;inset:auto;padding:0;background:none}.artist:not(.has-poster) .artist-info h2{font-size:clamp(28px,6vw,44px)}.artist:not(.has-poster) .artist-info p{margin-top:9px}.foot{padding:25px 0 35px;border-top:1px solid #28252b;color:#85818a;font-size:11px;letter-spacing:.06em;text-align:center}
-@media(max-width:430px){.wrap{width:calc(100% - 32px)}.hero{padding:28px 0 22px}.hero h1{font-size:clamp(38px,9vw,48px)}.artist-list{gap:20px}.artist{border-radius:20px}.artist.has-poster{border-radius:0}.poster{border-radius:14px}.artist-photo{aspect-ratio:.82}.artist-info{padding:24px 20px}.artist-info h2{font-size:clamp(32px,9vw,43px)}.artist-info p{font-size:11px;letter-spacing:.09em;margin-top:13px}}
+@media(max-width:430px){.wrap{width:calc(100% - 32px)}.hero{padding:28px 0 22px}.hero h1{font-size:clamp(38px,9vw,48px)}.artist-list{gap:12px}.artist{border-radius:20px}.artist.has-poster{border-radius:0}.poster{border-radius:14px}.artist-photo{aspect-ratio:.82}.artist-info{padding:24px 20px}.artist-info h2{font-size:clamp(32px,9vw,43px)}.artist-info p{font-size:11px;letter-spacing:.09em;margin-top:13px}}
 </style>
 
 <style id="jh-desktop-tablet-refine">
@@ -61,7 +61,7 @@ body{margin:0;background:#08080a;color:#fff;font-family:Manrope,Arial,sans-serif
 .hero{padding:clamp(36px,4vw,60px) 0 clamp(24px,3vw,42px)}
 .hero h1{font-size:clamp(42px,4.3vw,68px)!important;line-height:1.02!important}
 .hero p{max-width:850px;margin-inline:auto;font-size:clamp(17px,1.4vw,22px)!important;line-height:1.55}
-.artist-list{gap:clamp(24px,3vw,40px)}
+.artist-list{gap:16px}
 .artist.has-poster{max-width:900px;margin-inline:auto}
 .poster{width:100%;height:auto;display:block}
 }
@@ -289,33 +289,6 @@ html body .jh-topbar details.jh-menu[open]>summary .jh-burger:after{top:0!import
 </script>
 
 
-<style id="jh-team-page-real-spacing-fix-20261203">
-/* Ogni locandina occupa solo la propria altezza naturale; nessuna riga elastica */
-.artist-list{
- display:flex!important;flex-direction:column!important;align-items:stretch!important;
- gap:12px!important;width:100%!important;height:auto!important;
- grid-template-rows:none!important;max-width:760px!important;margin:0 auto!important;
-}
-.artist-list>.artist.has-poster{
- display:block!important;position:relative!important;flex:0 0 auto!important;
- width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
- aspect-ratio:auto!important;align-self:flex-start!important;justify-self:stretch!important;
- margin:0!important;padding:0!important;overflow:hidden!important;
- border:0!important;border-radius:14px!important;background:transparent!important;
- line-height:0!important;
-}
-.artist-list>.artist.has-poster>.poster{
- display:block!important;position:static!important;float:none!important;
- width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
- aspect-ratio:auto!important;object-fit:contain!important;
- margin:0!important;padding:0!important;border-radius:14px!important;
- vertical-align:top!important;
-}
-@media(max-width:430px){
- .artist-list{gap:10px!important}
- .artist-list>.artist.has-poster,.artist-list>.artist.has-poster>.poster{border-radius:12px!important}
-}
-</style>
 </body>
 </html>
 
