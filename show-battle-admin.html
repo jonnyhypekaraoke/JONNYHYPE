@@ -49,7 +49,8 @@ button{border:0;border-radius:9px;padding:14px 17px;font-size:12px;font-weight:9
 <script>
 const URL="https://ssmjpiinbmavzibdfuia.supabase.co", KEY="sb_publishable_p-Zxjghf8l2CTqQvmmpY-w_5JagRJ5w", API="https://ssmjpiinbmavzibdfuia.supabase.co/functions/v1/show-battle-api";
 const login=document.getElementById('login'),dash=document.getElementById('dashboard');
-let session=null,state=null;\ntry{session=window.localStorage.getItem('show_battle_admin_token')||null}catch(e){session=null}
+let session=null,state=null;
+try{session=window.localStorage.getItem('show_battle_admin_token')||null}catch(e){session=null}
 const headers=()=>({'apikey':KEY,'Content-Type':'application/json'});
 async function api(action,extra={}){const r=await fetch(API,{method:'POST',headers:headers(),body:JSON.stringify({action,token:session,...extra})});const j=await r.json();if(r.status===401&&action!=='admin_pin_login')showSession(null);return j}
 function showSession(s){session=s;try{if(s)window.localStorage.setItem('show_battle_admin_token',s);else window.localStorage.removeItem('show_battle_admin_token')}catch(e){}login.classList.toggle('hidden',!!s);dash.classList.toggle('hidden',!s);if(s)refresh()}
