@@ -2486,7 +2486,7 @@ html body .jh-rsf-square-bottom .jh-rsf-bottom-info {
    const stack=card.querySelector('.date-stack');if(!stack)return null;
    const parts=[...stack.querySelectorAll('span,strong')].map(x=>clean(x.textContent).toUpperCase());
    const dayName=parts[0]||'',day=Number(parts[1]),monthName=parts[2]||'';
-   if(!day||monthMap[monthName]===undefined)return null;
+   if(!day||monthMap[monthName]===undefined||monthName==='NOVEMBRE')return null;
    let date=new Date(today.getFullYear(),monthMap[monthName],day);
    if(date<today&&monthMap[monthName]<today.getMonth())date=new Date(today.getFullYear()+1,monthMap[monthName],day);
    if(date<today)return null;
