@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="/jonnyhype-unified-style.css?v=3">
 <style>
 :root{--pink:#F02D98;--black:#050507;--panel:#111116;--line:#303039;--white:#f8f8fa;--muted:#aaaab3}
-*{box-sizing:border-box}body{margin:0;background:var(--black);color:var(--white);font-family:Manrope,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--black);color:var(--white);font-family:'Manrope',Arial,sans-serif}
 .sb-top{max-width:1120px;margin:auto;padding:17px 5vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #28282f}
 .sb-brand{font-size:clamp(28px,6vw,42px);font-weight:900;letter-spacing:-.08em;text-decoration:none;color:#fff}.sb-brand span{color:var(--pink)}
 .sb-back{color:#fff;text-decoration:none;font-size:12px;font-weight:800;border:1px solid #45454d;border-radius:9px;padding:12px 14px}
@@ -16,22 +16,22 @@
 h1{font-size:clamp(34px,7vw,60px);line-height:1.02;letter-spacing:-.05em;margin:12px 0}.hero p{color:#d5d5da;line-height:1.65;max-width:700px;margin:0 auto}
 .status{margin:20px auto 0;padding:13px 15px;border-radius:11px;max-width:560px;font-size:13px;font-weight:900;letter-spacing:.08em}
 /* Tipografia dedicata alla dicitura VOTAZIONI APERTE/CHIUSE. */
-.status{font-family:"Montserrat",Arial,sans-serif;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+.status{font-family:'Manrope',Arial,sans-serif;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
 .open{background:#123a2b;border:1px solid #247a57;color:#81e0ae}.closed{background:#35151b;border:1px solid #a93c4c;color:#ff9eaa}
 .section{padding:27px 0 35px;border-top:1px solid #27272d}.section h2{font-size:clamp(23px,4vw,32px);margin:0 0 7px;letter-spacing:-.035em}.section h2 span{color:var(--pink)}
 .hint{color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 19px}
 .teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
 .team{background:linear-gradient(145deg,#15151b,#0d0d11);border:1px solid #383840;border-radius:16px;padding:20px;text-align:center}
 .team.white{border-top:4px solid #f4f4f5}.team.blue{border-top:4px solid #378bff}
-.team-tag{font-size:10px;font-weight:900;letter-spacing:.2em;color:var(--muted)}.team h3{font-size:clamp(17px,3vw,23px);line-height:1.2;min-height:55px;margin:13px 0}
+.team-tag{font-size:10px;font-weight:500;letter-spacing:.16em;color:var(--muted)}.team h3{font-size:clamp(17px,3vw,23px);font-weight:500;line-height:1.2;min-height:55px;margin:13px 0}
 .count{font-size:38px;font-weight:900;letter-spacing:-.04em}.count small{font-size:12px;color:var(--muted);letter-spacing:0}
 .bar{height:8px;background:#27272d;border-radius:9px;overflow:hidden;margin:12px 0 17px}.bar i{display:block;height:100%;width:0;background:var(--pink);border-radius:9px;transition:width .3s}
-.vote{width:100%;min-height:48px;border:0;border-radius:10px;background:var(--pink);color:#fff;font-size:12px;font-weight:900;letter-spacing:.08em;cursor:pointer}
+.vote{width:100%;min-height:48px;border:0;border-radius:10px;background:var(--pink);color:#fff;font-size:12px;font-weight:600;letter-spacing:.08em;cursor:pointer}
 .vote:disabled{opacity:.42;cursor:not-allowed}.team.white .vote{background:#f2f2f4;color:#09090b}.team.blue .vote{background:#2677ec;color:#fff}
 .singers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
 .singer{overflow:hidden;background:var(--panel);border:1px solid #35353d;border-radius:14px}
 .photo{height:185px;background:linear-gradient(145deg,#202027,#101014);display:flex;align-items:center;justify-content:center;color:#555560;font-size:12px;font-weight:900;letter-spacing:.1em;overflow:hidden}
-.photo img{width:100%;height:100%;object-fit:cover}.singer-info{padding:13px}.singer-team{font-size:9px;font-weight:900;letter-spacing:.12em;color:var(--pink)}.singer h3{font-size:15px;line-height:1.25;min-height:38px;margin:7px 0}
+.photo img{width:100%;height:100%;object-fit:cover}.singer-info{padding:13px}.singer-team{font-size:9px;font-weight:500;letter-spacing:.1em;color:var(--pink)}.singer h3{font-size:15px;font-weight:500;line-height:1.25;min-height:38px;margin:7px 0}
 .singer .count{font-size:26px}.singer .bar{margin:9px 0 12px}.singer .vote{font-size:10px;min-height:42px}
 .msg{min-height:22px;text-align:center;color:#fff;font-size:13px;padding:10px 0}.small{font-size:11px;color:#777;text-align:center;padding:18px 0 30px;line-height:1.6}
 @media(max-width:680px){.singers{grid-template-columns:repeat(2,minmax(0,1fr))}.photo{height:165px}.teams{gap:10px}.team{padding:15px 11px}.team h3{font-size:16px;min-height:60px}.count{font-size:32px}}
@@ -160,9 +160,9 @@ h1{font-size:clamp(38px,8vw,72px);text-shadow:0 5px 25px #000,0 0 34px #f02d982b
   statusEl.className='status '+(state.is_open?'open':'closed');
   statusEl.textContent=state.is_open?'VOTAZIONI APERTE':'VOTAZIONI CHIUSE';
   const teams=state.teams||[], maxTeam=Math.max(1,...teams.map(t=>Number(t.votes)||0));
-  document.getElementById('teams').innerHTML=teams.map(t=>{const pct=Math.round((Number(t.votes)||0)/maxTeam*100);const done=votedTeam();return '<article class="team '+(t.id==='bianchi'?'white':'blue')+'"><div class="team-tag">'+esc(t.color)+'</div><h3>'+esc(t.name)+'</h3><div class="count">'+(Number(t.votes)||0)+' <small>VOTI</small></div><div class="bar"><i style="width:'+pct+'%"></i></div><button class="vote" data-team="'+esc(t.id)+'" '+(!state.is_open||done||loading?'disabled':'')+'>'+(done?'VOTO GIÀ ESPRESSO':'VOTA QUESTA SQUADRA')+'</button></article>'}).join('');
+  document.getElementById('teams').innerHTML=teams.map(t=>{const pct=Math.round((Number(t.votes)||0)/maxTeam*100);const done=votedTeam();return '<article class="team '+(t.id==='bianchi'?'white':'blue')+'"><div class="team-tag">'</div><h3>'+esc(t.name)+'</h3><div class="count">'+(Number(t.votes)||0)+' <small>VOTI</small></div><div class="bar"><i style="width:'+pct+'%"></i></div><button class="vote" data-team="'+esc(t.id)+'" '+(!state.is_open||done||loading?'disabled':'')+'>'+(done?'VOTO GIÀ ESPRESSO':'VOTA QUESTA SQUADRA')+'</button></article>'}).join('');
   const singers=state.singers||[], maxSinger=Math.max(1,...singers.map(s=>Number(s.votes)||0));
-  document.getElementById('singers').innerHTML=singers.map(s=>{const pct=Math.round((Number(s.votes)||0)/maxSinger*100);const photo=s.photo_url?'<img src="'+esc(s.photo_url)+'" alt="'+esc(s.name)+'" loading="lazy">':'FOTO IN ARRIVO';return '<article class="singer"><div class="photo">'+photo+'</div><div class="singer-info"><div class="singer-team">'+(s.team_id==='bianchi'?'TEAM RSF • BIANCHI':'TEAM KARAOKISTI • BLU')+'</div><h3>'+esc(s.name)+'</h3><div class="count">'+(Number(s.votes)||0)+' <small>VOTI</small></div><div class="bar"><i style="width:'+pct+'%"></i></div><button class="vote" data-singer="'+esc(s.id)+'" '+(!state.is_open||votedSinger()||loading?'disabled':'')+'>'+(votedSinger()?'VOTO GIÀ ESPRESSO':'VOTA IL CANTANTE')+'</button></div></article>'}).join('');
+  document.getElementById('singers').innerHTML=singers.map(s=>{const pct=Math.round((Number(s.votes)||0)/maxSinger*100);const photo=s.photo_url?'<img src="'+esc(s.photo_url)+'" alt="'+esc(s.name)+'" loading="lazy">':'FOTO IN ARRIVO';return '<article class="singer"><div class="photo">'+photo+'</div><div class="singer-info"><div class="singer-team">'+(s.team_id==='bianchi'?'TEAM RSF':'TEAM KARAOKISTI')+'</div><h3>'+esc(s.name)+'</h3><div class="count">'+(Number(s.votes)||0)+' <small>VOTI</small></div><div class="bar"><i style="width:'+pct+'%"></i></div><button class="vote" data-singer="'+esc(s.id)+'" '+(!state.is_open||votedSinger()||loading?'disabled':'')+'>'+(votedSinger()?'VOTO GIÀ ESPRESSO':'VOTA IL CANTANTE')+'</button></div></article>'}).join('');
  }
  async function refresh(){try{const r=await fetch(API,{headers:{'apikey':KEY},cache:'no-store'});const j=await r.json();if(j.ok){state=j.state;render()}}catch(e){statusEl.textContent='Connessione temporaneamente non disponibile. Riprova tra poco.'}}
  async function vote(action,id){if(!state?.is_open||loading)return;loading=true;render();const body={action,voter_id:voter};if(action==='vote_team')body.team_id=id;else body.singer_id=id;try{const r=await fetch(API,{method:'POST',headers,body:JSON.stringify(body)});const j=await r.json();(action==='vote_team'?teamMsg:singerMsg).textContent=j.message||'Operazione completata.';if(j.ok)localStorage.setItem(action==='vote_team'?'sb-team-voted-v1':'sb-singer-voted-v1','1');await refresh()}catch(e){(action==='vote_team'?teamMsg:singerMsg).textContent='Errore di connessione. Riprova.'}finally{loading=false;render()}}
