@@ -524,8 +524,16 @@ body{margin:0;background:var(--sb-black);color:#fff;font-family:Arial,Helvetica,
   const byAll=[...teams].sort((a,b)=>Number(b.total_votes)-Number(a.total_votes));
   const singersNight=[...singers].sort((a,b)=>Number(b.votes)-Number(a.votes));
   const singersAll=[...singers].sort((a,b)=>Number(b.total_votes)-Number(a.total_votes));
-  updateRanking("sb-team-night",byNight,"votes");
-  updateRanking("sb-team-all",byAll,"total_votes");
+  const teamLogo=x=>{
+   const id=String(x.team_id??x.id??"").toLowerCase(),name=String(x.name??"").toLowerCase();
+   if(id==="bianchi"||name.includes("rsf"))return "https://raw.githubusercontent.com/jonnyhypekaraoke/JONNYHYPE/main/assets/show-battle/concorrenti/team-rsf/TEAMRSF.PNG";
+   if(id==="blu"||name.includes("kara"))return "https://raw.githubusercontent.com/jonnyhypekaraoke/JONNYHYPE/main/assets/show-battle/concorrenti/team-karaokisti/Kara.PNG";
+   return "";
+  };
+  const teamsNightWithLogos=byNight.map(x=>({...x,photo_url:teamLogo(x)}));
+  const teamsAllWithLogos=byAll.map(x=>({...x,photo_url:teamLogo(x)}));
+  updateRanking("sb-team-night",teamsNightWithLogos,"votes",true);
+  updateRanking("sb-team-all",teamsAllWithLogos,"total_votes",true);
   const teamLabel=x=>x.team_id==="bianchi"?"TEAM RAVENNA SONG FESTIVAL":"TEAM KARAOKISTI";
   updateRanking("sb-singer-night",singersNight,"votes",true,teamLabel,"PUNTI");
   updateRanking("sb-singer-all",singersAll,"total_votes",true,teamLabel,"PUNTI");
