@@ -310,6 +310,30 @@ body{margin:0;background:var(--sb-black);color:#fff;font-family:Arial,Helvetica,
 <link rel="stylesheet" href="/jonnyhype-brand-master.css?v=1">
 <script defer src="/jonnyhype-brand-master.js?v=1"></script>
 <link rel="stylesheet" href="/jonnyhype-global-fix.css?v=20261117-5">
+
+<style id="sb-live-ranking-section">
+.sb-live-board{padding:28px 0 38px;border-top:1px solid rgba(240,45,152,.35)}
+.sb-live-title{margin:0 0 8px;text-align:center;color:#fff;font-family:Montserrat,Arial,sans-serif;font-size:clamp(25px,5vw,36px);font-weight:900;letter-spacing:-.03em}
+.sb-live-title span{color:#F02D98}
+.sb-live-sub{margin:0 auto 22px!important;text-align:center;max-width:680px;color:#c9c9cf;font-size:14px!important}
+.sb-live-event{text-align:center;color:#F02D98;font-family:Montserrat,Arial,sans-serif;font-weight:900;font-size:12px;letter-spacing:.1em;margin:0 0 22px}
+.sb-live-columns{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sb-live-panel{min-width:0;padding:17px;border:1px solid #33333b;border-radius:15px;background:linear-gradient(145deg,#17171d,#0d0d11)}
+.sb-live-panel h3{margin:0 0 14px;color:#fff;font-family:Montserrat,Arial,sans-serif;font-size:16px;font-weight:900}
+.sb-live-panel h3 span{color:#F02D98}
+.sb-live-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #2d2d34}
+.sb-live-row:first-of-type{border-top:0}
+.sb-live-rank{flex:0 0 24px;color:#F02D98;font-family:Montserrat,Arial,sans-serif;font-weight:900}
+.sb-live-thumb{flex:0 0 48px;width:48px;height:48px;border-radius:9px;overflow:hidden;background:#25252d;display:flex;align-items:center;justify-content:center;color:#777;font-size:9px}
+.sb-live-thumb img{width:100%;height:100%;object-fit:cover}
+.sb-live-name{min-width:0;flex:1;color:#fff;font-family:Montserrat,Arial,sans-serif;font-size:12px;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
+.sb-live-name small{display:block;margin-top:3px;color:#a8a8b1;font-size:9px;font-weight:600;letter-spacing:.05em}
+.sb-live-score{flex:0 0 auto;color:#fff;font-family:Montserrat,Arial,sans-serif;font-size:20px;font-weight:900;text-align:right}
+.sb-live-score small{display:block;color:#a7a7ae;font-size:8px;letter-spacing:.08em}
+.sb-live-empty{padding:15px 0;color:#a8a8b1;font-size:12px}
+.sb-live-foot{margin:16px 0 0!important;text-align:center;color:#999!important;font-size:11px!important}
+@media(max-width:620px){.sb-live-columns{grid-template-columns:1fr}.sb-live-panel{padding:15px}.sb-live-row{gap:9px}}
+</style>
 </head>
 <body>
 <div id="jh-site-topbar" class="jh-topbar"><a class="jh-logo-link" href="/" aria-label="JONNYHYPE Home"><span class="jh-wordmark" aria-label="JONNYHYPE"><span class="jh-wordmark-white">JONNY</span><span class="jh-wordmark-pink">HYPE</span></span></a><details id="jh-menu-master" class="jh-menu"><summary aria-label="Apri il menu del sito"><span class="jh-burger"></span></summary><nav class="jh-menu-panel jh-menu-numbered" aria-label="Menu principale"><a href="/"><span class="jh-menu-number">01</span><span class="jh-menu-label">HOME</span></a><a href="/eventi.html"><span class="jh-menu-number">02</span><span class="jh-menu-label">PROSSIMI EVENTI</span></a><a href="/karaoke.html"><span class="jh-menu-number">03</span><span class="jh-menu-label">RICHIEDI UNA CANZONE LIVE</span></a><a href="/show-battle.html"><span class="jh-menu-number">04</span><span class="jh-menu-label">SHOW BATTLE</span></a><a href="/ravenna-song-festival.html"><span class="jh-menu-number">05</span><span class="jh-menu-label">RAVENNA SONG FESTIVAL</span></a><a href="/team-rsf.html"><span class="jh-menu-number">06</span><span class="jh-menu-label">TEAM RSF</span></a><a href="/musica.html"><span class="jh-menu-number">07</span><span class="jh-menu-label">PRODUZIONI</span></a><a href="/galleria.html"><span class="jh-menu-number">08</span><span class="jh-menu-label">GALLERY</span></a><a href="/jonnyhype.html"><span class="jh-menu-number">09</span><span class="jh-menu-label">CHI È JONNYHYPE</span></a><a href="/community.html"><span class="jh-menu-number">10</span><span class="jh-menu-label">CHAT / COMMUNITY</span></a><a href="/contatti.html"><span class="jh-menu-number">11</span><span class="jh-menu-label">CONTATTI</span></a></nav></details></div>
@@ -320,6 +344,19 @@ body{margin:0;background:var(--sb-black);color:#fff;font-family:Arial,Helvetica,
 <h1 class="sb-format-title">IL NUOVO FORMAT DI <span class="jh-brand-inline" aria-label="JONNYHYPE"><span class="jh-brand-inline__jonny">JONNY</span><span class="jh-brand-inline__hype">HYPE</span></span></h1>
 <div class="sb-hero-logo"><img src="https://raw.githubusercontent.com/jonnyhypekaraoke/JONNYHYPE/main/Battenuovo.PNG?v=20261203" alt="SHOWBATTLE – La grande sfida di canto tra TEAM RSF e TEAM KARAOKISTI" loading="eager" fetchpriority="high" decoding="async"></div>
 <p class="sb-hero-subtitle">LA SFIDA DI KARAOKE TRA DUE SQUADRE: <span class="sb-brand-pink">IL TEAM RSF</span> E <span class="sb-brand-pink">IL TEAM KARAOKISTI</span>. SARÀ IL <span class="sb-brand-pink">PUBBLICO</span> <span class="sb-brand-white">A</span> <span class="sb-brand-pink">VOTARE</span> IL CONCORRENTE O LA SQUADRA DEL CUORE. <span class="sb-brand-pink">PREMIAZIONI</span>, TROFEI E <span class="sb-brand-pink">FINALE IN TV</span> A PRIMAVERA 2027.</p>
+</section>
+
+<section class="sb-live-board" id="classifiche-show-battle">
+<h2 class="sb-live-title">THE SHOW <span>BATTLE</span> · CLASSIFICHE</h2>
+<p class="sb-live-sub">Squadre e concorrenti in gara. I risultati della serata e la classifica generale si aggiornano automaticamente.</p>
+<div id="sb-live-event" class="sb-live-event">CARICAMENTO CLASSIFICHE…</div>
+<div class="sb-live-columns">
+ <section class="sb-live-panel"><h3>CLASSIFICA <span>SERATA</span> · SQUADRE</h3><div id="sb-team-night"></div></section>
+ <section class="sb-live-panel"><h3>CLASSIFICA <span>GENERALE</span> · SQUADRE</h3><div id="sb-team-all"></div></section>
+ <section class="sb-live-panel"><h3>CLASSIFICA <span>SERATA</span> · CANTANTI</h3><div id="sb-singer-night"></div></section>
+ <section class="sb-live-panel"><h3>CLASSIFICA <span>GENERALE</span> · CANTANTI</h3><div id="sb-singer-all"></div></section>
+</div>
+<p class="sb-live-foot">Punteggi aggiornati in tempo reale in base ai voti del pubblico.</p>
 </section>
 <div class="sb-wrap" style="text-align:center;padding:0 0 30px">
  <a href="/show-battle-vota.html" style="display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:15px 28px;border:1px solid #F02D98;border-radius:11px;background:#F02D98;color:#fff;text-decoration:none;font-family:Montserrat,Arial,sans-serif;font-size:13px;font-weight:900;letter-spacing:.08em;box-shadow:0 8px 24px rgba(240,45,152,.18)">VOTA THE SHOW BATTLE</a>
@@ -415,5 +452,32 @@ body{margin:0;background:var(--sb-black);color:#fff;font-family:Arial,Helvetica,
 </script>
 <script defer src="/jonnyhype-menu-master.js?v=2"></script>
 <link rel="stylesheet" href="/jonnyhype-menu-master.css?v=5">
-<style id="jh-global-footer-master-20261109">.jh-global-footer{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;width:100%!important;box-sizing:border-box!important;padding:22px 8px!important;text-align:center!important;font-family:Montserrat,Arial,sans-serif!important;font-size:clamp(7px,1.8vw,12px)!important;font-weight:800!important;line-height:1.35!important;letter-spacing:.015em!important;white-space:nowrap!important}.jh-global-footer .jh-footer-line{display:block!important;max-width:100%!important;white-space:nowrap!important}.jh-footer-brand{display:inline!important;font-family:Montserrat,Arial,sans-serif!important;font-weight:900!important;letter-spacing:-.04em!important;white-space:nowrap!important}.jh-footer-brand span{color:#fff!important}.jh-footer-brand b{color:#F02D98!important;font-weight:900!important;font-style:normal!important}@media(max-width:380px){.jh-global-footer{font-size:7px!important;letter-spacing:-.02em!important;padding-left:3px!important;padding-right:3px!important}}</style></body>
+<style id="jh-global-footer-master-20261109">.jh-global-footer{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;width:100%!important;box-sizing:border-box!important;padding:22px 8px!important;text-align:center!important;font-family:Montserrat,Arial,sans-serif!important;font-size:clamp(7px,1.8vw,12px)!important;font-weight:800!important;line-height:1.35!important;letter-spacing:.015em!important;white-space:nowrap!important}.jh-global-footer .jh-footer-line{display:block!important;max-width:100%!important;white-space:nowrap!important}.jh-footer-brand{display:inline!important;font-family:Montserrat,Arial,sans-serif!important;font-weight:900!important;letter-spacing:-.04em!important;white-space:nowrap!important}.jh-footer-brand span{color:#fff!important}.jh-footer-brand b{color:#F02D98!important;font-weight:900!important;font-style:normal!important}@media(max-width:380px){.jh-global-footer{font-size:7px!important;letter-spacing:-.02em!important;padding-left:3px!important;padding-right:3px!important}}</style>
+<script id="sb-live-ranking-script">
+(()=> {
+ const API="https://ssmjpiinbmavzibdfuia.supabase.co/functions/v1/show-battle-api",KEY="sb_publishable_p-Zxjghf8l2CTqQvmmpY-w_5JagRJ5w";
+ const $=id=>document.getElementById(id);
+ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ function row(x,i,score,photo=false,sub=""){
+  const thumb=photo?'<div class="sb-live-thumb">'+(x.photo_url?'<img src="'+esc(x.photo_url)+'" alt="'+esc(x.name)+'" loading="lazy">':'FOTO')+'</div>':'';
+  return '<div class="sb-live-row"><span class="sb-live-rank">'+(i+1)+'</span>'+thumb+'<span class="sb-live-name">'+esc(x.name)+(sub?'<small>'+esc(sub)+'</small>':'')+'</span><span class="sb-live-score">'+Number(x[score]||0)+'<small>VOTI</small></span></div>';
+ }
+ function render(s){
+  const ev=s.event||{};
+  $("sb-live-event").textContent=(ev.label||"THE SHOW BATTLE")+(ev.status==="completed"?" · SERATA ARCHIVIATA":" · CLASSIFICHE LIVE");
+  const teams=s.teams||[],singers=s.singers||[];
+  const byNight=[...teams].sort((a,b)=>Number(b.votes)-Number(a.votes));
+  const byAll=[...teams].sort((a,b)=>Number(b.total_votes)-Number(a.total_votes));
+  const singersNight=[...singers].sort((a,b)=>Number(b.votes)-Number(a.votes));
+  const singersAll=[...singers].sort((a,b)=>Number(b.total_votes)-Number(a.total_votes));
+  $("sb-team-night").innerHTML=byNight.map((x,i)=>row(x,i,"votes")).join("")||'<div class="sb-live-empty">Classifica in aggiornamento.</div>';
+  $("sb-team-all").innerHTML=byAll.map((x,i)=>row(x,i,"total_votes")).join("")||'<div class="sb-live-empty">Nessun risultato registrato.</div>';
+  $("sb-singer-night").innerHTML=singersNight.map((x,i)=>row(x,i,"votes",true,x.team_id==="bianchi"?"TEAM RAVENNA SONG FESTIVAL":"TEAM KARAOKISTI")).join("")||'<div class="sb-live-empty">Classifica in aggiornamento.</div>';
+  $("sb-singer-all").innerHTML=singersAll.map((x,i)=>row(x,i,"total_votes",true,x.team_id==="bianchi"?"TEAM RAVENNA SONG FESTIVAL":"TEAM KARAOKISTI")).join("")||'<div class="sb-live-empty">Nessun risultato registrato.</div>';
+ }
+ async function refresh(){try{const r=await fetch(API,{headers:{apikey:KEY},cache:"no-store"});const j=await r.json();if(j.ok&&j.state)render(j.state)}catch(e){$("sb-live-event").textContent="Classifiche temporaneamente non disponibili."}}
+ refresh();setInterval(refresh,5000);
+})();
+</script>
+</body>
 </html>
