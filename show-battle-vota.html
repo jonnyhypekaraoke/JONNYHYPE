@@ -171,7 +171,8 @@ h1{font-size:clamp(38px,8vw,72px);text-shadow:0 5px 25px #000,0 0 34px #f02d982b
  async function refresh(){try{const r=await fetch(API+'?voter_id='+encodeURIComponent(voter),{headers:{'apikey':KEY},cache:'no-store'});const j=await r.json();if(j.ok){state=j.state;render()}}catch(e){statusEl.textContent='Connessione temporaneamente non disponibile. Riprova tra poco.'}}
  async function vote(action,id){if(!state?.is_open||loading)return;loading=true;render();const body={action,voter_id:voter};if(action==='vote_team')body.team_id=id;else body.singer_id=id;try{const r=await fetch(API,{method:'POST',headers,body:JSON.stringify(body)});const j=await r.json();(action==='vote_team'?teamMsg:singerMsg).textContent=j.message||'Operazione completata.';if(j.ok){
       try{
-        const bridge={action,team_id:action==='vote_team'?id:(state.singers||[]).find(x=>String(x.id)===String(id))?.team_id,singer:action==='vote_singer'?((state.singers||[]).find(x=>String(x.id)===String(id))?.name||'') : ''};
+        const selectedSinger=action==='vote_singer'?(state.singers||[]).find(x=>String(x.id)===String(id)):null;
+        const bridge={action,voter_id:voter,event_id:state.event?.id,vote_round:state.vote_round,team_id:action==='vote_team'?id:selectedSinger?.team_id,singer_id:action==='vote_singer'?id:'',singer:action==='vote_singer'?(selectedSinger?.name||''):''};
         const br=await fetch('https://karaoke.jonnyhype.it/api/show-battle-vote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(bridge)});
         if(!br.ok) throw new Error('bridge');
       }catch(bridgeError){
