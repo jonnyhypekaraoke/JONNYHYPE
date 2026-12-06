@@ -370,7 +370,7 @@ body{margin:0;background:var(--sb-black);color:#fff;font-family:Arial,Helvetica,
 <main class="sb-wrap">
 <section class="sb-hero">
 <h1 class="sb-format-title">IL NUOVO FORMAT DI <span class="jh-brand-inline" aria-label="JONNYHYPE"><span class="jh-brand-inline__jonny">JONNY</span><span class="jh-brand-inline__hype">HYPE</span></span></h1>
-<div class="sb-hero-logo"><img src="https://raw.githubusercontent.com/jonnyhypekaraoke/JONNYHYPE/main/Battenuovo.PNG?v=20261203" alt="SHOWBATTLE – La grande sfida di canto tra TEAM RSF e TEAM KARAOKISTI" loading="eager" fetchpriority="high" decoding="async"></div>
+<div class="sb-hero-logo"><img src="https://raw.githubusercontent.com/jonnyhypekaraoke/JONNYHYPE/main/Showban.JPEG?v=20261206" alt="SHOW BATTLE – La grande sfida di canto tra TEAM RSF e TEAM KARAOKISTI" loading="eager" fetchpriority="high" decoding="async"></div>
 <p class="sb-hero-subtitle">LA SFIDA DI KARAOKE TRA DUE SQUADRE: <span class="sb-brand-pink">IL TEAM RSF</span> E <span class="sb-brand-pink">IL TEAM KARAOKISTI</span>. SARÀ IL <span class="sb-brand-pink">PUBBLICO</span> <span class="sb-brand-white">A</span> <span class="sb-brand-pink">VOTARE</span> IL CONCORRENTE O LA SQUADRA DEL CUORE. <span class="sb-brand-pink">PREMIAZIONI</span>, TROFEI E <span class="sb-brand-pink">FINALE IN TV</span> A PRIMAVERA 2027.</p>
 </section>
 
@@ -387,7 +387,7 @@ body{margin:0;background:var(--sb-black);color:#fff;font-family:Arial,Helvetica,
 <p class="sb-live-foot">Punteggi aggiornati in tempo reale in base ai voti del pubblico.</p>
 </section>
 <div class="sb-wrap" style="text-align:center;padding:0 0 30px">
- <a href="/show-battle-vota.html" style="display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:15px 28px;border:1px solid #F02D98;border-radius:11px;background:#F02D98;color:#fff;text-decoration:none;font-family:Montserrat,Arial,sans-serif;font-size:13px;font-weight:900;letter-spacing:.08em;box-shadow:0 8px 24px rgba(240,45,152,.18)">VOTA THE SHOW BATTLE</a>
+ <a href="/show-battle-vota.html" style="display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:15px 28px;border:1px solid #F02D98;border-radius:11px;background:#F02D98;color:#fff;text-decoration:none;font-family:Montserrat,Arial,sans-serif;font-size:13px;font-weight:900;letter-spacing:.08em;box-shadow:0 8px 24px rgba(240,45,152,.18)">VOTA SHOW BATTLE</a>
 </div>
 
 <section class="sb-section">
@@ -512,7 +512,7 @@ body{margin:0;background:var(--sb-black);color:#fff;font-family:Arial,Helvetica,
  }
  function render(s){
   const ev=s.event||{};
-  $("sb-live-event").textContent=(ev.label||"THE SHOW BATTLE")+(ev.status==="completed"?" · SERATA ARCHIVIATA":" · CLASSIFICHE LIVE");
+  $("sb-live-event").textContent=(ev.label||"SHOW BATTLE")+(ev.status==="completed"?" · SERATA ARCHIVIATA":" · CLASSIFICHE LIVE");
   const teams=s.teams||[],singers=s.singers||[];
   const byNight=[...teams].sort((a,b)=>Number(b.votes)-Number(a.votes));
   const byAll=[...teams].sort((a,b)=>Number(b.total_votes)-Number(a.total_votes));
