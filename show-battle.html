@@ -504,9 +504,9 @@ body{margin:0;background:var(--sb-black);color:#fff;font-family:Arial,Helvetica,
  const API="https://ssmjpiinbmavzibdfuia.supabase.co/functions/v1/show-battle-api",KEY="sb_publishable_p-Zxjghf8l2CTqQvmmpY-w_5JagRJ5w";
  const $=id=>document.getElementById(id);
  const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
- function row(x,i,score,photo=false,sub=""){
+ function row(x,i,score,photo=false,sub="",unit="VOTI"){
   const thumb=photo?'<div class="sb-live-thumb">'+(x.photo_url?'<img src="'+esc(x.photo_url)+'" alt="'+esc(x.name)+'" loading="lazy">':'FOTO')+'</div>':'';
-  return '<div class="sb-live-row"><span class="sb-live-rank">'+(i+1)+'</span>'+thumb+'<span class="sb-live-name">'+esc(x.name)+(sub?'<small>'+esc(sub)+'</small>':'')+'</span><span class="sb-live-score">'+Number(x[score]||0)+'<small>VOTI</small></span></div>';
+  return '<div class="sb-live-row"><span class="sb-live-rank">'+(i+1)+'</span>'+thumb+'<span class="sb-live-name">'+esc(x.name)+(sub?'<small>'+esc(sub)+'</small>':'')+'</span><span class="sb-live-score">'+Number(x[score]||0)+'<small>'+unit+'</small></span></div>';
  }
  function render(s){
   const ev=s.event||{};
@@ -518,8 +518,8 @@ body{margin:0;background:var(--sb-black);color:#fff;font-family:Arial,Helvetica,
   const singersAll=[...singers].sort((a,b)=>Number(b.total_votes)-Number(a.total_votes));
   $("sb-team-night").innerHTML=byNight.map((x,i)=>row(x,i,"votes")).join("")||'<div class="sb-live-empty">Classifica in aggiornamento.</div>';
   $("sb-team-all").innerHTML=byAll.map((x,i)=>row(x,i,"total_votes")).join("")||'<div class="sb-live-empty">Nessun risultato registrato.</div>';
-  $("sb-singer-night").innerHTML=singersNight.map((x,i)=>row(x,i,"votes",true,x.team_id==="bianchi"?"TEAM RAVENNA SONG FESTIVAL":"TEAM KARAOKISTI")).join("")||'<div class="sb-live-empty">Classifica in aggiornamento.</div>';
-  $("sb-singer-all").innerHTML=singersAll.map((x,i)=>row(x,i,"total_votes",true,x.team_id==="bianchi"?"TEAM RAVENNA SONG FESTIVAL":"TEAM KARAOKISTI")).join("")||'<div class="sb-live-empty">Nessun risultato registrato.</div>';
+  $("sb-singer-night").innerHTML=singersNight.map((x,i)=>row(x,i,"votes",true,x.team_id==="bianchi"?"TEAM RAVENNA SONG FESTIVAL":"TEAM KARAOKISTI","PUNTI")).join("")||'<div class="sb-live-empty">Classifica in aggiornamento.</div>';
+  $("sb-singer-all").innerHTML=singersAll.map((x,i)=>row(x,i,"total_votes",true,x.team_id==="bianchi"?"TEAM RAVENNA SONG FESTIVAL":"TEAM KARAOKISTI","PUNTI")).join("")||'<div class="sb-live-empty">Nessun risultato registrato.</div>';
  }
  async function refresh(){try{const r=await fetch(API,{headers:{apikey:KEY},cache:"no-store"});const j=await r.json();if(j.ok&&j.state)render(j.state)}catch(e){$("sb-live-event").textContent="Classifiche temporaneamente non disponibili."}}
  refresh();setInterval(refresh,5000);
