@@ -2575,7 +2575,7 @@ html body .jh-rsf-square-bottom .jh-rsf-bottom-info {
    let categoryMarkup=esc(category);
    if(/THE BIRTHDAY PARTY\s+AUGURI\s+JONNY\s*HYPE/i.test(category)) categoryMarkup='THE BIRTHDAY PARTY<br>AUGURI <span class="jh-birthday-brand"><span class="jh-birthday-jonny">JONNY</span><span class="jh-birthday-hype">HYPE</span></span>';
    else if(/TOMBOLA\s+LA SMORFIA DELLO SPETTACOLO/i.test(category)) categoryMarkup='<span class="jh-tombola-one-line">TOMBOLA LA SMORFIA DELLO SPETTACOLO</span>';
-   else if(/THE CHRISTMAS SHOW\s+INSIEME A GIULIA ROSSI/i.test(category)) categoryMarkup='THE CHRISTMAS SHOW<br>INSIEME A GIULIA ROSSI';
+   else if(/THE CHRISTMAS SHOW\s+INSIEME A GIULIA ROSSI\s+E CON FABIO RAGGINI/i.test(category)) categoryMarkup='THE CHRISTMAS SHOW<br>INSIEME A GIULIA ROSSI<br>E CON FABIO RAGGINI';
    const colors=['pink','cyan','yellow'];
    const timeParts=timeLabel.split(/\s*[–-]\s*/).map(v=>v.trim()).filter(Boolean);
    const timeInDate=timeParts.length>1?'<span class="jh-home-date-time"><span>'+esc(timeParts[0])+'</span><span class="jh-home-time-separator">-</span><span>'+esc(timeParts[1])+'</span></span>':'<span class="jh-home-date-time"><span>'+esc(timeParts[0]||timeLabel)+'</span></span>';
