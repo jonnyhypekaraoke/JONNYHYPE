@@ -29,13 +29,12 @@ jobs:
               ('vote', 'show-battle-vota.html'),
           ]:
               html = Path(file).read_text(encoding='utf-8')
-              scripts = re.findall(r'<script>(.*?)</script>', html, re.S)
-              if len(scripts) != 1:
-                  raise SystemExit(f'{file}: expected one inline script, found {len(scripts)}')
-              Path(f'/tmp/show-battle-{name}.js').write_text(scripts[0], encoding='utf-8')
+              scripts = re.findall(r'<script(?:\\s[^>]*)?>(.*?)</script>', html, re.S)
+              if not scripts:
+                  raise SystemExit(f'{file}: no inline JavaScript found')
+              for index, script in enumerate(scripts):
+                  Path(f'/tmp/show-battle-{name}-{index}.js').write_text(script, encoding='utf-8')
           PY
-          node --check /tmp/show-battle-overlay.js
-          node --check /tmp/show-battle-admin.js
-          node --check /tmp/show-battle-vote.js
+          for file in /tmp/show-battle-*.js; do node --check "$file"; done
       - name: Edge Function TypeScript check
         run: deno check --no-lock work/show-battle-2026-12-08/show-battle-api.index.ts
