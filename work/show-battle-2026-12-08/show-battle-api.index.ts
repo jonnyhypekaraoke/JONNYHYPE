@@ -46,7 +46,9 @@ Deno.serve(async (req: Request) => {
       ...data,
       round_pair: pair ? { singer_one_id: pair.singer_one_id, singer_two_id: pair.singer_two_id, vote_round: pair.vote_round } : null,
       teams: (data?.teams ?? []).map(({ votes, total_votes, vote_count, ...team }: Record<string, unknown>) => team),
-      singers: (data?.singers ?? []).filter((singer: Record<string, unknown>) => pairIds.includes(String(singer.id))),
+      singers: (data?.singers ?? [])
+        .filter((singer: Record<string, unknown>) => pairIds.includes(String(singer.id)))
+        .map(({ votes, total_votes, vote_count, ...singer }: Record<string, unknown>) => singer),
     };
     return json({ ok: true, state: safeState });
   }
