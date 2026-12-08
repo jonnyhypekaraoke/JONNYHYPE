@@ -351,13 +351,25 @@ body{margin:0;background:var(--sb-black);color:#fff;font-family:Arial,Helvetica,
 <style id="sb-landing-actions-and-split-headings">
 .sb-main-actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:12px}
 .sb-main-actions .sb-action-button{display:inline-flex;align-items:center;justify-content:center;min-height:58px;min-width:190px;padding:15px 25px;border:1px solid #F02D98;border-radius:11px;background:#F02D98;color:#050507;text-decoration:none;font-family:'Montserrat',Arial,sans-serif;font-size:clamp(16px,2vw,19px);font-weight:900;letter-spacing:.045em;box-shadow:0 8px 24px rgba(240,45,152,.18)}
-.sb-main-actions .sb-action-outline{background:#101014;color:#fff}
+.sb-main-actions .sb-action-outline{background:#F02D98;color:#050507}
 .sb-main-actions .sb-action-button:hover,.sb-main-actions .sb-action-button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .sb-section h2{display:flex;flex-wrap:wrap;gap:.22em;align-items:baseline}
 .sb-section h2 span{color:#fff!important}
 .sb-section h2 em{color:#F02D98!important}
 .sb-section[id]{scroll-margin-top:28px}
 @media(max-width:600px){.sb-main-actions{display:grid;grid-template-columns:1fr;gap:10px}.sb-main-actions .sb-action-button{width:100%;min-width:0}}
+</style>
+
+
+<style id="sb-main-banner-buttons-master">
+.sb-main-actions .sb-action-button,.sb-main-actions .sb-action-outline{
+ background:#F02D98!important;color:#050507!important;border:1px solid #F02D98!important;
+ font-family:'Montserrat',Arial,sans-serif!important;font-weight:900!important;
+ font-size:clamp(16px,2vw,19px)!important;letter-spacing:.025em!important;
+}
+.sb-main-actions .sb-action-button:hover,.sb-main-actions .sb-action-button:focus-visible{
+ background:#ff4eae!important;color:#050507!important;outline:2px solid #fff!important;outline-offset:3px
+}
 </style>
 
 </head>
@@ -373,9 +385,9 @@ body{margin:0;background:var(--sb-black);color:#fff;font-family:Arial,Helvetica,
 </section>
 
 <nav class="sb-wrap sb-main-actions" aria-label="Sezioni SHOW BATTLE" style="text-align:center;padding:0 0 30px">
- <a href="/show-battle-iscrizioni.html" class="sb-action-button">ISCRIVITI</a>
- <a href="/show-battle-vota.html" class="sb-action-button">VOTA</a>
- <a href="#classifiche" class="sb-action-button sb-action-outline">CLASSIFICHE</a>
+ <a href="/show-battle-iscrizioni.html" class="sb-action-button">ISCRIVITI ORA</a>
+ <a href="#classifiche" class="sb-action-button">CLASSIFICHE</a>
+ <a href="/show-battle-vota.html" class="sb-action-button">VOTAZIONI LIVE</a>
 </nav>
 
 <section class="sb-section">
