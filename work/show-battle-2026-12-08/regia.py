@@ -382,9 +382,9 @@ async function refreshScoreboard(){
   totals.replaceChildren();
   for(const id of ['ravenna','karaokisti']){
    const card=document.createElement('div');card.className='score-total';
-   const title=document.createElement('strong');title.textContent=teamLabel(id)+' · PUNTI UFFICIALI MANUALI';
+   const title=document.createElement('strong');title.textContent=teamLabel(id)+' · PUNTEGGI STORICI ESISTENTI';
    const value=document.createElement('span');value.textContent=(scoreboard.teams?.[id]||0)+' PUNTI';
-   const day=document.createElement('small');day.textContent='Serata: '+(scoreboard.day?.teams?.[id]||0)+' punti ufficiali';
+   const day=document.createElement('small');day.textContent='Serata: '+(scoreboard.day?.teams?.[id]||0)+' valori storici non ricalcolati';
    card.append(title,value,day);totals.append(card);
   }
   const publicTotals=$('publicVoteTotals');publicTotals.replaceChildren();
