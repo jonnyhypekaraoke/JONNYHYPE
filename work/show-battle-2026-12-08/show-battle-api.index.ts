@@ -189,6 +189,18 @@ Deno.serve(async (req: Request) => {
   }
 
   if (action === "admin_pin_set_open") {
+    if (body.open === true) {
+      const { data: control, error: controlError } = await service.from("sb_control").select("is_open,vote_round").eq("id", 1).single();
+      const { data: activeEvent, error: eventError } = await service.from("sb_events").select("event_id").eq("status", "active").order("event_number", { ascending: false }).limit(1).maybeSingle();
+      if (controlError || eventError || !control || !activeEvent) return json({ ok: false, message: "Nessuna serata attiva disponibile." }, 409);
+      const targetRound = Number(control.vote_round) + (control.is_open ? 0 : 1);
+      const { data: pair, error: pairError } = await service.rpc("sb_get_round_pair", {
+        p_event_id: activeEvent.event_id, p_vote_round: targetRound,
+      });
+      if (pairError || !pair?.singer_one_id || !pair?.singer_two_id || pair.singer_one_id === pair.singer_two_id) {
+        return json({ ok: false, message: "Prima seleziona e salva esattamente due cantanti per la prossima manche." }, 409);
+      }
+    }
     const { data, error } = await service.rpc("sb_admin_pin_set_open", { p_token_hash: tokenHash, p_open: body.open === true });
     if (error) return json({ ok: false, message: "Non è stato possibile aggiornare lo stato." }, 500);
     return json(data, data?.ok ? 200 : 403);
