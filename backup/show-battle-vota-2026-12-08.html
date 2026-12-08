@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050507"><meta name="description" content="Vota SHOW BATTLE: scegli la tua squadra e il cantante che vuoi sostenere.">
+<link rel="canonical" href="https://jonnyhype.it/show-battle-vota.html">
+<title>VOTA SHOW BATTLE | JONNYHYPE</title>
+<link rel="stylesheet" href="/jonnyhype-unified-style.css?v=3">
+<style>
+:root{--pink:#F02D98;--black:#050507;--panel:#111116;--line:#303039;--white:#f8f8fa;--muted:#aaaab3}
+*{box-sizing:border-box}body{margin:0;background:var(--black);color:var(--white);font-family:'Manrope',Arial,sans-serif}
+.sb-top{max-width:1120px;margin:auto;padding:17px 5vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #28282f}
+.sb-brand{font-size:clamp(28px,6vw,42px);font-weight:900;letter-spacing:-.08em;text-decoration:none;color:#fff}.sb-brand span{color:var(--pink)}
+.sb-back{color:#fff;text-decoration:none;font-size:12px;font-weight:800;border:1px solid #45454d;border-radius:9px;padding:12px 14px}
+.wrap{width:min(980px,92vw);margin:auto}.hero{text-align:center;padding:38px 0 25px}.eyebrow{font-size:11px;letter-spacing:.22em;font-weight:900;color:var(--pink)}
+h1{font-size:clamp(34px,7vw,60px);line-height:1.02;letter-spacing:-.05em;margin:12px 0}.hero p{color:#d5d5da;line-height:1.65;max-width:700px;margin:0 auto}
+.status{margin:20px auto 0;padding:13px 15px;border-radius:11px;max-width:560px;font-size:13px;font-weight:900;letter-spacing:.08em}
+/* Tipografia dedicata alla dicitura VOTAZIONI APERTE/CHIUSE. */
+.status{font-family:'Manrope',Arial,sans-serif;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.open{background:#123a2b;border:1px solid #247a57;color:#81e0ae}.closed{background:#35151b;border:1px solid #a93c4c;color:#ff9eaa}
+.section{padding:27px 0 35px;border-top:1px solid #27272d}.section h2{font-size:clamp(23px,4vw,32px);margin:0 0 7px;letter-spacing:-.035em}.section h2 span{color:var(--pink)}
+.hint{color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 19px}
+.teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.team{background:linear-gradient(145deg,#15151b,#0d0d11);border:1px solid #383840;border-radius:16px;padding:20px;text-align:center}
+.team.white{border-top:4px solid #f4f4f5}.team.blue{border-top:4px solid #378bff}
+.team-tag{font-size:10px;font-weight:500;letter-spacing:.16em;color:var(--muted)}.team h3{font-size:clamp(17px,3vw,23px);font-weight:500;line-height:1.2;min-height:55px;margin:13px 0}
+.count{font-size:38px;font-weight:900;letter-spacing:-.04em}.count small{font-size:12px;color:var(--muted);letter-spacing:0}
+.bar{height:8px;background:#27272d;border-radius:9px;overflow:hidden;margin:12px 0 17px}.bar i{display:block;height:100%;width:0;background:var(--pink);border-radius:9px;transition:width .3s}
+.vote{width:100%;min-height:48px;border:0;border-radius:10px;background:var(--pink);color:#fff;font-size:12px;font-weight:600;letter-spacing:.08em;cursor:pointer}
+.vote:disabled{opacity:.42;cursor:not-allowed}.team.white .vote{background:#f2f2f4;color:#09090b}.team.blue .vote{background:#2677ec;color:#fff}
+.singers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.singer{overflow:hidden;background:var(--panel);border:1px solid #35353d;border-radius:14px}
+.photo{height:185px;background:linear-gradient(145deg,#202027,#101014);display:flex;align-items:center;justify-content:center;color:#555560;font-size:12px;font-weight:900;letter-spacing:.1em;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}.singer-info{padding:13px}.singer-team{font-size:9px;font-weight:500;letter-spacing:.1em;color:var(--pink)}.singer h3{font-size:15px;font-weight:500;line-height:1.25;min-height:38px;margin:7px 0}
+.singer .count{font-size:26px}.singer .bar{margin:9px 0 12px}.singer .vote{font-size:10px;min-height:42px}
+.msg{min-height:22px;text-align:center;color:#fff;font-size:13px;padding:10px 0}.small{font-size:11px;color:#777;text-align:center;padding:18px 0 30px;line-height:1.6}
+@media(max-width:680px){.singers{grid-template-columns:repeat(2,minmax(0,1fr))}.photo{height:165px}.teams{gap:10px}.team{padding:15px 11px}.team h3{font-size:16px;min-height:60px}.count{font-size:32px}}
+@media(max-width:360px){.singers{gap:9px}.photo{height:140px}.singer-info{padding:10px}}
+
+/* SHOW-BATTLE TV STAGE REFRESH */
+body{
+ background:
+  radial-gradient(ellipse at 50% 5%,rgba(240,45,152,.17),transparent 38rem),
+  radial-gradient(ellipse at 4% 32%,rgba(47,126,255,.09),transparent 25rem),
+  #050507;
+}
+.sb-top{position:relative;border-bottom:1px solid rgba(240,45,152,.28);background:rgba(5,5,7,.82);backdrop-filter:blur(14px)}
+.sb-brand{filter:drop-shadow(0 0 16px rgba(240,45,152,.18))}
+.sb-back{border-color:rgba(255,255,255,.2);background:linear-gradient(180deg,#202027,#101014);box-shadow:0 5px 18px #0008}
+.hero{
+ position:relative;isolation:isolate;overflow:hidden;
+ padding:clamp(38px,8vw,76px) 18px 34px;
+ margin:18px 0 26px;border:1px solid rgba(255,255,255,.1);border-radius:24px;
+ background:
+  radial-gradient(ellipse at 50% 0%,rgba(240,45,152,.25),transparent 55%),
+  linear-gradient(180deg,rgba(26,19,30,.97),rgba(9,9,13,.98));
+ box-shadow:0 18px 60px #0009,inset 0 1px 0 #ffffff17;
+}
+.hero:before,.hero:after{content:"";position:absolute;z-index:-1;pointer-events:none}
+.hero:before{
+ width:75%;height:130%;left:12%;top:-54%;
+ background:linear-gradient(105deg,transparent 15%,rgba(255,255,255,.055) 48%,transparent 78%);
+ transform:rotate(-12deg);filter:blur(8px)
+}
+.hero:after{
+ inset:auto 8% 0;height:2px;
+ background:linear-gradient(90deg,transparent,var(--pink),#fff,var(--pink),transparent);
+ box-shadow:0 0 18px rgba(240,45,152,.8)
+}
+.eyebrow{display:inline-block;padding:8px 14px;border:1px solid rgba(240,45,152,.45);border-radius:99px;background:#f02d9815;text-shadow:0 0 16px #f02d9866}
+h1{font-size:clamp(38px,8vw,72px);text-shadow:0 5px 25px #000,0 0 34px #f02d982b}
+.hero p{font-size:clamp(14px,2.4vw,18px);max-width:620px}
+.status{
+ max-width:430px;margin-top:24px;border-radius:999px;
+ box-shadow:0 8px 26px #0007,inset 0 1px 0 #ffffff18
+}
+.status.open{background:linear-gradient(110deg,#123b2c,#174c38);border-color:#39b87d;color:#a6f2c8}
+.status.closed{background:linear-gradient(110deg,#35151d,#4b1928);border-color:#b84b67;color:#ffb1c1}
+.section{padding:30px 0 40px;border-top:1px solid rgba(255,255,255,.13)}
+.section h2{font-size:clamp(25px,4.5vw,36px);text-shadow:0 3px 15px #000}
+.hint{font-size:14px;max-width:680px}
+.teams{gap:16px}
+.team{
+ position:relative;overflow:hidden;min-height:290px;padding:22px 18px 18px;
+ border:1px solid rgba(255,255,255,.14);border-radius:20px;
+ background:linear-gradient(145deg,rgba(30,29,38,.98),rgba(12,12,17,.99));
+ box-shadow:0 15px 32px #0008,inset 0 1px 0 #ffffff12;
+ transition:transform .2s ease,border-color .2s ease
+}
+.team:before{content:"";position:absolute;inset:0 0 auto;height:110px;pointer-events:none;opacity:.8}
+.team.white:before{background:radial-gradient(ellipse at 50% 0%,#ffffff22,transparent 75%)}
+.team.blue:before{background:radial-gradient(ellipse at 50% 0%,#378bff38,transparent 75%)}
+.team.white{border-top:4px solid #f6f6f8}
+.team.blue{border-top:4px solid #378bff}
+.team-tag,.team h3,.team .count,.team .bar,.team .vote{position:relative}
+.team-tag{letter-spacing:.24em}
+.team h3{min-height:58px;margin:17px 0 18px;font-size:clamp(17px,3vw,23px)}
+.team .count{font-size:clamp(42px,6vw,54px);text-shadow:0 0 22px #ffffff18}
+.team .count small{font-size:12px}
+.bar{height:9px;background:#303039;box-shadow:inset 0 2px 4px #0008}
+.team.white .bar i{background:linear-gradient(90deg,#aaa,#fff)}
+.team.blue .bar i{background:linear-gradient(90deg,#145bc5,#56a5ff)}
+.vote{min-height:50px;border-radius:11px;letter-spacing:.1em;box-shadow:0 7px 18px #0005;transition:filter .2s,transform .2s}
+.vote:not(:disabled):active{transform:scale(.98)}
+.vote:disabled{opacity:.52;filter:saturate(.65)}
+.singers{gap:15px}
+.singer{
+ border-radius:17px;border-color:rgba(255,255,255,.14);
+ background:linear-gradient(155deg,#1b1a22,#0d0d12);
+ box-shadow:0 12px 28px #0008;transition:transform .2s,border-color .2s
+}
+.photo{height:205px;background:radial-gradient(circle at 50% 35%,#3b293a,#15151c 70%);position:relative}
+.photo:after{content:"";position:absolute;inset:auto 0 0;height:40%;background:linear-gradient(transparent,#09090dcc);pointer-events:none}
+.photo img{transition:transform .35s}
+.singer-info{padding:15px}
+.singer-team{font-size:9px;letter-spacing:.13em}
+.singer h3{font-size:16px}
+.singer .count{font-size:29px}
+.singer .vote{background:linear-gradient(100deg,#c91d79,#f02d98)}
+.small{max-width:720px;margin:auto;color:#85858f}
+@media(max-width:680px){
+ .sb-top{padding:14px 4vw}
+ .hero{margin:12px 0 22px;padding:39px 15px 29px;border-radius:19px}
+ .teams{gap:10px}
+ .team{min-height:275px;padding:18px 11px 14px;border-radius:17px}
+ .team h3{font-size:clamp(15px,4.2vw,18px);min-height:62px}
+ .team .count{font-size:38px}
+ .team .vote{font-size:10px;letter-spacing:.06em;padding:0 5px}
+ .singers{gap:11px}
+ .photo{height:175px}
+ .singer-info{padding:12px}
+}
+@media(max-width:380px){.photo{height:150px}.team{min-height:265px}}
+@media(prefers-reduced-motion:reduce){.vote,.singer,.team,.photo img{transition:none}}
+
+.team-logo{height:88px;display:flex;align-items:center;justify-content:center;margin:8px 0 14px}.team-logo img{max-width:92%;max-height:82px;object-fit:contain}.team h3{display:none}
+.singer-team{height:38px;display:flex;align-items:center;margin-bottom:7px}.singer-team img{display:block;max-width:100%;width:auto;height:32px;max-height:32px;object-fit:contain;object-position:left center}
+
+
+</style>
+</head>
+<body>
+<header class="sb-top"><a class="sb-brand" href="/">JONNY<span>HYPE</span></a><a class="sb-back" href="/show-battle.html">TORNA A SHOW BATTLE</a></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">LA SFIDA DI CANTO</div><h1>THE SHOW <span style="color:var(--pink)">BATTLE</span></h1><p>Il tuo voto conta. Sostieni in modo riservato la squadra e il cantante che preferisci.</p><div id="status" class="status closed">VOTAZIONI CHIUSE</div></section>
+<section class="section"><h2>VOTA LA <span>SQUADRA</span></h2><p class="hint">Puoi esprimere un voto per una delle due squadre.</p><div class="teams" id="teams"></div><div class="msg" id="team-msg" aria-live="polite"></div></section>
+<section class="section"><h2>VOTA IL TUO <span>CANTANTE</span></h2><p class="hint">Scegli un cantante e sostienilo con un semplice voto. Puoi votare nuovamente quando l'organizzazione chiude e riapre le votazioni.</p><div class="singers" id="singers"></div><div class="msg" id="singer-msg" aria-live="polite"></div></section>
+
+</main>
+<script>
+(()=> {
+ const API="https://ssmjpiinbmavzibdfuia.supabase.co/functions/v1/show-battle-api", KEY="sb_publishable_p-Zxjghf8l2CTqQvmmpY-w_5JagRJ5w";
+ const headers={'apikey':KEY,'Content-Type':'application/json'};
+ const statusEl=document.getElementById('status');
+ const teamMsg=document.getElementById('team-msg'), singerMsg=document.getElementById('singer-msg');
+ const getVoter=()=>{let id=localStorage.getItem('sb-voter-id-v1');if(!id){id=crypto.randomUUID();localStorage.setItem('sb-voter-id-v1',id)}return id};
+ const voter=getVoter();
+ const votedTeam=()=>!!state?.voted_team;
+ const votedSinger=(singerId)=>!!state?.event?.id&&(state.voted_singer_ids||[]).includes(singerId);
+ let state=null,loading=false;
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function render(){
+  if(!state)return;
+  statusEl.className='status '+(state.is_open?'open':'closed');
+  statusEl.textContent=state.is_open?'VOTAZIONI APERTE':'VOTAZIONI CHIUSE';
+  const teams=state.teams||[];
+  document.getElementById('teams').innerHTML=teams.map(t=>{const done=votedTeam();const logo=t.id==='bianchi'?'https://raw.githubusercontent.com/jonnyhypekaraoke/JONNYHYPE/main/assets/show-battle/concorrenti/team-rsf/TEAMRSF.PNG':'https://raw.githubusercontent.com/jonnyhypekaraoke/JONNYHYPE/main/assets/show-battle/concorrenti/team-karaokisti/Kara.PNG';return '<article class="team '+(t.id==='bianchi'?'white':'blue')+'"><div class="team-logo"><img src="'+logo+'" alt="'+esc(t.name)+'"></div><button class="vote" data-team="'+esc(t.id)+'" '+(!state.is_open||done||loading?'disabled':'')+'>'+(done?'VOTO GIÀ ESPRESSO':'VOTA QUESTA SQUADRA')+'</button></article>'}).join('');
+  const singers=state.singers||[];
+  document.getElementById('singers').innerHTML=singers.map(s=>{const photo=s.photo_url?'<img src="'+esc(s.photo_url)+'" alt="'+esc(s.name)+'" loading="lazy">':'FOTO IN ARRIVO';const logo=s.team_id==='bianchi'?'https://raw.githubusercontent.com/jonnyhypekaraoke/JONNYHYPE/main/assets/show-battle/concorrenti/team-rsf/TEAMRSF.PNG':'https://raw.githubusercontent.com/jonnyhypekaraoke/JONNYHYPE/main/assets/show-battle/concorrenti/team-karaokisti/Kara.PNG';return '<article class="singer"><div class="photo">'+photo+'</div><div class="singer-info"><div class="singer-team"><img src="'+logo+'" alt="'+(s.team_id==='bianchi'?'TEAM RSF':'TEAM KARAOKISTI')+'"></div><h3>'+esc(s.name)+'</h3><button class="vote" data-singer="'+esc(s.id)+'" '+(!state.is_open||votedSinger(s.id)||loading?'disabled':'')+'>'+(votedSinger(s.id)?'VOTO GIÀ ESPRESSO':'VOTA QUESTO CANTANTE')+'</button></div></article>'}).join('');
+ }
+ async function refresh(){try{const r=await fetch(API+'?voter_id='+encodeURIComponent(voter),{headers:{'apikey':KEY},cache:'no-store'});const j=await r.json();if(j.ok){state=j.state;render()}}catch(e){statusEl.textContent='Connessione temporaneamente non disponibile. Riprova tra poco.'}}
+ async function vote(action,id){if(!state?.is_open||loading)return;loading=true;render();const body={action,voter_id:voter};if(action==='vote_team')body.team_id=id;else body.singer_id=id;try{const r=await fetch(API,{method:'POST',headers,body:JSON.stringify(body)});const j=await r.json();(action==='vote_team'?teamMsg:singerMsg).textContent=j.message||'Operazione completata.';if(j.ok){
+      try{
+        const selectedSinger=action==='vote_singer'?(state.singers||[]).find(x=>String(x.id)===String(id)):null;
+        const bridge={action,voter_id:voter,event_id:state.event?.id,vote_round:state.vote_round,team_id:action==='vote_team'?id:selectedSinger?.team_id,singer_id:action==='vote_singer'?id:'',singer:action==='vote_singer'?(selectedSinger?.name||''):''};
+        const br=await fetch('https://karaoke.jonnyhype.it/api/show-battle-vote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(bridge)});
+        if(!br.ok) throw new Error('bridge');
+      }catch(bridgeError){
+        (action==='vote_team'?teamMsg:singerMsg).textContent='Voto registrato, ma aggiornamento REGIA non confermato. Avvisa la regia.';
+      }
+      await refresh();
+    }render()}catch(e){(action==='vote_team'?teamMsg:singerMsg).textContent='Errore di connessione. Riprova.'}finally{loading=false;render()}}
+ document.getElementById('teams').addEventListener('click',e=>{const b=e.target.closest('[data-team]');if(b)vote('vote_team',b.dataset.team)});
+ document.getElementById('singers').addEventListener('click',e=>{const b=e.target.closest('[data-singer]');if(b)vote('vote_singer',b.dataset.singer);});
+ refresh();
+ setInterval(refresh,5000);
+})();
+</script>
+</body></html>
