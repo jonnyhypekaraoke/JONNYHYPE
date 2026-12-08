@@ -29,7 +29,7 @@ jobs:
               ('vote', 'show-battle-vota.html'),
           ]:
               html = Path(file).read_text(encoding='utf-8')
-              scripts = re.findall(r'<script(?:\\s[^>]*)?>(.*?)</script>', html, re.S)
+              scripts = re.findall(r'<script(?:\s[^>]*)?>(.*?)</script>', html, re.S)
               if not scripts:
                   raise SystemExit(f'{file}: no inline JavaScript found')
               for index, script in enumerate(scripts):
