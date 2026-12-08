@@ -1,0 +1,27 @@
+name: SHOW BATTLE local validation
+on:
+  push:
+    branches:
+      - feature/show-battle-manche-2026-12-08
+    paths:
+      - 'work/show-battle-2026-12-08/**'
+      - '.github/workflows/show-battle-local-validation.yml'
+jobs:
+  syntax-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Python syntax
+        run: python -m py_compile work/show-battle-2026-12-08/regia.py
+      - name: Overlay JavaScript syntax
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          html = Path('work/show-battle-2026-12-08/overlay.html').read_text(encoding='utf-8')
+          scripts = re.findall(r'<script>(.*?)</script>', html, re.S)
+          if len(scripts) != 1:
+              raise SystemExit(f'Expected one inline script, found {len(scripts)}')
+          Path('/tmp/show-battle-overlay.js').write_text(scripts[0], encoding='utf-8')
+          PY
+          node --check /tmp/show-battle-overlay.js
