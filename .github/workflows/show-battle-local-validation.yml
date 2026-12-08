@@ -8,6 +8,9 @@ on:
       - 'show-battle-admin.html'
       - 'show-battle-vota.html'
       - '.github/workflows/show-battle-local-validation.yml'
+concurrency:
+  group: show-battle-validation-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   syntax-check:
     runs-on: ubuntu-latest
