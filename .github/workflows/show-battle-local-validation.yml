@@ -5,23 +5,37 @@ on:
       - feature/show-battle-manche-2026-12-08
     paths:
       - 'work/show-battle-2026-12-08/**'
+      - 'show-battle-admin.html'
+      - 'show-battle-vota.html'
       - '.github/workflows/show-battle-local-validation.yml'
 jobs:
   syntax-check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
       - name: Python syntax
         run: python -m py_compile work/show-battle-2026-12-08/regia.py
-      - name: Overlay JavaScript syntax
+      - name: Overlay and browser JavaScript syntax
         run: |
           python - <<'PY'
           from pathlib import Path
           import re
-          html = Path('work/show-battle-2026-12-08/overlay.html').read_text(encoding='utf-8')
-          scripts = re.findall(r'<script>(.*?)</script>', html, re.S)
-          if len(scripts) != 1:
-              raise SystemExit(f'Expected one inline script, found {len(scripts)}')
-          Path('/tmp/show-battle-overlay.js').write_text(scripts[0], encoding='utf-8')
+          for name, file in [
+              ('overlay', 'work/show-battle-2026-12-08/overlay.html'),
+              ('admin', 'show-battle-admin.html'),
+              ('vote', 'show-battle-vota.html'),
+          ]:
+              html = Path(file).read_text(encoding='utf-8')
+              scripts = re.findall(r'<script>(.*?)</script>', html, re.S)
+              if len(scripts) != 1:
+                  raise SystemExit(f'{file}: expected one inline script, found {len(scripts)}')
+              Path(f'/tmp/show-battle-{name}.js').write_text(scripts[0], encoding='utf-8')
           PY
           node --check /tmp/show-battle-overlay.js
+          node --check /tmp/show-battle-admin.js
+          node --check /tmp/show-battle-vote.js
+      - name: Edge Function TypeScript check
+        run: deno check --no-lock work/show-battle-2026-12-08/show-battle-api.index.ts
