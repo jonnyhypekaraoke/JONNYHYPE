@@ -36,10 +36,17 @@ Deno.serve(async (req: Request) => {
     const voterId = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(requestedVoter) ? requestedVoter : null;
     const { data, error } = await service.rpc("sb_public_state", { p_voter_id: voterId });
     if (error) return json({ ok: false, message: "Impossibile leggere la votazione." }, 500);
+    const pairRound = Number(data?.vote_round ?? 0) + (data?.is_open ? 0 : 1);
+    const { data: pair, error: pairError } = await service.from("sb_round_pairs")
+      .select("event_id,vote_round,singer_one_id,singer_two_id")
+      .eq("event_id", data?.event?.id).eq("vote_round", pairRound).maybeSingle();
+    if (pairError) return json({ ok: false, message: "Impossibile leggere la coppia della manche." }, 500);
+    const pairIds = pair ? [pair.singer_one_id, pair.singer_two_id] : [];
     const safeState = {
       ...data,
+      round_pair: pair ? { singer_one_id: pair.singer_one_id, singer_two_id: pair.singer_two_id, vote_round: pair.vote_round } : null,
       teams: (data?.teams ?? []).map(({ votes, total_votes, vote_count, ...team }: Record<string, unknown>) => team),
-      singers: (data?.singers ?? []).map(({ votes, total_votes, vote_count, ...singer }: Record<string, unknown>) => singer),
+      singers: (data?.singers ?? []).filter((singer: Record<string, unknown>) => pairIds.includes(String(singer.id))),
     };
     return json({ ok: true, state: safeState });
   }
@@ -61,6 +68,17 @@ Deno.serve(async (req: Request) => {
     const { data: allowed, error: limitError } = await service.rpc("sb_allow_vote_request", { p_ip_hash: ipHash });
     if (limitError || allowed !== true) return json({ ok: false, message: "Hai effettuato troppe richieste. Riprova tra qualche minuto." }, 429);
 
+    if (action === "vote_singer") {
+      const singerId = String(body.singer_id ?? "");
+      const { data: control, error: controlError } = await service.from("sb_control").select("is_open,vote_round").eq("id", 1).single();
+      if (controlError || !control?.is_open) return json({ ok: false, message: "Le votazioni sono chiuse." }, 409);
+      const { data: activeEvent, error: eventError } = await service.from("sb_events").select("event_id").eq("status", "active").order("event_number", { ascending: false }).limit(1).maybeSingle();
+      if (eventError || !activeEvent) return json({ ok: false, message: "Nessuna serata attiva." }, 409);
+      const { data: pair, error: pairError } = await service.from("sb_round_pairs").select("singer_one_id,singer_two_id").eq("event_id", activeEvent.event_id).eq("vote_round", control.vote_round).maybeSingle();
+      if (pairError || !pair || ![pair.singer_one_id, pair.singer_two_id].includes(singerId)) {
+        return json({ ok: false, message: "Puoi votare soltanto i due cantanti selezionati per questa manche." }, 409);
+      }
+    }
     const params = action === "vote_team"
       ? { p_voter_id: voterId, p_team_id: String(body.team_id ?? "") }
       : { p_voter_id: voterId, p_singer_id: String(body.singer_id ?? "") };
@@ -108,7 +126,34 @@ Deno.serve(async (req: Request) => {
     if (ve || valid !== true) return json({ ok: false, message: "Sessione scaduta. Riapri il link riservato." }, 401);
     const { data, error } = await service.rpc("sb_public_state", { p_voter_id: null });
     if (error) return json({ ok: false, message: "Impossibile leggere i risultati." }, 500);
-    return json({ ok: true, state: data });
+    const pairRound = Number(data?.vote_round ?? 0) + (data?.is_open ? 0 : 1);
+    const { data: pair, error: pairError } = await service.from("sb_round_pairs")
+      .select("event_id,vote_round,singer_one_id,singer_two_id")
+      .eq("event_id", data?.event?.id).eq("vote_round", pairRound).maybeSingle();
+    if (pairError) return json({ ok: false, message: "Impossibile leggere la coppia della manche." }, 500);
+    return json({ ok: true, state: { ...data, round_pair: pair ? { singer_one_id: pair.singer_one_id, singer_two_id: pair.singer_two_id, vote_round: pair.vote_round } : null, round_pair_round: pairRound } });
+  }
+
+  if (action === "admin_set_round_pair") {
+    const { data: valid, error: ve } = await service.rpc("sb_admin_session_valid", { p_token_hash: tokenHash });
+    if (ve || valid !== true) return json({ ok: false, message: "Sessione scaduta. Riapri il link riservato." }, 401);
+    const singerOne = String(body.singer_one_id ?? "").trim();
+    const singerTwo = String(body.singer_two_id ?? "").trim();
+    if (!/^[A-Za-z0-9_-]{1,80}$/.test(singerOne) || !/^[A-Za-z0-9_-]{1,80}$/.test(singerTwo) || singerOne === singerTwo) {
+      return json({ ok: false, message: "Seleziona esattamente due cantanti diversi." }, 400);
+    }
+    const { data: control, error: controlError } = await service.from("sb_control").select("is_open,vote_round").eq("id", 1).single();
+    if (controlError || !control || control.is_open) return json({ ok: false, message: "Chiudi le votazioni prima di cambiare la coppia della prossima manche." }, 409);
+    const { data: current, error: eventError } = await service.from("sb_events").select("event_id,event_number").eq("status", "active").order("event_number", { ascending: false }).limit(1).maybeSingle();
+    if (eventError || !current) return json({ ok: false, message: "Non c'è una serata attiva." }, 409);
+    const { data: singers, error: singerError } = await service.from("sb_singers").select("singer_id").in("singer_id", [singerOne, singerTwo]);
+    if (singerError || (singers?.length ?? 0) !== 2) return json({ ok: false, message: "Uno o entrambi i cantanti non esistono." }, 400);
+    const nextRound = Number(control.vote_round) + 1;
+    const { error: saveError } = await service.from("sb_round_pairs").upsert({
+      event_id: current.event_id, vote_round: nextRound, singer_one_id: singerOne, singer_two_id: singerTwo,
+    }, { onConflict: "event_id,vote_round" });
+    if (saveError) return json({ ok: false, message: "Salvataggio coppia non riuscito: " + saveError.message }, 500);
+    return json({ ok: true, message: "Coppia salvata per la prossima manche.", event_number: current.event_number, vote_round: nextRound, singer_one_id: singerOne, singer_two_id: singerTwo });
   }
 
   if (action === "admin_close_event") {
