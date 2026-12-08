@@ -37,9 +37,9 @@ Deno.serve(async (req: Request) => {
     const { data, error } = await service.rpc("sb_public_state", { p_voter_id: voterId });
     if (error) return json({ ok: false, message: "Impossibile leggere la votazione." }, 500);
     const pairRound = Number(data?.vote_round ?? 0) + (data?.is_open ? 0 : 1);
-    const { data: pair, error: pairError } = await service.from("sb_round_pairs")
-      .select("event_id,vote_round,singer_one_id,singer_two_id")
-      .eq("event_id", data?.event?.id).eq("vote_round", pairRound).maybeSingle();
+    const { data: pair, error: pairError } = await service.rpc("sb_get_round_pair", {
+      p_event_id: data?.event?.id, p_vote_round: pairRound,
+    });
     if (pairError) return json({ ok: false, message: "Impossibile leggere la coppia della manche." }, 500);
     const pairIds = pair ? [pair.singer_one_id, pair.singer_two_id] : [];
     const safeState = {
@@ -74,7 +74,9 @@ Deno.serve(async (req: Request) => {
       if (controlError || !control?.is_open) return json({ ok: false, message: "Le votazioni sono chiuse." }, 409);
       const { data: activeEvent, error: eventError } = await service.from("sb_events").select("event_id").eq("status", "active").order("event_number", { ascending: false }).limit(1).maybeSingle();
       if (eventError || !activeEvent) return json({ ok: false, message: "Nessuna serata attiva." }, 409);
-      const { data: pair, error: pairError } = await service.from("sb_round_pairs").select("singer_one_id,singer_two_id").eq("event_id", activeEvent.event_id).eq("vote_round", control.vote_round).maybeSingle();
+      const { data: pair, error: pairError } = await service.rpc("sb_get_round_pair", {
+        p_event_id: activeEvent.event_id, p_vote_round: control.vote_round,
+      });
       if (pairError || !pair || ![pair.singer_one_id, pair.singer_two_id].includes(singerId)) {
         return json({ ok: false, message: "Puoi votare soltanto i due cantanti selezionati per questa manche." }, 409);
       }
@@ -127,9 +129,9 @@ Deno.serve(async (req: Request) => {
     const { data, error } = await service.rpc("sb_public_state", { p_voter_id: null });
     if (error) return json({ ok: false, message: "Impossibile leggere i risultati." }, 500);
     const pairRound = Number(data?.vote_round ?? 0) + (data?.is_open ? 0 : 1);
-    const { data: pair, error: pairError } = await service.from("sb_round_pairs")
-      .select("event_id,vote_round,singer_one_id,singer_two_id")
-      .eq("event_id", data?.event?.id).eq("vote_round", pairRound).maybeSingle();
+    const { data: pair, error: pairError } = await service.rpc("sb_get_round_pair", {
+      p_event_id: data?.event?.id, p_vote_round: pairRound,
+    });
     if (pairError) return json({ ok: false, message: "Impossibile leggere la coppia della manche." }, 500);
     return json({ ok: true, state: { ...data, round_pair: pair ? { singer_one_id: pair.singer_one_id, singer_two_id: pair.singer_two_id, vote_round: pair.vote_round } : null, round_pair_round: pairRound } });
   }
@@ -149,10 +151,11 @@ Deno.serve(async (req: Request) => {
     const { data: singers, error: singerError } = await service.from("sb_singers").select("singer_id").in("singer_id", [singerOne, singerTwo]);
     if (singerError || (singers?.length ?? 0) !== 2) return json({ ok: false, message: "Uno o entrambi i cantanti non esistono." }, 400);
     const nextRound = Number(control.vote_round) + 1;
-    const { error: saveError } = await service.from("sb_round_pairs").upsert({
-      event_id: current.event_id, vote_round: nextRound, singer_one_id: singerOne, singer_two_id: singerTwo,
-    }, { onConflict: "event_id,vote_round" });
-    if (saveError) return json({ ok: false, message: "Salvataggio coppia non riuscito: " + saveError.message }, 500);
+    const { data: savedPair, error: saveError } = await service.rpc("sb_admin_set_round_pair", {
+      p_event_id: current.event_id, p_vote_round: nextRound,
+      p_singer_one_id: singerOne, p_singer_two_id: singerTwo,
+    });
+    if (saveError || !savedPair?.ok) return json({ ok: false, message: savedPair?.message || "Salvataggio coppia non riuscito." }, 500);
     return json({ ok: true, message: "Coppia salvata per la prossima manche.", event_number: current.event_number, vote_round: nextRound, singer_one_id: singerOne, singer_two_id: singerTwo });
   }
 
