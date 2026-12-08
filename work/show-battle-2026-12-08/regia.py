@@ -169,7 +169,8 @@ SCORE_DEFAULT = {
     "singers": {},
     "day": {"teams": {"ravenna": 0, "karaokisti": 0}, "singers": {}, "events": []},
     "history": [],
-    "overlay": {"visible": False, "mode": "hidden", "reveal_step": 0}
+    "public_votes": {"teams": {"ravenna": 0, "karaokisti": 0}, "singers": {}, "events": {}, "active_round": None},
+    "overlay": {"visible": False, "mode": "hidden", "reveal_step": 0, "results": {"partial": False, "total": False, "singles": False}}
 }
 
 def read_scoreboard():
@@ -190,7 +191,15 @@ def read_scoreboard():
     for team in TEAM_NAMES: data["day"]["teams"].setdefault(team, 0)
     data.setdefault("singers", {})
     data.setdefault("history", [])
-    data.setdefault("overlay", {"visible": False, "mode": "hidden", "reveal_step": 0})
+    public_votes = data.setdefault("public_votes", {"teams": {}, "singers": {}, "events": {}, "active_round": None})
+    public_votes.setdefault("teams", {})
+    public_votes.setdefault("singers", {})
+    public_votes.setdefault("events", {})
+    public_votes.setdefault("active_round", None)
+    for team in TEAM_NAMES: public_votes["teams"].setdefault(team, 0)
+    overlay = data.setdefault("overlay", {"visible": False, "mode": "hidden", "reveal_step": 0, "results": {}})
+    results = overlay.setdefault("results", {})
+    for level in ("partial", "total", "singles"): results.setdefault(level, False)
     return data
 
 def write_scoreboard(data):
@@ -311,7 +320,12 @@ small{color:#afcddd}
   <button type="button" id="scoreAndDone">ASSEGNA PUNTI + CANTATO</button>
  </div>
  <div class="score-totals" id="scoreTotals">Caricamento classifica…</div>
+ <h3>VOTI DEL PUBBLICO · SEPARATI DAI PUNTI UFFICIALI</h3>
+ <div class="score-totals" id="publicVoteTotals">Caricamento voti…</div>
  <div class="score-actions">
+  <button type="button" id="togglePartialResults">MOSTRA RISULTATI PARZIALI</button>
+  <button type="button" id="toggleTotalResults">MOSTRA RISULTATI TOTALI</button>
+  <button type="button" id="toggleSinglesResults">MOSTRA CLASSIFICA SINGOLI</button>
   <button type="button" id="scorePrepare">PREPARA GRAFICA</button>
   <button type="button" id="scoreReveal">AVVIA REVEAL</button>
   <button type="button" id="scorePause">PAUSA</button>
@@ -368,10 +382,26 @@ async function refreshScoreboard(){
   totals.replaceChildren();
   for(const id of ['ravenna','karaokisti']){
    const card=document.createElement('div');card.className='score-total';
-   const title=document.createElement('strong');title.textContent=teamLabel(id);
+   const title=document.createElement('strong');title.textContent=teamLabel(id)+' · PUNTI UFFICIALI MANUALI';
    const value=document.createElement('span');value.textContent=(scoreboard.teams?.[id]||0)+' PUNTI';
-   const day=document.createElement('small');day.textContent='Serata: '+(scoreboard.day?.teams?.[id]||0)+' punti';
+   const day=document.createElement('small');day.textContent='Serata: '+(scoreboard.day?.teams?.[id]||0)+' punti ufficiali';
    card.append(title,value,day);totals.append(card);
+  }
+  const publicTotals=$('publicVoteTotals');publicTotals.replaceChildren();
+  const publicVotes=scoreboard.public_votes||{teams:{},singers:{}};
+  for(const id of ['ravenna','karaokisti']){
+   const card=document.createElement('div');card.className='score-total';
+   const title=document.createElement('strong');title.textContent=teamLabel(id)+' · VOTI PUBBLICO';
+   const value=document.createElement('span');value.textContent=(publicVotes.teams?.[id]||0)+' VOTI';
+   card.append(title,value);publicTotals.append(card);
+  }
+  const singerCard=document.createElement('div');singerCard.className='score-total';
+  const singerTitle=document.createElement('strong');singerTitle.textContent='VOTI SINGOLI CANTANTI';
+  const singerValue=document.createElement('span');singerValue.textContent=Object.values(publicVotes.singers||{}).reduce((sum,s)=>sum+(Number(s.votes)||0),0)+' VOTI';
+  singerCard.append(singerTitle,singerValue);publicTotals.append(singerCard);
+  const visibility=scoreboard.overlay?.results||{};
+  for(const [id,level,label] of [['togglePartialResults','partial','RISULTATI PARZIALI'],['toggleTotalResults','total','RISULTATI TOTALI'],['toggleSinglesResults','singles','CLASSIFICA SINGOLI']]){
+   const button=$(id);if(button)button.textContent=(visibility[level]?'NASCONDI ':'MOSTRA ')+label;
   }
  }catch(e){$('scoreTotals').textContent='Classifica non disponibile: '+e.message;}
 }
@@ -399,6 +429,14 @@ $('scoreReveal').onclick=()=>scoreCommand('reveal').catch(e=>status(e.message,tr
 $('scorePause').onclick=()=>scoreCommand('pause').catch(e=>status(e.message,true));
 $('scoreNext').onclick=()=>scoreCommand('next').catch(e=>status(e.message,true));
 $('scoreHide').onclick=()=>scoreCommand('hide').catch(e=>status(e.message,true));
+async function toggleResultVisibility(level,button,label){
+ const current=!!scoreboard?.overlay?.results?.[level];
+ try{await scoreCommand('set_result_visibility',{level,visible:!current});button.textContent=(!current?'NASCONDI ':'MOSTRA ')+label;}
+ catch(e){status(e.message,true);}
+}
+$('togglePartialResults').onclick=()=>toggleResultVisibility('partial',$('togglePartialResults'),'RISULTATI PARZIALI');
+$('toggleTotalResults').onclick=()=>toggleResultVisibility('total',$('toggleTotalResults'),'RISULTATI TOTALI');
+$('toggleSinglesResults').onclick=()=>toggleResultVisibility('singles',$('toggleSinglesResults'),'CLASSIFICA SINGOLI');
 $('scoreResetDay').onclick=()=>{if(confirm('Azzerare i punti della giornata? La classifica generale resterà intatta.'))scoreCommand('reset_day').catch(e=>status(e.message,true));};
 refreshScoreboard();setInterval(refreshScoreboard,2500);
 async function load(){
@@ -780,7 +818,20 @@ class Handler(SimpleHTTPRequestHandler):
                         self.send_data(json.dumps({"ok": True, "duplicate": True, "message": "Voto già acquisito."}), headers={"Access-Control-Allow-Origin": origin, "Vary": "Origin"})
                         return
                     accepted[vote_key] = int(time.time())
-                    name_key = team + "|" + singer_name.casefold() if action == "vote_singer" else ""
+                    public_votes = board.setdefault("public_votes", {"teams": {}, "singers": {}, "events": {}, "active_round": None})
+                    public_votes.setdefault("teams", {})
+                    public_votes.setdefault("singers", {})
+                    public_votes.setdefault("events", {})
+                    for team_key in TEAM_NAMES: public_votes["teams"].setdefault(team_key, 0)
+                    event_board = public_votes["events"].setdefault(event_id, {"teams": {}, "singers": {}, "rounds": {}})
+                    event_board.setdefault("teams", {})
+                    event_board.setdefault("singers", {})
+                    event_board.setdefault("rounds", {})
+                    round_key = str(vote_round)
+                    round_board = event_board["rounds"].setdefault(round_key, {"teams": {}, "singers": {}, "events": []})
+                    round_board.setdefault("teams", {})
+                    round_board.setdefault("singers", {})
+                    round_board.setdefault("events", [])
                     event = {
                         "source": "SHOW BATTLE",
                         "event_id": event_id,
@@ -793,15 +844,18 @@ class Handler(SimpleHTTPRequestHandler):
                         "points": 1,
                         "timestamp": int(time.time())
                     }
-                    board["teams"][team] = int(board["teams"].get(team, 0)) + 1
-                    board["day"]["teams"][team] = int(board["day"]["teams"].get(team, 0)) + 1
-                    if action == "vote_singer":
-                        board["singers"].setdefault(name_key, {"name": singer_name, "team": team, "points": 0})
-                        board["singers"][name_key]["points"] = int(board["singers"][name_key].get("points", 0)) + 1
-                        board["day"]["singers"].setdefault(name_key, {"name": singer_name, "team": team, "points": 0})
-                        board["day"]["singers"][name_key]["points"] = int(board["day"]["singers"][name_key].get("points", 0)) + 1
-                    board["day"]["events"].append(event)
-                    board["history"].append(event)
+                    if action == "vote_team":
+                        public_votes["teams"][team] = int(public_votes["teams"].get(team, 0)) + 1
+                        event_board["teams"][team] = int(event_board["teams"].get(team, 0)) + 1
+                        round_board["teams"][team] = int(round_board["teams"].get(team, 0)) + 1
+                    else:
+                        singer_key = team + "|" + singer_id
+                        for singer_bucket in (public_votes["singers"], event_board["singers"], round_board["singers"]):
+                            singer_row = singer_bucket.setdefault(singer_key, {"singer_id": singer_id, "name": singer_name, "team": team, "votes": 0})
+                            singer_row["name"] = singer_name
+                            singer_row["votes"] = int(singer_row.get("votes", 0)) + 1
+                    round_board["events"].append(event)
+                    public_votes["active_round"] = {"event_id": event_id, "vote_round": vote_round}
                     # Keep the deduplication ledger bounded without removing recent rounds.
                     if len(accepted) > 50000:
                         oldest = sorted(accepted.items(), key=lambda item: item[1])[:10000]
@@ -828,7 +882,17 @@ class Handler(SimpleHTTPRequestHandler):
                     board = read_scoreboard()
                     action = payload.get("action")
                     overlay = board.setdefault("overlay", {})
-                    if action == "assign":
+                    if action == "set_result_visibility":
+                        level = payload.get("level")
+                        visible = payload.get("visible")
+                        if level not in {"partial", "total", "singles"} or not isinstance(visible, bool):
+                            raise ValueError("Comando visibilità risultati non valido.")
+                        results = overlay.setdefault("results", {"partial": False, "total": False, "singles": False})
+                        for result_level in ("partial", "total", "singles"): results.setdefault(result_level, False)
+                        results[level] = visible
+                        overlay["visible"] = any(results.values())
+                        overlay["mode"] = "results" if overlay["visible"] else "hidden"
+                    elif action == "assign":
                         team = payload.get("team")
                         singer = payload.get("singer", {})
                         points = payload.get("points")
