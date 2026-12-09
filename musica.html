@@ -422,26 +422,101 @@ html body .events-project>a{
 }
 </style>
 <link rel="stylesheet" href="/jonnyhype-global-fix.css?v=20261117-5">
-</head><body><header class="site-header"><div id="jh-site-topbar" class="jh-topbar"><a class="jh-logo-link" href="/" aria-label="JONNYHYPE Home"><span class="jh-wordmark" aria-label="JONNYHYPE"><span class="jh-wordmark-white">JONNY</span><span class="jh-wordmark-pink">HYPE</span></span></a><details id="jh-menu-master" class="jh-menu"><summary aria-label="Apri il menu del sito"><span class="jh-burger"></span></summary><nav class="jh-menu-panel jh-menu-numbered" aria-label="Menu principale"><a href="/"><span class="jh-menu-number">01</span><span class="jh-menu-label">HOME</span></a><a href="/eventi.html"><span class="jh-menu-number">02</span><span class="jh-menu-label">PROSSIMI EVENTI</span></a><a href="/karaoke.html"><span class="jh-menu-number">03</span><span class="jh-menu-label">RICHIEDI UNA CANZONE LIVE</span></a><a href="/show-battle.html"><span class="jh-menu-number">04</span><span class="jh-menu-label">SHOW BATTLE</span></a><a href="/ravenna-song-festival.html"><span class="jh-menu-number">05</span><span class="jh-menu-label">RAVENNA SONG FESTIVAL</span></a><a href="/team-rsf.html"><span class="jh-menu-number">06</span><span class="jh-menu-label">TEAM RSF</span></a><a href="/musica.html"><span class="jh-menu-number">07</span><span class="jh-menu-label">PRODUZIONI</span></a><a href="/galleria.html"><span class="jh-menu-number">08</span><span class="jh-menu-label">GALLERY</span></a><a href="/jonnyhype.html"><span class="jh-menu-number">09</span><span class="jh-menu-label">CHI È JONNYHYPE</span></a><a href="/community.html"><span class="jh-menu-number">10</span><span class="jh-menu-label">CHAT / COMMUNITY</span></a><a href="/contatti.html"><span class="jh-menu-number">11</span><span class="jh-menu-label">CONTATTI</span></a></nav></details></div></header><main><div class="page-intro"><h1><span class="title-white">MUSICA</span> <span class="title-pink">E PROGETTI</span></h1><p>Le produzioni musicali e i format ideati da JONNYHYPE.</p></div><section class="events-project" id="musica-jonnyhype">
-<h2 class="music-section-title"><span class="title-white">MUSICA DI JONNY</span><span class="title-pink">HYPE</span></h2>
-<p>Ascolta le produzioni e scopri i contenuti ufficiali.</p>
-<div class="music-actions" aria-label="Ascolta e guarda JONNYHYPE">
-<a href="https://open.spotify.com/artist/084BcwC4P7NKvnPsv7lIJW" target="_blank" rel="noopener noreferrer">ASCOLTA SU SPOTIFY</a>
-<a href="https://youtube.com/@jonnyhype.official" target="_blank" rel="noopener noreferrer">GUARDA SU YOUTUBE</a>
+<style id="jh-music-format-redesign-20261209">
+.jh-music-page .page-intro h1{font-size:clamp(27px,6.2vw,44px)!important;letter-spacing:-.045em!important}
+.jh-releases,.jh-formats{padding:48px clamp(18px,5vw,7vw) 58px!important}
+.jh-track-list{max-width:900px;margin:30px auto 0;display:grid;gap:17px;text-align:left}
+.jh-track-card{display:grid;grid-template-columns:clamp(112px,24vw,190px) minmax(0,1fr);gap:clamp(14px,3vw,25px);align-items:center;padding:15px;border:1px solid rgba(240,45,152,.35);border-radius:18px;background:linear-gradient(135deg,#141419,#0b0b0e);box-shadow:0 10px 28px rgba(0,0,0,.2)}
+.jh-track-cover{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:11px;background:#17171b}
+.jh-track-info{min-width:0}.jh-track-info h3{margin:0 0 5px;color:#fff;font-size:clamp(17px,3.8vw,25px);font-weight:900;line-height:1.15;letter-spacing:-.035em}
+.jh-track-info>p{margin:0 0 15px;color:#aaa;font-size:13px;line-height:1.45}
+.jh-platforms{display:flex;flex-wrap:wrap;gap:8px}
+.jh-platforms a,.jh-platform-pending{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:37px;padding:8px 10px;border:1px solid #35353d;border-radius:9px;background:#09090c;color:#f5f5f7;text-decoration:none;font-size:11px;font-weight:800;line-height:1}
+.jh-platforms a:hover{border-color:#f02d98;background:#171019;transform:translateY(-1px)}
+.jh-platforms img{width:15px;height:15px;object-fit:contain}
+.jh-platform-pending{color:#777;border-style:dashed;opacity:.78}
+.jh-upcoming-track{border-color:rgba(240,45,152,.65)}
+.jh-formats{border-top:1px solid rgba(255,255,255,.1)}
+.jh-format-grid{max-width:980px;margin:30px auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.jh-format-card{display:flex;flex-direction:column;justify-content:space-between;gap:17px;min-width:0;padding:16px;border:1px solid rgba(240,45,152,.4);border-radius:17px;background:linear-gradient(145deg,#17171c,#0b0b0e);text-decoration:none;transition:transform .18s,border-color .18s}
+.jh-format-card:hover{transform:translateY(-3px);border-color:#f02d98}
+.jh-format-card img{display:block;width:100%;aspect-ratio:1;object-fit:contain;border-radius:10px}
+.jh-format-card:nth-child(2) img{aspect-ratio:1;object-fit:contain}
+.jh-format-card span{display:block;color:#f02d98;font-size:11px;font-weight:900;letter-spacing:.07em;text-align:center;line-height:1.4}
+.jh-calendar-link{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin:8px auto 0;padding:12px 22px;border:1px solid #f02d98;border-radius:11px;background:#f02d98;color:#fff;text-decoration:none;font-size:12px;font-weight:900;letter-spacing:.05em}
+@media(max-width:620px){.jh-track-card{grid-template-columns:104px minmax(0,1fr);gap:13px;padding:11px}.jh-track-info h3{font-size:16px}.jh-track-info>p{font-size:11px;margin-bottom:10px}.jh-platforms{gap:6px}.jh-platforms a,.jh-platform-pending{min-height:33px;padding:7px 8px;font-size:10px}.jh-platforms img{width:13px;height:13px}.jh-format-grid{grid-template-columns:1fr;max-width:440px;gap:14px}.jh-format-card{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center;padding:12px}.jh-format-card img{width:112px;aspect-ratio:1}.jh-format-card span{text-align:left;font-size:13px}.jh-releases,.jh-formats{padding:40px 18px 46px!important}}
+</style>
+</head><body><header class="site-header"><div id="jh-site-topbar" class="jh-topbar"><a class="jh-logo-link" href="/" aria-label="JONNYHYPE Home"><span class="jh-wordmark" aria-label="JONNYHYPE"><span class="jh-wordmark-white">JONNY</span><span class="jh-wordmark-pink">HYPE</span></span></a><details id="jh-menu-master" class="jh-menu"><summary aria-label="Apri il menu del sito"><span class="jh-burger"></span></summary><nav class="jh-menu-panel jh-menu-numbered" aria-label="Menu principale"><a href="/"><span class="jh-menu-number">01</span><span class="jh-menu-label">HOME</span></a><a href="/eventi.html"><span class="jh-menu-number">02</span><span class="jh-menu-label">PROSSIMI EVENTI</span></a><a href="/karaoke.html"><span class="jh-menu-number">03</span><span class="jh-menu-label">RICHIEDI UNA CANZONE LIVE</span></a><a href="/show-battle.html"><span class="jh-menu-number">04</span><span class="jh-menu-label">SHOW BATTLE</span></a><a href="/ravenna-song-festival.html"><span class="jh-menu-number">05</span><span class="jh-menu-label">RAVENNA SONG FESTIVAL</span></a><a href="/team-rsf.html"><span class="jh-menu-number">06</span><span class="jh-menu-label">TEAM RSF</span></a><a href="/musica.html"><span class="jh-menu-number">07</span><span class="jh-menu-label">PRODUZIONI</span></a><a href="/galleria.html"><span class="jh-menu-number">08</span><span class="jh-menu-label">GALLERY</span></a><a href="/jonnyhype.html"><span class="jh-menu-number">09</span><span class="jh-menu-label">CHI È JONNYHYPE</span></a><a href="/community.html"><span class="jh-menu-number">10</span><span class="jh-menu-label">CHAT / COMMUNITY</span></a><a href="/contatti.html"><span class="jh-menu-number">11</span><span class="jh-menu-label">CONTATTI</span></a></nav></details></div></header><main class="jh-music-page">
+<div class="page-intro">
+<h1><span class="title-white">PRODUZIONI:</span> <span class="title-pink">MUSICA E FORMAT</span></h1>
+<p>Brani originali, progetti musicali e format ideati e prodotti da JONNYHYPE.</p>
+</div>
+
+<section class="events-project jh-releases" id="musica-jonnyhype">
+<h2 class="music-section-title"><span class="title-white">BRANI</span> <span class="title-pink">JONNYHYPE</span></h2>
+<p>Ascolta ogni produzione sulla tua piattaforma preferita.</p>
+<div class="jh-track-list">
+<article class="jh-track-card">
+<img class="jh-track-cover" src="/Cocktailba.PNG" alt="Copertina del singolo Cocktail di JONNYHYPE" loading="lazy">
+<div class="jh-track-info"><h3>COCKTAIL</h3><p>JONNYHYPE</p><div class="jh-platforms">
+<a href="https://open.spotify.com/track/3BSu6HNI6rnUJKSDRBDwem" target="_blank" rel="noopener noreferrer" aria-label="Ascolta Cocktail su Spotify"><img src="https://cdn.simpleicons.org/spotify/1ED760" alt="">Spotify</a>
+<a href="https://youtu.be/J4MGudUxs70" target="_blank" rel="noopener noreferrer" aria-label="Guarda Cocktail su YouTube"><img src="https://cdn.simpleicons.org/youtube/FF0033" alt="">YouTube</a>
+<span class="jh-platform-pending" aria-label="Amazon Music non ancora collegato"><img src="https://cdn.simpleicons.org/amazonmusic/FFFFFF" alt="">Amazon Music</span>
+<span class="jh-platform-pending" aria-label="Deezer non ancora collegato"><img src="https://cdn.simpleicons.org/deezer/FFFFFF" alt="">Deezer</span>
+</div></div></article>
+
+<article class="jh-track-card">
+<img class="jh-track-cover" src="/Duemeta.PNG" alt="Copertina del singolo Due Metà di JONNYHYPE" loading="lazy">
+<div class="jh-track-info"><h3>DUE METÀ</h3><p>JONNYHYPE feat. Jay Alice Bazzocchi</p><div class="jh-platforms">
+<a href="https://open.spotify.com/track/5kanNZnDeNrVdPvaneXtG6" target="_blank" rel="noopener noreferrer" aria-label="Ascolta Due Metà su Spotify"><img src="https://cdn.simpleicons.org/spotify/1ED760" alt="">Spotify</a>
+<a href="https://youtu.be/wecaGfkxEKg" target="_blank" rel="noopener noreferrer" aria-label="Guarda Due Metà su YouTube"><img src="https://cdn.simpleicons.org/youtube/FF0033" alt="">YouTube</a>
+<span class="jh-platform-pending"><img src="https://cdn.simpleicons.org/amazonmusic/FFFFFF" alt="">Amazon Music</span><span class="jh-platform-pending"><img src="https://cdn.simpleicons.org/deezer/FFFFFF" alt="">Deezer</span>
+</div></div></article>
+
+<article class="jh-track-card">
+<img class="jh-track-cover" src="/Legusta.PNG" alt="Copertina del singolo Le Gusta Lo Caro Y Fino di JONNYHYPE" loading="lazy">
+<div class="jh-track-info"><h3>LE GUSTA LO CARO Y FINO</h3><p>JONNYHYPE</p><div class="jh-platforms">
+<a href="https://open.spotify.com/track/1nlvCakPoxqRgHt4vxvmIL" target="_blank" rel="noopener noreferrer" aria-label="Ascolta Le Gusta Lo Caro Y Fino su Spotify"><img src="https://cdn.simpleicons.org/spotify/1ED760" alt="">Spotify</a>
+<a href="https://youtu.be/gYh0xnylVzU" target="_blank" rel="noopener noreferrer" aria-label="Guarda Le Gusta Lo Caro Y Fino su YouTube"><img src="https://cdn.simpleicons.org/youtube/FF0033" alt="">YouTube</a>
+<span class="jh-platform-pending"><img src="https://cdn.simpleicons.org/amazonmusic/FFFFFF" alt="">Amazon Music</span><span class="jh-platform-pending"><img src="https://cdn.simpleicons.org/deezer/FFFFFF" alt="">Deezer</span>
+</div></div></article>
+
+<article class="jh-track-card">
+<img class="jh-track-cover" src="/Chacha.PNG" alt="Copertina del singolo Il Cuore Fa Cha Cha di JONNYHYPE" loading="lazy">
+<div class="jh-track-info"><h3>IL CUORE FA CHA CHA</h3><p>JONNYHYPE</p><div class="jh-platforms">
+<a href="https://open.spotify.com/track/0z7k3gNWIm166qq03kZKVo" target="_blank" rel="noopener noreferrer" aria-label="Ascolta Il Cuore Fa Cha Cha su Spotify"><img src="https://cdn.simpleicons.org/spotify/1ED760" alt="">Spotify</a>
+<a href="https://youtu.be/xAsWH1ZjMts" target="_blank" rel="noopener noreferrer" aria-label="Guarda Il Cuore Fa Cha Cha su YouTube"><img src="https://cdn.simpleicons.org/youtube/FF0033" alt="">YouTube</a>
+<span class="jh-platform-pending"><img src="https://cdn.simpleicons.org/amazonmusic/FFFFFF" alt="">Amazon Music</span><span class="jh-platform-pending"><img src="https://cdn.simpleicons.org/deezer/FFFFFF" alt="">Deezer</span>
+</div></div></article>
+
+<article class="jh-track-card jh-upcoming-track">
+<img class="jh-track-cover" src="/Buon.PNG" alt="Copertina del singolo Buon Natale Amore Mio di JONNYHYPE" loading="lazy">
+<div class="jh-track-info"><h3>BUON NATALE AMORE MIO</h3><p>JONNYHYPE · USCITA SPOTIFY 17 DICEMBRE 2026</p><div class="jh-platforms">
+<a href="https://youtu.be/OEadSbrO-iU" target="_blank" rel="noopener noreferrer" aria-label="Guarda Buon Natale Amore Mio su YouTube"><img src="https://cdn.simpleicons.org/youtube/FF0033" alt="">YouTube</a>
+<span class="jh-platform-pending" aria-label="Spotify disponibile dal 17 dicembre 2026"><img src="https://cdn.simpleicons.org/spotify/FFFFFF" alt="">Spotify · 17/12</span>
+<span class="jh-platform-pending"><img src="https://cdn.simpleicons.org/amazonmusic/FFFFFF" alt="">Amazon Music</span><span class="jh-platform-pending"><img src="https://cdn.simpleicons.org/deezer/FFFFFF" alt="">Deezer</span>
+</div></div></article>
 </div>
 </section>
-<section class="events-project" id="events">
+
+<section class="events-project jh-formats" id="events">
 <h2 class="music-section-title"><span class="title-white">I FORMAT</span> <span class="title-pink">JONNYHYPE</span></h2>
-<p>Serate musicali, karaoke e progetti speciali ideati per far cantare e divertire il pubblico.</p>
-<div class="format-card format-card-rsf">
-<h3><a href="/ravenna-song-festival.html"><span class="title-white">RAVENNA</span> <span class="title-pink">SONG</span> <span class="title-white">FESTIVAL</span></a></h3>
-<p><strong>Il festival musicale ideato e prodotto da Jonathan Paladini.</strong> Voci, talento e spettacolo dal vivo: un progetto che valorizza gli artisti e porta la musica al centro della scena.</p>
+<p>Progetti originali, spettacolo dal vivo e intrattenimento musicale.</p>
+<div class="jh-format-grid">
+<a class="jh-format-card" href="/ravenna-song-festival.html">
+<img src="/RAVESONG.PNG" alt="Ravenna Song Festival">
+<span>SCOPRI IL FESTIVAL</span>
+</a>
+<a class="jh-format-card" href="/show-battle.html">
+<img src="/show-battle-cover.jpg" alt="Show Battle – La grande sfida di canto">
+<span>LA GRANDE SFIDA DI CANTO</span>
+</a>
+<a class="jh-format-card" href="/karaoke-legends-galleria.html">
+<img src="/KARALEGENDS.PNG" alt="Karaoke Legends">
+<span>SCOPRI KARAOKE LEGENDS</span>
+</a>
 </div>
-<div class="format-card">
-<h3><span class="title-white">KARAOKE</span> <span class="title-pink">LEGENDS</span></h3>
-<p><strong>Cinque DJ del karaoke, un unico&nbsp;palco.</strong> Un progetto ideato da Jonathan Paladini che riunisce cinque protagonisti del karaoke in una serata speciale.</p>
-</div>
-<a href="/eventi.html">CALENDARIO DI TUTTI GLI EVENTI</a>
+<a class="jh-calendar-link" href="/eventi.html">CALENDARIO DI TUTTI GLI EVENTI</a>
 </section>
 </main><nav class="social-icons brand-socials" aria-label="Seguimi sui social">
 <a href="https://www.instagram.com/jonnyhype.official/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><img src="https://cdn.simpleicons.org/instagram/E4405F" alt=""></a><a href="https://youtube.com/@jonnyhype.official" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><img src="https://cdn.simpleicons.org/youtube/FF0033" alt=""></a><a href="https://open.spotify.com/artist/084BcwC4P7NKvnPsv7lIJW" target="_blank" rel="noopener noreferrer" aria-label="Spotify" title="Spotify"><img src="https://cdn.simpleicons.org/spotify/1DB954" alt=""></a><a href="https://www.facebook.com/share/1Ht2KzYmhc/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><img src="https://cdn.simpleicons.org/facebook/1877F2" alt=""></a><a href="https://www.tiktok.com/@jonnyhype.official" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok"><img src="https://cdn.simpleicons.org/tiktok/FFFFFF" alt=""></a><a href="https://wa.me/393791112344" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp"><img src="https://cdn.simpleicons.org/whatsapp/25D366" alt=""></a></nav>
