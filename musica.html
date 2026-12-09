@@ -505,7 +505,7 @@ html body .jh-music-page .jh-formats>p{display:none!important}
 </div>
 
 <section class="events-project jh-releases" id="musica-jonnyhype">
-<h2 class="music-section-title"><span class="title-white">BRANI</span> <span class="title-pink">JONNYHYPE</span></h2>
+<h2 class="music-section-title jh-productions-heading"><span class="title-white">LE PRODUZIONI MUSICALI</span><span class="title-pink">DI JONNYHYPE</span></h2>
 
 <div class="jh-track-list">
 <article class="jh-track-card">
@@ -972,5 +972,27 @@ html body main .events-project h2.music-section-title .title-pink{
  html body main .events-project h2.music-section-title span{
   font-size:clamp(25px,6vw,34px)!important;
  }
+}
+</style>
+
+<style id="jh-produzioni-heading-and-format-labels-20261209">
+/* Titolo produzioni su due righe e call-to-action dei format con gerarchia visiva coerente. */
+html body .jh-music-page .jh-productions-heading{
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  gap:2px!important;margin:0 auto 20px!important;text-align:center!important;
+  font-family:"Montserrat",Arial,sans-serif!important;font-size:clamp(25px,5.8vw,38px)!important;
+  font-weight:900!important;line-height:1.08!important;letter-spacing:-.035em!important;
+}
+html body .jh-music-page .jh-productions-heading span{display:block!important}
+html body .jh-music-page .jh-format-card span:not(.jh-showbattle-art){
+  display:block!important;color:#F02D98!important;
+  font-family:"Montserrat",Arial,sans-serif!important;
+  font-size:clamp(16px,4.2vw,20px)!important;font-weight:900!important;
+  letter-spacing:.025em!important;line-height:1.2!important;text-align:left!important;
+  text-transform:uppercase!important;
+}
+@media(max-width:600px){
+ html body .jh-music-page .jh-productions-heading{font-size:clamp(24px,6.2vw,32px)!important}
+ html body .jh-music-page .jh-format-card span:not(.jh-showbattle-art){font-size:clamp(15px,4.1vw,18px)!important}
 }
 </style>
