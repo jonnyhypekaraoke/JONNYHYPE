@@ -28,3 +28,8 @@ exclude:
   - "**/*.JPEG"
   - "*.PNG"
   - "**/*.PNG"
+# Le due icone PWA devono essere pubblicate anche se sono PNG:
+# senza di loro il sito non si puo installare come app.
+include:
+  - "pwa_icon_192.png"
+  - "icon-512.png.png"
