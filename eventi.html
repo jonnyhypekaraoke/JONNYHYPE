@@ -875,8 +875,7 @@ html body main .jh-437-label {
   const rawTime=x.time.replace(/^DALLE\s*/i,'').replace(/\s*(?:-|–|—|A)\s*/i,'|').split('|').map(v=>v.trim()).filter(Boolean);
   const timeLabel=rawTime.length>1?'DALLE '+rawTime[0]+' ALLE '+rawTime[1]:'DALLE '+rawTime[0];
   if(x.isPrivate)return '<div class="jh-home-upcoming-card jh-private-event-card"><div class="jh-home-upcoming-info"><div class="jh-home-upcoming-date">'+esc(x.dayName)+' '+String(x.day).padStart(2,'0')+'.'+monthNum(x)+'</div><div class="jh-home-upcoming-venue">FESTA PRIVATA</div></div></div>';
-  const dateTimeLabel=esc(x.dayName)+' '+String(x.day).padStart(2,'0')+' '+esc(x.monthName)+' \u00b7 '+esc(rawTime[0])+(rawTime.length>1?' \u2013 '+esc(rawTime[1]):'');
-  return '<a class="jh-home-upcoming-card" href="/evento.html?'+query.toString()+'" aria-label="Scopri tutto: '+esc(x.venue)+' '+esc(x.dayName)+' '+x.day+' '+esc(x.monthName)+'"><div class="jh-home-upcoming-visual">'+imageFor(x.venue,date)+'</div><div class="jh-home-upcoming-info"><div class="jh-home-upcoming-venue">'+esc(x.venue)+(isSpecial?' <span class="jh-home-upcoming-special-tag">SPECIALE</span>':'')+'</div><div class="jh-home-upcoming-date">'+dateTimeLabel+'</div>'+(x.address?'<div class="jh-home-upcoming-address">'+esc(x.address)+(x.city?' \u00b7 '+esc(x.city):'')+'</div>':'')+'</div><div class="jh-home-upcoming-cta"><span>INFO</span></div></a>';
+  return '<a class="jh-home-upcoming-card" href="/evento.html?'+query.toString()+'" aria-label="Scopri tutto: '+esc(x.venue)+' '+esc(x.dayName)+' '+x.day+' '+esc(x.monthName)+'"><div class="jh-home-upcoming-visual">'+imageFor(x.venue,date)+'</div><div class="jh-home-upcoming-info"><div class="jh-home-upcoming-venue">'+esc(x.venue)+(isSpecial?' <span class="jh-home-upcoming-special-tag">SPECIALE</span>':'')+'</div><div class="jh-home-upcoming-date">'+esc(x.dayName)+' '+String(x.day).padStart(2,'0')+' '+esc(x.monthName)+'</div><div class="jh-home-upcoming-time">'+esc(rawTime[0])+(rawTime.length>1?' \u2013 '+esc(rawTime[1]):'')+'</div>'+(x.address?'<div class="jh-home-upcoming-address">'+esc(x.address)+(x.city?' \u00b7 '+esc(x.city):'')+'</div>':'')+'</div><div class="jh-home-upcoming-cta"><span>INFO</span></div></a>';
  }).join('');
  const featured=document.getElementById('eventi-in-evidenza');if(featured)featured.remove();
 })();
@@ -1224,5 +1223,15 @@ body{background:#1A1A21!important}
 #calendario-elenco .event-list.jh-events-home-list .jh-home-upcoming-card{gap:13px!important;padding:12px 14px 12px 12px!important}
 #calendario-elenco .event-list.jh-events-home-list .jh-home-upcoming-visual{flex-basis:96px!important;width:96px!important;height:96px!important;border-radius:12px!important}
 #calendario-elenco .event-list.jh-events-home-list .jh-home-upcoming-cta{padding:8px 11px!important;font-size:13px!important}
+}
+</style>
+
+<style id="jh-events-row-mobile-fix-20261210">
+/* PROSSIMI EVENTI: su telefono il tasto INFO va sotto, data e orario su due righe */
+#calendario-elenco .event-list.jh-events-home-list .jh-home-upcoming-time{margin:0!important;font-family:Montserrat,Arial,sans-serif!important;font-size:clamp(15px,4vw,19px)!important;font-weight:800!important;line-height:1.2!important;color:#fff!important}
+@media(max-width:600px){
+#calendario-elenco .event-list.jh-events-home-list .jh-home-upcoming-card{flex-wrap:wrap!important}
+#calendario-elenco .event-list.jh-events-home-list .jh-home-upcoming-info{flex:1 1 calc(100% - 109px)!important}
+#calendario-elenco .event-list.jh-events-home-list .jh-home-upcoming-cta{flex:1 1 100%!important;min-height:48px!important;margin-top:12px!important}
 }
 </style>
