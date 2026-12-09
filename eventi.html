@@ -854,14 +854,14 @@ html body main .jh-437-label {
  const sorted=[...unique.values()].sort((a,b)=>a.date-b.date);
  const monthNum=x=>String(x.date.getMonth()+1).padStart(2,'0');
  const imageFor=(name,date)=>{const n=name.toUpperCase();if(n.includes('CASABLANCA')&&date==='2026-12-07')return '<img src="https://raw.githubusercontent.com/jonnyhypekaraoke/JONNYHYPE/main/CasablancaJonny.PNG" alt="Casablanca – evento 7 dicembre">';
-  if(n.includes('IGINGINI'))return '<img class="jh-home-upcoming-logo jh-logo-igingini" src="https://raw.githubusercontent.com/jonnyhypekaraoke/JONNYHYPE/main/IGinGini%20.jpg" alt="iGinGini">';
-  if(n.includes('ALCHIMIA'))return '<img src="https://raw.githubusercontent.com/jonnyhypekaraoke/JONNYHYPE/main/CopertinaAlchimia.PNG" alt="Alchimia">';
-  if(n.includes('ICE MARINA'))return '<img src="https://raw.githubusercontent.com/jonnyhypekaraoke/JONNYHYPE/main/Ice16.JPEG" alt="ICE Marina Club">';
-  if(n.includes('CASABLANCA'))return '<img src="https://raw.githubusercontent.com/jonnyhypekaraoke/JONNYHYPE/main/Casablanca16.PNG" alt="Casablanca">';
+  if(n.includes('IGINGINI'))return '<img src="https://raw.githubusercontent.com/jonnyhypekaraoke/JONNYHYPE/main/IGinGini11.PNG" alt="iGinGini">';
+  if(n.includes('ALCHIMIA'))return '<img src="https://raw.githubusercontent.com/jonnyhypekaraoke/JONNYHYPE/main/Alchimia11.jpg" alt="Alchimia">';
+  if(n.includes('ICE MARINA'))return '<img src="https://raw.githubusercontent.com/jonnyhypekaraoke/JONNYHYPE/main/Ice11.jpg" alt="ICE Marina Club">';
+  if(n.includes('CASABLANCA'))return '<img src="https://raw.githubusercontent.com/jonnyhypekaraoke/JONNYHYPE/main/Casablanca11.PNG" alt="Casablanca">';
   if(n.includes('VECCHIA NAPOLI'))return '<img class="jh-home-upcoming-logo jh-logo-vecchia" src="https://media.jonnyhype.it/Logo%20vecchia%20.jpg" alt="La Vecchia Napoli">';
-  if(n.includes('VIA VAI'))return '<img src="https://raw.githubusercontent.com/jonnyhypekaraoke/JONNYHYPE/main/Viavai16.PNG" alt="Via Vai Café">';
+  if(n.includes('VIA VAI'))return '<img src="https://raw.githubusercontent.com/jonnyhypekaraoke/JONNYHYPE/main/Viavai11.PNG" alt="Via Vai Café">';
   if(n.includes('YOYI'))return '<img src="https://media.jonnyhype.it/YOYi.jpg.JPG" alt="YOYi Fusion">';
-   if(n.includes('URBAN'))return '<img src="https://raw.githubusercontent.com/jonnyhypekaraoke/JONNYHYPE/main/Urban16.PNG" alt="Cafè Urban">';
+   if(n.includes('URBAN'))return '<img src="https://raw.githubusercontent.com/jonnyhypekaraoke/JONNYHYPE/main/Urban11.PNG" alt="Cafè Urban">';
   return '<strong>'+esc(name)+'</strong>';
  };
  const list=section.querySelector('.event-list');if(!list)return;
@@ -875,7 +875,8 @@ html body main .jh-437-label {
   const rawTime=x.time.replace(/^DALLE\s*/i,'').replace(/\s*(?:-|–|—|A)\s*/i,'|').split('|').map(v=>v.trim()).filter(Boolean);
   const timeLabel=rawTime.length>1?'DALLE '+rawTime[0]+' ALLE '+rawTime[1]:'DALLE '+rawTime[0];
   if(x.isPrivate)return '<div class="jh-home-upcoming-card jh-private-event-card"><div class="jh-home-upcoming-info"><div class="jh-home-upcoming-date">'+esc(x.dayName)+' '+String(x.day).padStart(2,'0')+'.'+monthNum(x)+'</div><div class="jh-home-upcoming-venue">FESTA PRIVATA</div></div></div>';
-  return '<a class="jh-home-upcoming-card" href="/evento.html?'+query.toString()+'" aria-label="Scopri tutto: '+esc(x.venue)+' '+esc(x.dayName)+' '+x.day+' '+esc(x.monthName)+'"><div class="jh-home-upcoming-visual">'+imageFor(x.venue,date)+'</div><div class="jh-home-upcoming-info"><div class="jh-home-upcoming-date">'+esc(x.dayName)+' '+String(x.day).padStart(2,'0')+'.'+monthNum(x)+'</div>'+'<div class="jh-home-upcoming-time">'+esc(timeLabel)+'</div>'+'<div class="jh-home-upcoming-venue-panel">'+(x.kind?'<div class="jh-home-upcoming-kind">'+esc(x.kind)+'</div>':'')+'<div class="jh-home-upcoming-venue">'+esc(x.venue)+'</div>'+(isSpecial?'<div class="jh-home-upcoming-special"><span>SPECIALE</span><strong>RAVENNA SONG FESTIVAL</strong></div>':(x.subtitle&&!x.venue.toUpperCase().includes('URBAN')?'<div class="jh-home-upcoming-subtitle">'+esc(x.subtitle)+'</div>':''))+(x.address?'<div class="jh-home-upcoming-address"><span class="address-line">'+esc(x.address)+'</span>'+(x.city?'<span class="city-line">'+esc(x.city)+'</span>':'')+'</div>':'')+(x.venue.toUpperCase().includes('URBAN')&&x.subtitle?'<div class="jh-home-upcoming-subtitle">'+esc(x.subtitle)+'</div>':'')+'</div>'+(isIgingini?'<div class="jh-home-upcoming-schedule"><span>20:00 – 23:00 <b>CENA KARAOKE</b></span><span>23:00 – 03:00 <b>DJ SET ’90/’00</b></span></div>':'')+(x.desc&&!isIgingini?'<div class="jh-home-upcoming-promo">'+(x.venue.toUpperCase().includes('YOYI')?esc(x.desc).replace(/KARAOKE\s*CUCINA/i,'KARAOKE<br>CUCINA'):(x.venue.toUpperCase().includes('VIA VAI')&&/^APERICENA:/i.test(x.desc)?'<span class="jh-promo-lead">APERICENA:</span><span class="jh-promo-rest">'+esc(x.desc.replace(/^APERICENA:\s*/i,''))+'</span>':esc(x.desc)))+'</div>':'')+'<div class="jh-home-upcoming-cta"><span>INFO EVENTO<br>E FOTO DEL LOCALE</span></div></div></a>';
+  const dateTimeLabel=esc(x.dayName)+' '+String(x.day).padStart(2,'0')+' '+esc(x.monthName)+' \u00b7 '+esc(rawTime[0])+(rawTime.length>1?' \u2013 '+esc(rawTime[1]):'');
+  return '<a class="jh-home-upcoming-card" href="/evento.html?'+query.toString()+'" aria-label="Scopri tutto: '+esc(x.venue)+' '+esc(x.dayName)+' '+x.day+' '+esc(x.monthName)+'"><div class="jh-home-upcoming-visual">'+imageFor(x.venue,date)+'</div><div class="jh-home-upcoming-info"><div class="jh-home-upcoming-venue">'+esc(x.venue)+(isSpecial?' <span class="jh-home-upcoming-special-tag">SPECIALE</span>':'')+'</div><div class="jh-home-upcoming-date">'+dateTimeLabel+'</div>'+(x.address?'<div class="jh-home-upcoming-address">'+esc(x.address)+(x.city?' \u00b7 '+esc(x.city):'')+'</div>':'')+'</div><div class="jh-home-upcoming-cta"><span>INFO</span></div></a>';
  }).join('');
  const featured=document.getElementById('eventi-in-evidenza');if(featured)featured.remove();
 })();
@@ -1200,4 +1201,28 @@ html body .page-intro h1.display-heading span{
 <style id="jh-december-special-event-labels-20261202">
 .jh-event-special-label{display:inline-flex!important;align-items:center!important;max-width:100%!important;width:max-content!important;box-sizing:border-box!important;margin:7px 0!important;padding:8px 12px!important;border-radius:9px!important;background:#8954E9!important;color:#fff!important;font-size:clamp(12px,3.3vw,15px)!important;font-weight:900!important;line-height:1.2!important;letter-spacing:.025em!important;text-transform:uppercase!important;white-space:normal!important}
 .jh-special-event{border-left:3px solid #8954E9!important}
+</style>
+
+<style id="jh-events-row-layout-20261210">
+/* PROSSIMI EVENTI: righe con foto 1:1, versione chiara (approvata 2026-12-10) */
+body{background:#1A1A21!important}
+#calendario-elenco .event-list.jh-events-home-list{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:18px!important;width:100%!important;max-width:880px!important;margin:0 auto!important;padding:0!important;text-align:left!important}
+#calendario-elenco .event-list.jh-events-home-list .jh-home-upcoming-card{display:flex!important;flex-direction:row!important;align-items:center!important;gap:18px!important;min-width:0!important;width:100%!important;overflow:hidden!important;border:2px solid #F02D98!important;border-radius:20px!important;background:#2B2B34!important;color:#fff!important;text-decoration:none!important;padding:15px 20px 15px 15px!important;box-sizing:border-box!important;box-shadow:none!important}
+#calendario-elenco .event-list.jh-events-home-list .jh-home-upcoming-visual{flex:0 0 126px!important;width:126px!important;height:126px!important;min-height:0!important;border-radius:14px!important;overflow:hidden!important;background:#1A1A21!important;border:0!important}
+#calendario-elenco .event-list.jh-events-home-list .jh-home-upcoming-visual img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important}
+#calendario-elenco .event-list.jh-events-home-list .jh-home-upcoming-visual img.jh-home-upcoming-logo{object-fit:contain!important;padding:10px!important;box-sizing:border-box!important}
+#calendario-elenco .event-list.jh-events-home-list .jh-home-upcoming-visual strong{display:flex!important;align-items:center!important;justify-content:center!important;height:100%!important;padding:10px!important;text-align:center!important;font-family:Montserrat,Arial,sans-serif!important;font-size:22px!important;font-weight:900!important;line-height:1.05!important}
+#calendario-elenco .event-list.jh-events-home-list .jh-home-upcoming-info{display:flex!important;flex-direction:column!important;gap:5px!important;min-width:0!important;flex:1 1 auto!important;padding:0!important}
+#calendario-elenco .event-list.jh-events-home-list .jh-home-upcoming-venue{margin:0!important;padding:0!important;color:#fff!important;font-family:Montserrat,Arial,sans-serif!important;font-size:clamp(22px,5.5vw,32px)!important;font-weight:900!important;line-height:1.05!important;letter-spacing:-.02em!important;text-transform:uppercase!important;overflow-wrap:anywhere!important}
+#calendario-elenco .event-list.jh-events-home-list .jh-home-upcoming-special-tag{display:inline-block!important;margin-left:8px!important;padding:2px 8px!important;border-radius:8px!important;background:#F02D98!important;color:#fff!important;font-size:11px!important;font-weight:900!important;letter-spacing:.1em!important;vertical-align:middle!important}
+#calendario-elenco .event-list.jh-events-home-list .jh-home-upcoming-date{margin:0!important;font-family:Montserrat,Arial,sans-serif!important;font-size:clamp(14px,3.6vw,18px)!important;font-weight:800!important;line-height:1.2!important;color:#F02D98!important;text-transform:uppercase!important;white-space:normal!important}
+#calendario-elenco .event-list.jh-events-home-list .jh-home-upcoming-address{margin:0!important;padding:0!important;color:#D8D8E0!important;font-size:clamp(13px,3.4vw,16px)!important;font-weight:600!important;line-height:1.3!important;overflow-wrap:anywhere!important}
+#calendario-elenco .event-list.jh-events-home-list .jh-home-upcoming-cta{flex:0 0 auto!important;display:flex!important;align-items:center!important;justify-content:center!important;min-height:0!important;width:auto!important;margin:0!important;padding:10px 16px!important;border:2px solid #F02D98!important;border-radius:12px!important;background:transparent!important;color:#fff!important;font-family:Montserrat,Arial,sans-serif!important;font-size:15px!important;font-weight:900!important;letter-spacing:.05em!important;text-transform:uppercase!important}
+#calendario-elenco .event-list.jh-events-home-list .jh-home-upcoming-cta span{color:#fff!important;font-family:Montserrat,Arial,sans-serif!important;font-weight:900!important}
+@media(max-width:600px){
+#calendario-elenco .event-list.jh-events-home-list{gap:15px!important}
+#calendario-elenco .event-list.jh-events-home-list .jh-home-upcoming-card{gap:13px!important;padding:12px 14px 12px 12px!important}
+#calendario-elenco .event-list.jh-events-home-list .jh-home-upcoming-visual{flex-basis:96px!important;width:96px!important;height:96px!important;border-radius:12px!important}
+#calendario-elenco .event-list.jh-events-home-list .jh-home-upcoming-cta{padding:8px 11px!important;font-size:13px!important}
+}
 </style>
