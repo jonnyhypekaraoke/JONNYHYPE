@@ -1778,7 +1778,50 @@ html body .jh-home-action-grid .jh-action-newyear strong{
 .jh-home-modal .video-upload-section video{max-width:100%}
 html.jh-home-modal-open,html.jh-home-modal-open body{overflow:hidden!important}
 @media(max-width:600px){.jh-home-modal{padding:12px 10px}.jh-home-modal-panel{max-height:calc(100dvh - 24px);padding:24px 17px 20px;border-radius:23px}.jh-home-modal-heading{gap:11px;margin-bottom:20px}.jh-home-modal-icon{width:52px;height:52px;flex-basis:52px}.jh-home-modal .booking-form input,.jh-home-modal .booking-form textarea,.jh-home-modal #photo-upload-form input[type=file]{font-size:16px}.jh-home-modal .booking-form button,.jh-home-modal #photo-upload-form button,.jh-home-modal .video-upload-section button{font-size:16px}}
-</style></head>
+</style><style id="jh-christmas-card-cta-fix-20261209">
+/* La call-to-action resta sotto la copertina: non copre il titolo del brano. */
+.jh-home-action-grid .jh-action-christmas{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:space-between!important;
+  gap:5px!important;
+  padding:5px 5px 7px!important;
+  min-height:150px!important;
+  background:#050507!important;
+}
+.jh-home-action-grid .jh-action-christmas img{
+  position:static!important;
+  inset:auto!important;
+  display:block!important;
+  flex:1 1 auto!important;
+  min-height:0!important;
+  width:100%!important;
+  height:auto!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  background:#050507!important;
+}
+.jh-home-action-grid .jh-action-christmas span{
+  position:static!important;
+  left:auto!important;
+  bottom:auto!important;
+  transform:none!important;
+  align-self:center!important;
+  display:block!important;
+  flex:0 0 auto!important;
+  width:max-content!important;
+  max-width:calc(100% - 8px)!important;
+  margin:0 auto!important;
+  padding:6px 10px!important;
+  white-space:nowrap!important;
+}
+@media(max-width:600px){
+  .jh-home-action-grid .jh-action-christmas{min-height:128px!important;padding:4px 4px 6px!important;gap:4px!important}
+  .jh-home-action-grid .jh-action-christmas span{font-size:clamp(7px,2.1vw,9px)!important;padding:5px 8px!important}
+}
+</style>
+</head>
 <body>
 <div id="jh-site-topbar" class="jh-topbar"><a class="jh-logo-link" href="/" aria-label="JONNYHYPE Home"><span class="jh-wordmark" aria-label="JONNYHYPE"><span class="jh-wordmark-white">JONNY</span><span class="jh-wordmark-pink">HYPE</span></span></a><details id="jh-menu-master" class="jh-menu"><summary aria-label="Apri il menu del sito"><span class="jh-burger"></span></summary><nav class="jh-menu-panel jh-menu-numbered" aria-label="Menu principale"><a href="/"><span class="jh-menu-number">01</span><span class="jh-menu-label">HOME</span></a><a href="/eventi.html"><span class="jh-menu-number">02</span><span class="jh-menu-label">PROSSIMI EVENTI</span></a><a href="/karaoke.html"><span class="jh-menu-number">03</span><span class="jh-menu-label">RICHIEDI UNA CANZONE LIVE</span></a><a href="/show-battle.html"><span class="jh-menu-number">04</span><span class="jh-menu-label">SHOW BATTLE</span></a><a href="/ravenna-song-festival.html"><span class="jh-menu-number">05</span><span class="jh-menu-label">RAVENNA SONG FESTIVAL</span></a><a href="/team-rsf.html"><span class="jh-menu-number">06</span><span class="jh-menu-label">TEAM RSF</span></a><a href="/musica.html"><span class="jh-menu-number">07</span><span class="jh-menu-label">PRODUZIONI</span></a><a href="/galleria.html"><span class="jh-menu-number">08</span><span class="jh-menu-label">GALLERY</span></a><a href="/jonnyhype.html"><span class="jh-menu-number">09</span><span class="jh-menu-label">CHI È JONNYHYPE</span></a><a href="/community.html"><span class="jh-menu-number">10</span><span class="jh-menu-label">CHAT / COMMUNITY</span></a><a href="/contatti.html"><span class="jh-menu-number">11</span><span class="jh-menu-label">CONTATTI</span></a></nav></details></div>
 
