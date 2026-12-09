@@ -5,6 +5,13 @@ on:
   push:
     paths:
       - ".github/workflows/optimize-site-images.yml"
+      - "Cocktailba.PNG"
+      - "Duemeta.PNG"
+      - "Legusta.PNG"
+      - "Chacha.PNG"
+      - "Buon.PNG"
+      - "RAVESONG.PNG"
+      - "KARALEGENDS.PNG"
 
 permissions:
   contents: read
