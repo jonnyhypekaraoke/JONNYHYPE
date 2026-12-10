@@ -1,4 +1,4 @@
-/* JONNYHYPE — menu principale unico, 11 voci. INFO rimosso; CONTATTI mantenuto. */
+/* JONNYHYPE — menu principale unico, 10 voci. INFO rimosso; CONTATTI mantenuto. */
 (function(){
   'use strict';
   const items = [
@@ -11,7 +11,6 @@
     ['/musica.html','PRODUZIONI'],
     ['/galleria.html','GALLERY'],
     ['/jonnyhype.html','CHI È JONNYHYPE'],
-    ['/community.html','CHAT / COMMUNITY'],
     ['/contatti.html','CONTATTI']
   ];
   function applyMenu(){
