@@ -2604,7 +2604,7 @@ html body .jh-rsf-square-bottom .jh-rsf-bottom-info {
    if(/THE BIRTHDAY PARTY\s+AUGURI\s+JONNY\s*HYPE/i.test(category)) categoryMarkup='THE BIRTHDAY PARTY<br>AUGURI <span class="jh-birthday-brand"><span class="jh-birthday-jonny">JONNY</span><span class="jh-birthday-hype">HYPE</span></span>';
    else if(/TOMBOLA\s+LA SMORFIA DELLO SPETTACOLO/i.test(category)) categoryMarkup='<span class="jh-tombola-one-line">TOMBOLA LA SMORFIA DELLO SPETTACOLO</span>';
    else if(/THE CHRISTMAS SHOW\s+INSIEME A GIULIA ROSSI\s+E FABIO RAGGINI/i.test(category)) categoryMarkup='THE CHRISTMAS SHOW<br>INSIEME A GIULIA ROSSI<br>E FABIO RAGGINI';
-   else if(/RAVENNA SONG FESTIVAL\s+CHRISTMAS SONGS/i.test(category)) categoryMarkup='<span class="jh-rsf-line1">RAVENNA SONG FESTIVAL</span><span class="jh-rsf-line2">CHRISTMAS SONGS</span><span class="jh-rsf-line3">OSPITI • KARAOKE • EMOZIONI</span>';
+   else if(/RAVENNA SONG FESTIVAL\s+CHRISTMAS SONGS/i.test(category)) categoryMarkup='<span class="jh-rsf-line1">RAVENNA <span class="jh-rsf-red">SONG</span> FESTIVAL</span><span class="jh-rsf-line2">CHRISTMAS <span class="jh-rsf-red">SONGS</span></span><span class="jh-rsf-line3">OSPITI • KARAOKE • EMOZIONI</span>';
    const colors=['pink','cyan','yellow'];
    const timeParts=timeLabel.split(/\s*[–-]\s*/).map(v=>v.trim()).filter(Boolean);
    const timeInDate=timeParts.length>1?'<span class="jh-home-date-time"><span>'+esc(timeParts[0])+'</span><span class="jh-home-time-separator">-</span><span>'+esc(timeParts[1])+'</span></span>':'<span class="jh-home-date-time"><span>'+esc(timeParts[0]||timeLabel)+'</span></span>';
@@ -4057,11 +4057,12 @@ html body #jh-home-upcoming-list .jh-home-upcoming-card .jh-home-date-time span{
 .jh-rsf-disclosure .jh-team-arrow{top:22px!important}
 </style>
 <style id="jh-rsf-christmas-banner-20261214">
-html body .jh-home-upcoming-category:has(.jh-rsf-line1){background:linear-gradient(135deg,#17121a,#050507)!important;border:1px solid rgba(253,1,100,.75)!important;border-left:5px solid #FD0164!important;border-radius:14px!important;padding:13px 16px!important;box-shadow:0 0 18px rgba(253,1,100,.22)!important}
+html body .jh-home-upcoming-category:has(.jh-rsf-line1){background:#fff!important;border:1px solid #e5e5ea!important;border-left:5px solid #e00012!important;border-radius:14px!important;padding:13px 16px!important;box-shadow:0 6px 18px rgba(0,0,0,.18)!important}
 .jh-rsf-line1,.jh-rsf-line2,.jh-rsf-line3{display:block!important;font-family:Montserrat,Arial,sans-serif!important;text-transform:uppercase!important}
-.jh-rsf-line1{color:#fff!important;font-size:clamp(16px,4.4vw,21px)!important;font-weight:900!important;letter-spacing:.01em!important;line-height:1.15!important}
-.jh-rsf-line2{color:#FD0164!important;font-size:clamp(16px,4.4vw,21px)!important;font-weight:900!important;letter-spacing:.01em!important;line-height:1.15!important}
-.jh-rsf-line3{margin-top:6px!important;color:#d8d8de!important;font-size:clamp(11px,3vw,13px)!important;font-weight:800!important;letter-spacing:.14em!important;line-height:1.3!important}
+.jh-rsf-line1{color:#0a0a0c!important;font-size:clamp(16px,4.4vw,21px)!important;font-weight:900!important;letter-spacing:.01em!important;line-height:1.15!important}
+.jh-rsf-line2{color:#0a0a0c!important;font-size:clamp(16px,4.4vw,21px)!important;font-weight:900!important;letter-spacing:.01em!important;line-height:1.15!important}
+.jh-rsf-line3{margin-top:6px!important;color:#33333a!important;font-size:clamp(11px,3vw,13px)!important;font-weight:800!important;letter-spacing:.14em!important;line-height:1.3!important}
+.jh-rsf-red{color:#e00012!important}
 </style>
 </body>
 
