@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cantante | Ravenna Song Festival</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f5f5f8;color:#0a0a0f;font-family:Montserrat,Arial,sans-serif}
+.wrap{width:min(100% - 32px,760px);margin:0 auto}
+.top{padding:20px 0;display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:34px;font-weight:900;letter-spacing:-.06em;text-decoration:none;color:#0a0a0f}.brand span{color:#fd0164}
+.back{font-size:12px;font-weight:800;color:#0a0a0f;text-decoration:none}
+.cover{width:100%;border-radius:24px;display:block}
+h1{font-size:clamp(38px,9vw,60px);font-weight:900;letter-spacing:-.04em;margin:26px 0 4px;text-align:center}
+.sub{text-align:center;color:#e00255;font-weight:800;letter-spacing:.08em;margin:0 0 24px}
+.menu{position:sticky;top:0;background:#f5f5f8;padding:12px 0;display:flex;gap:8px;overflow-x:auto;z-index:5;border-bottom:2px solid #e00255}
+.menu a{flex:0 0 auto;padding:10px 18px;border-radius:999px;background:#fff;color:#0a0a0f;font-weight:800;font-size:14px;text-decoration:none;border:1px solid #dddde6}
+.menu a:first-child{background:#e00255;color:#fff;border-color:#e00255}
+section{padding:34px 0 6px}h2{font-size:30px;font-weight:900;letter-spacing:-.03em;margin:0}
+.bar{width:64px;height:5px;background:#e00255;margin:10px 0 20px}
+.card{background:#fff;border:1px solid #e2e2ea;border-radius:22px;padding:22px;margin-bottom:18px}
+.row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #eeeef3}
+.row:last-child{border:0}.row b{color:#e00255;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding-top:3px}
+.row span{font-weight:800;text-align:right}
+.pill{display:inline-block;background:#e00255;color:#fff;font-weight:900;font-size:15px;padding:9px 20px;border-radius:999px}
+.date{float:right;color:#6e6e7d;font-size:13px;padding-top:10px}
+.card h3{font-size:21px;font-weight:900;margin:16px 0 6px}.card p{color:#50505f;line-height:1.55;margin:0}
+.video{position:relative;padding-top:56.25%;border-radius:16px;overflow:hidden;background:#000}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.frase{font-size:clamp(26px,6vw,38px);font-weight:900;text-align:center;line-height:1.25}
+.share{display:block;text-align:center;background:#fd0164;color:#fff;font-weight:900;padding:18px;border-radius:999px;text-decoration:none;margin:30px 0 50px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.gallery img{width:100%;border-radius:14px;display:block}
+</style></head><body><div class="wrap">
+<div class="top"><a class="brand" href="/">JONNY<span>HYPE</span></a><a class="back" href="/team-rsf.html">TEAM RSF</a></div>
+<div id="app"></div>
+</div>
+<script>
+const CANTANTI={
+"natalia-molone":{nome:"NATALIA MOLONE",foto:"https://media.jonnyhype.it/images/ospiti/Natalia.jpg.PNG",
+ scheda:[["Provenienza","Marina di Ravenna"],["Età","11 anni"],["Categoria","Baby"]],
+ interviste:[{titolo:"L'intervista prima della Finale del Ravenna Song Festival 2026",data:"6 OTTOBRE 2026",youtube:"9momYmU1fxM"}],
+ finale:[],blog:[]}
+};
+const id=new URLSearchParams(location.search).get("id")||"natalia-molone";
+const c=CANTANTI[id];const app=document.getElementById("app");
+if(!c){app.innerHTML="<h1>Cantante non trovato</h1>";}
+else{
+ document.title=c.nome+" | Ravenna Song Festival";
+ const voci=[["scheda","SCHEDA"]];
+ if(c.interviste.length)voci.push(["interviste","INTERVISTE"]);
+ if(c.finale.length)voci.push(["finale","FINALE"]);
+ if(c.blog.length)voci.push(["blog","BLOG"]);
+ let h='<img class="cover" src="'+c.foto+'" alt="'+c.nome+'"><h1>'+c.nome+'</h1><p class="sub">RAVENNA SONG FESTIVAL</p>';
+ h+='<nav class="menu">'+voci.map(v=>'<a href="#'+v[0]+'">'+v[1]+'</a>').join("")+'</nav>';
+ h+='<section id="scheda"><h2>SCHEDA</h2><div class="bar"></div><div class="card">'+c.scheda.map(r=>'<div class="row"><b>'+r[0]+'</b><span>'+r[1]+'</span></div>').join("")+'</div></section>';
+ if(c.interviste.length){h+='<section id="interviste"><h2>LE INTERVISTE</h2><div class="bar"></div>'+c.interviste.map(v=>'<div class="card"><span class="pill">INTERVISTA</span><span class="date">'+v.data+'</span><h3>'+v.titolo+'</h3><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/'+v.youtube+'" allowfullscreen loading="lazy" title="'+v.titolo+'"></iframe></div></div>').join("")+'</section>';}
+ if(c.finale.length){h+='<section id="finale"><h2>ESIBIZIONE FINALE</h2><div class="bar"></div>'+c.finale.map(v=>'<div class="card"><span class="pill">FINALE</span><span class="date">'+v.data+'</span><h3>'+v.titolo+'</h3><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/'+v.youtube+'" allowfullscreen loading="lazy"></iframe></div></div>').join("")+'</section>';}
+ if(c.blog.length){h+='<section id="blog"><h2>IL SUO BLOG</h2><div class="bar"></div>'+c.blog.map(p=>{
+   let inner='<span class="pill">'+p.tipo+'</span><span class="date">'+p.data+'</span>';
+   if(p.youtube)inner+='<h3>'+p.titolo+'</h3><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/'+p.youtube+'" allowfullscreen loading="lazy"></iframe></div>';
+   else if(p.foto)inner+='<h3>'+p.titolo+'</h3><div class="gallery">'+p.foto.map(f=>'<a href="'+f+'" target="_blank"><img src="'+f+'" loading="lazy"></a>').join("")+'</div>';
+   else if(p.frase)inner+='<p class="frase">«'+p.frase+'»</p>';
+   else inner+='<h3>'+p.titolo+'</h3><p>'+(p.testo||"")+'</p>';
+   return '<div class="card">'+inner+'</div>';}).join("")+'</section>';}
+ h+='<a class="share" href="#" onclick="navigator.share?navigator.share({title:document.title,url:location.href}):navigator.clipboard.writeText(location.href);return false">CONDIVIDI QUESTA SCHEDA</a>';
+ app.innerHTML=h;
+}
+</script></body></html>
