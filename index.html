@@ -2585,7 +2585,7 @@ html body .jh-rsf-square-bottom .jh-rsf-bottom-info {
    const map=detail.querySelector('.venue-link')?.getAttribute('href')||'';
    const calendar=card.querySelector('.event-actions .event-cta:not(.whatsapp-cta)')?.getAttribute('href')||'';
    return {date,dayName,day,monthName,kind,venue,subtitle,time,address,city,desc,booking,map,calendar};
-  }).filter(x=>x&&x.venue&&x.time);
+  }).filter(x=>x&&x.venue);
   const unique=new Map();rows.forEach(x=>unique.set([x.date.toISOString().slice(0,10),x.venue,x.time].join('|'),x));
   const sorted=[...unique.values()].sort((a,b)=>a.date-b.date);
   const list=section.querySelector('.jh-home-upcoming-list');
@@ -2607,7 +2607,7 @@ html body .jh-rsf-square-bottom .jh-rsf-bottom-info {
    else if(/RAVENNA SONG FESTIVAL\s+CHRISTMAS SONGS/i.test(category)) categoryMarkup='<span class="jh-rsf-line1">RAVENNA <span class="jh-rsf-red">SONG</span> FESTIVAL</span><span class="jh-rsf-line2">CHRISTMAS <span class="jh-rsf-red">SONGS</span></span><span class="jh-rsf-line3">OSPITI • KARAOKE • EMOZIONI</span>';
    const colors=['pink','cyan','yellow'];
    const timeParts=timeLabel.split(/\s*[–-]\s*/).map(v=>v.trim()).filter(Boolean);
-   const timeInDate=timeParts.length>1?'<span class="jh-home-date-time"><span>'+esc(timeParts[0])+'</span><span class="jh-home-time-separator">-</span><span>'+esc(timeParts[1])+'</span></span>':'<span class="jh-home-date-time"><span>'+esc(timeParts[0]||timeLabel)+'</span></span>';
+   const timeInDate=!timeLabel?'':timeParts.length>1?'<span class="jh-home-date-time"><span>'+esc(timeParts[0])+'</span><span class="jh-home-time-separator">-</span><span>'+esc(timeParts[1])+'</span></span>':'<span class="jh-home-date-time"><span>'+esc(timeParts[0]||timeLabel)+'</span></span>';
    return '<a class="jh-home-upcoming-card'+(category?' is-special':'')+'" href="'+href+'" aria-label="INFO evento: '+esc(x.venue)+' '+esc(dateLabel)+'"><span class="jh-home-upcoming-date '+colors[index%colors.length]+'">'+esc(x.dayName)+'<strong>'+String(x.day).padStart(2,'0')+'.'+String(x.date.getMonth()+1).padStart(2,'0')+'</strong>'+timeInDate+'</span><span class="jh-home-upcoming-info"><strong class="jh-home-upcoming-venue">'+esc(x.venue)+'</strong><span class="jh-home-upcoming-place">'+esc(subline)+'</span></span>'+(category?'<span class="jh-home-upcoming-category jh-home-special-banner"><span class="jh-home-special-copy">'+categoryMarkup+'</span></span>':'')+'<span class="jh-home-upcoming-info-badge">INFO</span></a>';
   }).join('');
  }).catch(()=>{section.querySelector('.jh-home-upcoming-list').innerHTML='<div class="jh-home-upcoming-empty">Non è stato possibile caricare gli eventi. Consulta la sezione Prossimi Eventi.</div>';});
