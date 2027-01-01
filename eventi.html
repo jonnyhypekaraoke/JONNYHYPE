@@ -831,8 +831,9 @@ html body main .jh-437-label {
   const parts=[...stack.querySelectorAll('span,strong')].map(x=>clean(x.textContent).toUpperCase());
   const dayName=parts[0]||'',day=Number(parts[1]),monthName=parts[2]||'';
   if(!day||monthMap[monthName]===undefined||monthName==='NOVEMBRE')return null;
-  let date=new Date(2026,monthMap[monthName],day);
-  if(date<today&&monthMap[monthName]<today.getMonth())date=new Date(2027,monthMap[monthName],day);
+  let date=new Date(today.getFullYear(),monthMap[monthName],day);
+  if(date<today)date=new Date(today.getFullYear()+1,monthMap[monthName],day);
+  if(date-today>183*864e5)date=new Date(today.getFullYear()-1,monthMap[monthName],day);
   if(date<today)return null;
   const detail=card.querySelector('.event-detail');if(!detail)return null;
   const brand=detail.querySelector('.venue-brand');
